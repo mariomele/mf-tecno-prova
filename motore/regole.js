@@ -22,9 +22,9 @@ const PRODOTTI={
   inerti:{nome:'Sabbia e inerti',di:'sabbia e inerti',d:1.5,kg:25,m:['mf58','mf54','tube','dr'],col:'#8fa0b8'},
   terriccio:{nome:'Terriccio',di:'terriccio',d:.35,kg:20,m:['mf58'],col:'#5b3b25'}};
 // max = pezzi all'ora; pol = lo stesso con le polveri; kg = pesi; litri = volume massimo del sacco pieno, dalle misure (ipotesi dove manca il volume)
-const FAM={v:'Da bobina',a:'Con sacchi già pronti',s:'Semiautomatica',f:'In fardelli',c:'In scatole',p:'Pallettizzatori',w:'Avvolgitori'};
+const FAM={v:'Confezionatrici verticali, da bobina',a:'Insaccatrici, con sacchi già pronti',s:'Insaccatrice semiautomatica',f:'Fardellatrici',c:'Cartonatrici',p:'Pallettizzatori',w:'Avvolgipallet'};
 const MACCHINE={
-  dr:{f:'riempi',g:'s',nome:'Serie DR',che:'L’operatore mette il sacco, la macchina pesa e chiude.',max:500,pol:200,kg:[5,50],litri:125,dati:[['Sacchi','da 5 a 50 kg'],['Struttura','acciaio inox'],['Potenza','da 2 a 6 kW']]},
+  dr:{f:'riempi',g:'s',nome:'Insaccatrice semiautomatica DR',che:'L’operatore mette il sacco, la macchina pesa e chiude.',max:500,pol:200,kg:[5,50],litri:125,dati:[['Sacchi','da 5 a 50 kg'],['Struttura','acciaio inox'],['Potenza','da 2 a 6 kW']]},
   mf50:{f:'riempi',g:'v',nome:'MF 50',che:'Piccola e veloce, per confezioni fino a 1 kg.',max:6300,kg:[.5,1],litri:1.95,dati:[['Confezioni','fino a 1 kg'],['Larghezza','da 8,5 a 18 cm'],['Potenza','16 kW']]},
   mf52:{f:'riempi',g:'v',nome:'MF 52',che:'Fa quasi ogni forma di sacchetto, fino a 5 kg.',max:4800,kg:[.5,5],litri:9,dati:[['Confezioni','fino a 5 kg'],['Sacchetto più grande','33 × 40 cm'],['Potenza','16 kW']]},
   mf52v:{f:'riempi',g:'v',nome:'MF 52 VACUUM',che:'Confezioni sottovuoto, compatte e a lunga durata.',max:1200,kg:[.5,5],litri:5,dati:[['Confezioni','fino a 5 kg'],['Confezione più grande','18,5 × 13,5 × 20 cm'],['Potenza','19 kW']]},
@@ -32,46 +32,46 @@ const MACCHINE={
   mf58:{f:'riempi',g:'v',nome:'MF 58',che:'Forma, riempie e chiude i sacchi grandi. Il carosello accorcia il cambio di formato.',max:1200,kg:[5,30],litri:60,dati:[['Sacchi','da 5 a 30 kg'],['Sacco più grande','58 × 98 cm'],['Potenza','8 kW']]},
   mf60:{f:'riempi',g:'v',nome:'MF 60',che:'Per i sacchi più grandi e pesanti, anche a fondo quadro.',max:1000,kg:[5,50],litri:80,dati:[['Sacchi','da 5 a 50 kg'],['Sacco più grande','63 × 108 cm'],['Potenza','10 kW']]},
   mf60v:{f:'riempi',g:'v',nome:'MF 60 VACUUM',che:'Sacchi grandi sottovuoto, con la campana fuori dalla macchina.',max:100,kg:[5,50],litri:37,dati:[['Sacchi','da 5 a 50 kg'],['Sacco più grande','39 × 16 × 60 cm'],['Potenza','26 kW']]},
-  tube:{f:'riempi',g:'v',nome:'MF TUBE',che:'Parte da una bobina già a tubo. Tre stazioni, anche per le polveri.',max:2000,kg:[10,25],litri:47,dati:[['Sacco','da 32 × 55 a 48 × 90 cm'],['Struttura','acciaio inox'],['Stazioni','tre']]},
-  flow:{f:'riempi',g:'v',nome:'Flow Pack',che:'Avvolge nel film i prodotti che arrivano distesi sul nastro.',max:7200,kg:[.5,.5],litri:3,dati:[['Lunghezza','da 5 a 60 cm'],['Velocità','fino a 120 al minuto'],['Potenza','4 kW']]},
-  pouch1000:{f:'riempi',g:'a',nome:'POUCH 1000',che:'Buste già pronte, anche con chiusura a zip. Sta in poco spazio.',max:1200,kg:[.5,3],litri:7.6,dati:[['Confezioni','fino a 3 kg'],['Busta più grande','20 × 40 cm'],['Potenza','7,5 kW']]},
-  pouch3000:{f:'riempi',g:'a',nome:'POUCH 3000',che:'Buste già pronte, per grandi produzioni di piccoli formati.',max:3000,kg:[.5,5],litri:12.6,dati:[['Confezioni','da 300 g a 5 kg'],['Busta più grande','26 × 55 cm'],['Potenza','25 kW']]},
-  flexi:{f:'riempi',g:'a',nome:'POUCH 3000 FLEXI',che:'Una macchina sola per buste già pronte e buste da bobina.',max:2400,kg:[.5,4],litri:10,dati:[['Confezioni','da 300 g a 4 kg'],['Busta più grande','26 × 45 cm'],['Potenza','40 kW']]},
+  tube:{f:'riempi',g:'v',nome:'FFS Formatrice Tubolare',che:'Parte da una bobina già a tubo. Tre stazioni, anche per le polveri.',max:2000,kg:[10,25],litri:47,dati:[['Sacco','da 32 × 55 a 48 × 90 cm'],['Struttura','acciaio inox'],['Stazioni','tre']]},
+  flow:{f:'riempi',g:'v',nome:'Flowpack',che:'Avvolge nel film i prodotti che arrivano distesi sul nastro.',max:7200,kg:[.5,.5],litri:3,dati:[['Lunghezza','da 5 a 60 cm'],['Velocità','fino a 120 al minuto'],['Potenza','4 kW']]},
+  pouch1000:{f:'riempi',g:'a',nome:'MF POUCH 1000',che:'Buste già pronte, anche con chiusura a zip. Sta in poco spazio.',max:1200,kg:[.5,3],litri:7.6,dati:[['Confezioni','fino a 3 kg'],['Busta più grande','20 × 40 cm'],['Potenza','7,5 kW']]},
+  pouch3000:{f:'riempi',g:'a',nome:'MF POUCH 3000',che:'Buste già pronte, per grandi produzioni di piccoli formati.',max:3000,kg:[.5,5],litri:12.6,dati:[['Confezioni','da 300 g a 5 kg'],['Busta più grande','26 × 55 cm'],['Potenza','25 kW']]},
+  flexi:{f:'riempi',g:'a',nome:'MF POUCH 3000 FLEXI',che:'Una macchina sola per buste già pronte e buste da bobina.',max:2400,kg:[.5,4],litri:10,dati:[['Confezioni','da 300 g a 4 kg'],['Busta più grande','26 × 45 cm'],['Potenza','40 kW']]},
   sbs2000:{f:'riempi',g:'a',nome:'SBS 2000',che:'Sacchetti di carta a doppio fondo quadro, per farina, zucchero e sale.',max:2000,kg:[.5,5],litri:9.8,dati:[['Confezioni','da 500 g a 5 kg'],['Sacchetto più grande','19 × 12 × 43 cm'],['Potenza','26 kW']]},
   sbs1200:{f:'riempi',g:'a',nome:'SBS 1200',che:'Sacchi di carta a fondo quadro, per lettiera e carbone.',max:1200,kg:[3,15],litri:31,dati:[['Confezioni','fino a 15 kg'],['Sacco più grande','31,5 × 18 × 55 cm'],['Potenza','22 kW']]},
   iaba600:{f:'riempi',g:'a',nome:'IABA 600',che:'Sacchi a bocca aperta, per granuli e polveri.',max:600,kg:[5,50],litri:125,dati:[['Sacchi','da 5 a 50 kg'],['Sacco più grande','60 × 110 cm'],['Potenza','da 10 a 20 kW']]},
   iaba800:{f:'riempi',g:'a',nome:'IABA 800 S',che:'Sacchi a bocca aperta, semplice e robusta, per granuli.',max:800,kg:[5,50],litri:110,dati:[['Sacco più grande','55 × 110 cm'],['Struttura','acciaio inox'],['Potenza','da 10 a 20 kW']]},
   iaba1000:{f:'riempi',g:'a',nome:'IABA 1000',che:'Prepara il sacco successivo mentre riempie: per questo corre di più.',max:1000,kg:[5,50],litri:125,dati:[['Sacchi','da 5 a 50 kg'],['Sacco più grande','60 × 110 cm'],['Potenza','da 10 a 20 kW']]},
-  uni1200:{f:'riempi',g:'a',nome:'UNIVERSAL 1200',che:'Cambia formato da sola, da 2 a 50 kg.',max:1150,kg:[3,50],litri:110,dati:[['Sacchi','da 2 a 50 kg'],['Sacco più grande','55 × 110 cm'],['Potenza','41 kW']]},
+  uni1200:{f:'riempi',g:'a',nome:'Universal 1200',che:'Cambia formato da sola, da 2 a 50 kg.',max:1150,kg:[3,50],litri:110,dati:[['Sacchi','da 2 a 50 kg'],['Sacco più grande','55 × 110 cm'],['Potenza','41 kW']]},
   iaba600d:{f:'riempi',g:'a',nome:'IABA 600 D',che:'Due stazioni di riempimento: due sacchi per volta.',max:1500,pol:1000,kg:[5,50],litri:125,dati:[['Sacchi','da 5 a 50 kg'],['Sacco più grande','60 × 110 cm'],['Potenza','da 10 a 20 kW']]},
-  bundleh:{f:'raggruppa',g:'f',nome:'BUNDLEE H',che:'Raggruppa i sacchetti distesi e li stringe nel film.',max:600,sta:[.7,.4,.3],dati:[['Fardello','fino a 70 × 40 × 30 cm'],['Velocità','10 al minuto'],['Potenza','14 kW']]},
-  bundlev:{f:'raggruppa',g:'f',nome:'BUNDLEE V',che:'Raggruppa i sacchetti in piedi, su due file.',max:600,sta:[.7,.4,.3],dati:[['Fardello','fino a 70 × 40 × 30 cm'],['Velocità','10 al minuto'],['Potenza','14 kW']]},
-  cube:{f:'raggruppa',g:'c',nome:'MF CUBE',che:'Forma la scatola, la riempie dall’alto e la chiude.',max:720,sta:[.6,.5,.55],minimo:[.3,.3,.25],dati:[['Scatola','fino a 60 × 50 × 55 cm'],['Velocità','12 al minuto'],['Potenza','18 kW']]},
+  bundleh:{f:'raggruppa',g:'f',nome:'Fardellatrice Orizzontale',che:'Raggruppa i sacchetti distesi e li stringe nel film.',max:600,sta:[.7,.4,.3],dati:[['Fardello','fino a 70 × 40 × 30 cm'],['Velocità','10 al minuto'],['Potenza','14 kW']]},
+  bundlev:{f:'raggruppa',g:'f',nome:'Fardellatrice Verticale',che:'Raggruppa i sacchetti in piedi, su due file.',max:600,sta:[.7,.4,.3],dati:[['Fardello','fino a 70 × 40 × 30 cm'],['Velocità','10 al minuto'],['Potenza','14 kW']]},
+  cube:{f:'raggruppa',g:'c',nome:'Cartonatrice MF CUBE',che:'Forma la scatola, la riempie dall’alto e la chiude.',max:720,sta:[.6,.5,.55],minimo:[.3,.3,.25],dati:[['Scatola','fino a 60 × 50 × 55 cm'],['Velocità','12 al minuto'],['Potenza','18 kW']]},
   wrap:{f:'raggruppa',g:'c',nome:'WRAP AROUND',che:'Piega il cartone attorno al prodotto: scatole e vassoi aderenti.',max:1200,sta:[.6,.4,.37],minimo:[.2,.1,.1],dati:[['Scatola','fino a 60 × 40 × 37 cm'],['Velocità','20 al minuto'],['Potenza','30 kW']]},
-  smart:{f:'impila',g:'p',nome:'PCA SMART',che:'Compatto, un solo braccio. Sta sotto i 3 metri.',max:500,alto:1.8,peso:1500,dati:[['Velocità','fino a 500 cicli all’ora, esclusi i cambi pallet'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','9 kW']]},
-  p700:{f:'impila',g:'p',nome:'PCA 700',che:'Quattro colonne. In versione Twin lavora su due pallet, senza fermarsi.',max:700,alto:1.8,peso:1500,dati:[['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','9 kW']]},
-  pro:{f:'impila',g:'p',nome:'PCA SMART PRO',che:'La SMART in alluminio, più leggera e più veloce.',max:800,alto:1.8,peso:1500,dati:[['Velocità','fino a 800 cicli all’ora, esclusi i cambi pallet'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','16 kW']]},
+  smart:{f:'impila',g:'p',nome:'MF PCA SMART',che:'Compatto, un solo braccio. Sta sotto i 3 metri.',max:500,alto:1.8,peso:1500,dati:[['Velocità','fino a 500 cicli all’ora, esclusi i cambi pallet'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','9 kW']]},
+  p700:{f:'impila',g:'p',nome:'MF PCA 700',che:'Quattro colonne. In versione Twin lavora su due pallet, senza fermarsi.',max:700,alto:1.8,peso:1500,dati:[['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','9 kW']]},
+  pro:{f:'impila',g:'p',nome:'MF PCA SMART PRO',che:'La SMART in alluminio, più leggera e più veloce.',max:800,alto:1.8,peso:1500,dati:[['Velocità','fino a 800 cicli all’ora, esclusi i cambi pallet'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','16 kW']]},
   irb:{f:'impila',g:'p',nome:'IRB 460',che:'Robot a quattro assi, veloce anche negli spazi stretti.',max:1000,alto:1.8,peso:1500,dati:[['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Potenza','9 kW']]},
-  prc:{f:'impila',g:'p',nome:'PRC 1000',che:'Sei colonne, carico dall’alto: compone lo strato intero e lo posa.',max:2000,alto:2,peso:2000,dati:[['Velocità','1.200 sacchi all’ora con presa singola, circa 2.000 con presa doppia'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 2 m'],['Potenza','21,5 kW']]},
-  psm:{f:'impila',g:'p',nome:'PSM 1500/S',che:'A spinta, con ingresso a mezza altezza: compone lo strato e lo spinge sul pallet.',max:1500,alto:1.8,peso:1500,dati:[['Velocità','fino a 1.500 cicli all’ora, esclusi i cambi pallet'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Pressa','sui lati e dall’alto']]},
-  spw:{f:'avvolgi',g:'w',nome:'SPW 20',che:'Semiautomatico: l’operatore aggancia e taglia il film.',max:20,min:15,dati:[['Pallet','fino a 1.500 kg'],['Avvolge','fino a 2,2 m'],['Potenza','1,5 kW']]},
-  wrap35:{f:'avvolgi',g:'w',nome:'WRAP 35',che:'Automatico, con tavola girevole. Aggancia e taglia il film da solo.',max:35,min:30,dati:[['Pallet','fino a 2.000 kg'],['Altezza','fino a 2 m'],['Potenza','4,5 kW']]},
-  wrap60:{f:'avvolgi',g:'w',nome:'WRAP 60',che:'Il braccio gira, il pallet sta fermo. Per i carichi più instabili.',max:60,min:50,dati:[['Pallet','fino a 2.000 kg'],['Altezza','fino a 2 m'],['Potenza','6,5 kW']]}};
+  prc:{f:'impila',g:'p',nome:'MF PRC 1000',che:'Sei colonne, carico dall’alto: compone lo strato intero e lo posa.',max:2000,alto:2,peso:2000,dati:[['Velocità','1.200 sacchi all’ora con presa singola, circa 2.000 con presa doppia'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 2 m'],['Potenza','21,5 kW']]},
+  psm:{f:'impila',g:'p',nome:'MF PSM 1500/S',che:'A spinta, con ingresso a mezza altezza: compone lo strato e lo spinge sul pallet.',max:1500,alto:1.8,peso:1500,dati:[['Velocità','fino a 1.500 cicli all’ora, esclusi i cambi pallet'],['Sacco o scatola','fino a 50 kg'],['Pallet','fino a 1,80 m'],['Pressa','sui lati e dall’alto']]},
+  spw:{f:'avvolgi',g:'w',nome:'MF SPW 20',che:'Semiautomatico: l’operatore aggancia e taglia il film.',max:20,min:15,dati:[['Pallet','fino a 1.500 kg'],['Avvolge','fino a 2,2 m'],['Potenza','1,5 kW']]},
+  wrap35:{f:'avvolgi',g:'w',nome:'MF WRAP 35',che:'Automatico, con tavola girevole. Aggancia e taglia il film da solo.',max:35,min:30,dati:[['Pallet','fino a 2.000 kg'],['Altezza','fino a 2 m'],['Potenza','4,5 kW']]},
+  wrap60:{f:'avvolgi',g:'w',nome:'MF WRAP 60',che:'Il braccio gira, il pallet sta fermo. Per i carichi più instabili.',max:60,min:50,dati:[['Pallet','fino a 2.000 kg'],['Altezza','fino a 2 m'],['Potenza','6,5 kW']]}};
 const DI=f=>Object.keys(MACCHINE).filter(k=>MACCHINE[k].f===f),PESI=[.5,1,3,5,10,15,20,25,50];
 // comandi: [chiave, titolo, scelte]. Vengono dalle opzioni e dalle versioni di catalogo
-const SI=[[0,'No'],[1,'Sì']],FORMA={cuscino:'A cuscino',soffietti:'Con soffietti',quadro:'Fondo quadro',doypack:'Doypack'},SACCO=(...v)=>['sacco','Forma del sacco',v.map(k=>[k,FORMA[k]])],MANIGLIA=['maniglia','Maniglia sul sacco',SI];
+const SI=[[0,'No'],[1,'Sì']],FORMA={cuscino:'Cuscino',soffietti:'Soffietto',quattro:'Quattro saldature',quadro:'Fondo quadro',doppio:'Doppio fondo quadro',doypack:'Doypack',totani:'Totani'},SACCO=(...v)=>['sacco','Stile di confezione',v.map(k=>[k,FORMA[k]])],MANIGLIA=['maniglia','Maniglia sul sacco',SI];
 const DOSA=['dosa','Dosaggio',[['netto','A peso netto'],['multi','Multitesta'],['coclea','A coclea']]],CHIUDE=['chiude','Chiusura',[['cuce','Cucita'],['salda','Saldata'],['pinch','Pinch top']]];
 const PALL=['epal','Pallet',[[1,'EPAL 1, 80 × 120'],[2,'EPAL 2, 100 × 120'],[3,'Nord America, 102 × 122'],[4,'Asia T11, 110 × 110'],[5,'Australia, 117 × 117']]],STRATI=['falda','Foglio sul fondo',SI],INTER=['inter','Fogli tra gli strati',SI],PROT=['prot','Barriere di protezione',SI],TESTA=['testa','Presa',[['forche','A forche'],['ventose','A ventose']]],MAG=['mag','Magazzino dei pallet vuoti',SI];
 const GIRI=['giri','Giri di film',[[8,'8'],[12,'12'],[16,'16']]],PREM=['premi','Pressore dall’alto',SI],TOP=['top','Foglio di copertura',SI],APERTA=['aperta','Guarda dentro',SI],PEZZI=['pezzi','Sacchetti per confezione',[4,6,10,12,20].map(n=>[n,String(n)])],ZIP=['zip','Chiusura a zip',SI];
 const SPEEDY=['speedy','Versione',[[0,'Standard'],[1,'Speedy']]],BOCCA=[DOSA,SACCO('cuscino','soffietti'),CHIUDE,MANIGLIA,APERTA];
 const COMANDI={
   dr:[['netto','Pesata',[[1,'Peso netto'],[0,'Peso lordo']]],['chiude','Chiusura',CHIUDE[2].slice(0,2)],SACCO('cuscino','soffietti')],
-  mf50:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quadro'),APERTA],mf52:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quadro','doypack'),APERTA],mf52v:[['campana','Campane del vuoto',[[1,'Una'],[2,'Due']]],DOSA,SACCO('quadro'),APERTA],
-  mf54:[DOSA,SACCO('cuscino','soffietti'),MANIGLIA,APERTA],mf58:[DOSA,SACCO('cuscino','soffietti'),['giostra','Carosello cambio formato',SI],MANIGLIA,APERTA],mf60:[DOSA,SACCO('cuscino','soffietti','quadro'),MANIGLIA,APERTA],mf60v:[DOSA,SACCO('quadro'),APERTA],tube:[DOSA,SACCO('cuscino','soffietti'),APERTA],
+  mf50:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio'),APERTA],mf52:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio','doypack'),APERTA],mf52v:[['campana','Campane del vuoto',[[1,'Una'],[2,'Due']]],DOSA,SACCO('quadro'),APERTA],
+  mf54:[DOSA,SACCO('cuscino','soffietti','quattro','quadro','doypack'),MANIGLIA,APERTA],mf58:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),['giostra','Carosello cambio formato',SI],MANIGLIA,APERTA],mf60:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),MANIGLIA,APERTA],mf60v:[DOSA,SACCO('quadro','quattro'),APERTA],tube:[DOSA,SACCO('cuscino','soffietti'),APERTA],
   flow:[SACCO('cuscino','soffietti'),['bobina','Bobina del film',[['alto','Dall’alto'],['basso','Dal basso']]]],
-  pouch1000:[DOSA,SACCO('doypack','soffietti'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','soffietti'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','soffietti','cuscino'),ZIP,APERTA],sbs2000:[DOSA,SACCO('quadro'),APERTA],sbs1200:[DOSA,SACCO('quadro'),MANIGLIA,APERTA],
-  iaba600:BOCCA,iaba800:BOCCA,iaba1000:BOCCA,uni1200:BOCCA,iaba600d:BOCCA,
-  bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Scatola'],['vassoio','Vassoio']]],APERTA],
+  pouch1000:[DOSA,SACCO('doypack','totani','soffietti','quadro'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','totani','soffietti','cuscino'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],sbs2000:[DOSA,SACCO('doppio','quadro','soffietti'),APERTA],sbs1200:[DOSA,SACCO('quadro'),MANIGLIA,APERTA],
+  iaba600:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,MANIGLIA,APERTA],iaba800:BOCCA,iaba1000:[DOSA,SACCO('cuscino','soffietti','quadro'),CHIUDE,MANIGLIA,APERTA],uni1200:BOCCA,iaba600d:BOCCA,
+  bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Wrap'],['vassoio','Vassoio']]],APERTA],
   smart:[TESTA,PALL,MAG,STRATI,INTER,PROT],pro:[TESTA,PALL,MAG,STRATI,INTER,PROT],p700:[['twin','Versione',[[0,'Un pallet'],[1,'Twin, due pallet']]],TESTA,PALL,MAG,INTER,PROT],irb:[TESTA,PALL,MAG,INTER,PROT],
   prc:[PALL,STRATI,INTER,PROT],psm:[PALL,INTER,PROT],
   spw:[GIRI,PREM,['rampa','Rampa per transpallet',SI]],wrap35:[GIRI,PREM,TOP,PROT],wrap60:[GIRI,PREM,TOP,PROT]};
@@ -79,12 +79,12 @@ const OPZIONI={sacco:'cuscino',maniglia:0,giostra:0,aperta:0,netto:1,chiude:'cuc
 const VALORI={schema:[8,1,0,2,3],sup1:['nastro','rulli'],sup2:['nastro','rulli']};for(const k in COMANDI)for(const [o,,v] of COMANDI[k])VALORI[o]=[...new Set([...(VALORI[o]||[]),...v.map(x=>x[0])])];
 // pezzi di collegamento: lunghezza in metri. Per i pallet il dritto è 1,5 m e la curva è una tavola girevole
 const TRATTI={n:['Dritto',1],s:['Curva a sinistra',1.26],d:['Curva a destra',1.26],p:['Nastro pressa',1.2],a:['Rulliera di assestamento',1.2],c:['Controllo peso',1.2],m:['Metal detector',1.2]},RC=.8,MAXP=8;
-const COLL={raggruppa:'dopo l’insaccatrice',impila:'prima del pallettizzatore',avvolgi:'prima dell’avvolgitore'};
+const COLL={raggruppa:'dopo l’insaccatrice',impila:'prima del pallettizzatore',avvolgi:'prima dell’avvolgipallet'};
 const FORME={dritta:'Dritta',l:'A L',u:'A U',z:'A Z',tua:'Su misura'},DISP={dritta:['n','n',''],l:['n','n','d'],u:['n','d','d'],z:['n','d','s']};
 const TR=['raggruppa','impila','avvolgi'];
 function disponi(S,k){S.forma=k;if(DISP[k])TR.forEach((f,i)=>S.tr[f]=DISP[k][i]);return S}
 
-const nuovo=()=>({via:'prodotto',prod:'pellet',kg:15,lar:0,lun:0,spe:0,nome:'',col:PRODOTTI.pellet.col,q:400,st:{riempi:'nuova',raggruppa:'nuova',impila:'nuova',avvolgi:'nuova'},m:{riempi:'mf54',raggruppa:'bundleh',impila:'smart',avvolgi:'wrap35'},o:{...OPZIONI},tr:{raggruppa:'n',impila:'n',avvolgi:''},forma:'dritta',note:'',ipotesi:[],oggi:{riempi:'mano',raggruppa:'mano',impila:'mano',avvolgi:'mano'},gente:{riempi:1,raggruppa:1,impila:1,avvolgi:1},ore:8,fa:0});
+const MF='#174f90',nuovo=()=>({via:'prodotto',prod:'pellet',kg:15,lar:0,lun:0,spe:0,nome:'',col:MF,q:400,st:{riempi:'nuova',raggruppa:'nuova',impila:'nuova',avvolgi:'nuova'},m:{riempi:'mf54',raggruppa:'bundleh',impila:'smart',avvolgi:'wrap35'},o:{...OPZIONI},tr:{raggruppa:'n',impila:'n',avvolgi:''},forma:'dritta',note:'',ipotesi:[],oggi:{riempi:'mano',raggruppa:'mano',impila:'mano',avvolgi:'mano'},gente:{riempi:1,raggruppa:1,impila:1,avvolgi:1},ore:8,fa:0});
 const copia=S=>({...S,st:{...S.st},m:{...S.m},o:{...S.o},tr:{...S.tr},ipotesi:[...S.ipotesi],oggi:{...S.oggi},gente:{...S.gente}});
 // ipotesi: misure del sacco pieno in m, dal volume; a 15 kg di pellet sono 47 × 32,5 × 12,5 cm
 // lar, lun e spe sono le misure date dal cliente, in cm (0 = stimate): se manca lo spessore viene dal volume
@@ -136,7 +136,7 @@ function no(S,k){
   if(k==='spw'&&carico(S).peso>1500)return 'Il pallet supera 1.500 kg';
   return ''}
 const chiesto=(S,k)=>{const f=MACCHINE[k].f,p=collo(S).per;return f==='riempi'?S.q:f==='avvolgi'?S.q/p/carico(S).tot:S.q/p};
-const regge=(S,k)=>MACCHINE[k].min||maxDi(S,k); // per gli avvolgitori vale il minimo dichiarato
+const regge=(S,k)=>MACCHINE[k].min||maxDi(S,k); // per gli avvolgipallet vale il minimo dichiarato
 const lenta=(S,k)=>chiesto(S,k)>regge(S,k)+1e-9;
 const uso=(S,k)=>chiesto(S,k)/regge(S,k);
 const pesiOk=prod=>PESI.filter(kg=>{const S={...nuovo(),prod,kg};return DI('riempi').some(k=>!no(S,k))&&(kg<5?DI('raggruppa').some(k=>!no(S,k)):!no(S,'smart'))});
@@ -150,7 +150,7 @@ function provaMisure(S,lar,lun,spe=0){
 const ALTO=Math.max(...DI('impila').map(k=>MACCHINE[k].alto))*100;
 function provaAlto(S,cm){const min=Math.ceil(PALLET[S.o.epal].h/10+collo(S).alt*100);return cm>=min&&cm<=ALTO?'':cm>ALTO?`I nostri pallettizzatori arrivano a ${ALTO} cm. Più alto lo studiamo insieme.`:`Scrivi un’altezza da ${min} a ${ALTO} cm.`}
 function consiglia(S,f){
-  const P=PRODOTTI[S.prod],quadro=S.o.sacco==='quadro',c=f==='riempi'?(S.q<=200?['dr',...P.m]:P.m):f==='raggruppa'?(P.fard?[...(quadro?['bundlev','bundleh']:['bundleh','bundlev']),'cube','wrap']:['cube','wrap','bundleh','bundlev']):f==='impila'?['smart','pro','irb','prc','psm']:S.q/collo(S).per*collo(S).kg<=4000?['spw','wrap35','wrap60']:['wrap35','wrap60'];
+  const P=PRODOTTI[S.prod],quadro=['quadro','doppio'].includes(S.o.sacco),c=f==='riempi'?(S.q<=200?['dr',...P.m]:P.m):f==='raggruppa'?(P.fard?[...(quadro?['bundlev','bundleh']:['bundleh','bundlev']),'cube','wrap']:['cube','wrap','bundleh','bundlev']):f==='impila'?['smart','pro','irb','prc','psm']:S.q/collo(S).per*collo(S).kg<=4000?['spw','wrap35','wrap60']:['wrap35','wrap60'];
   const ok=c.filter(k=>!no(S,k)),va=ok.filter(k=>!lenta(S,k));return(f==='riempi'&&va.find(k=>forme(k).includes(S.o.sacco)))||va[0]||ok.sort((a,b)=>regge(S,b)-regge(S,a))[0]||DI(f)[0]}
 const componi=S=>{for(let i=0;i<2;i++)for(const f of fasi(S)){S.m[f]=consiglia(S,f);sistema(S)}return S}; // due giri: il pallet dipende dal pallettizzatore
 // dopo un cambio di prodotto, di peso o di macchina restano solo scelte che stanno insieme
@@ -164,10 +164,10 @@ function sistema(S){
   return squadra(S)}
 // tieni = la quantità l'ha detta il cliente: cambiando peso resta la sua
 const pesa=(S,kg,tieni)=>{const era=S.kg<5;S.kg=kg;S.lar=S.lun=S.spe=0;S.o.strati=0;if(era!==kg<5){S.o.dosa=kg<5?'multi':'netto';if(!tieni){S.q=kg<5?1000:400;S.fa=0}}return S};
-function prodotto(S,k,tieni){pesa(S,PRODOTTI[k].kg,tieni);S.prod=k;S.col=PRODOTTI[k].col;S.o.netto=PRODOTTI[k].polvere?0:1;S.o.dosa=S.kg<5?'multi':'netto';if(['sbs2000','sbs1200','mf52v'].includes(PRODOTTI[k].m[0]))S.o.sacco='quadro';return sistema(S)}
+function prodotto(S,k,tieni){pesa(S,PRODOTTI[k].kg,tieni);S.prod=k;S.col=PRODOTTI[k].col;S.o.netto=PRODOTTI[k].polvere?0:1;S.o.dosa=S.kg<5?'multi':'netto';if(['sbs2000','sbs1200','mf52v'].includes(PRODOTTI[k].m[0]))S.o.sacco=PRODOTTI[k].m[0]==='sbs2000'?'doppio':'quadro';return sistema(S)}
 const corsa=S=>S.kg<5?6000:2000; // fin dove arriva il cursore: a mano si può scrivere di più
 const ritmoOk=q=>Math.max(1,Math.min(99999,Math.round(q*100)/100)); // i centesimi servono a ritrovare il totale al giorno scritto dal cliente
-// oltre questo ritmo una macchina sola non basta: conta anche l’avvolgitore, che con i pallet leggeri è il primo a fermarsi
+// oltre questo ritmo una macchina sola non basta: conta anche l’avvolgipallet, che con i pallet leggeri è il primo a fermarsi
 const tetto=S=>{const m=(f,x)=>Math.max(0,...DI(f).filter(k=>!no(S,k)).map(k=>maxDi(S,k)))*x,p=collo(S).per;return Math.min(m('riempi',1),S.kg<5?m('raggruppa',p):1e9,Math.max(...DI('impila').map(k=>MACCHINE[k].max))*p,Math.max(...DI('avvolgi').map(k=>regge(S,k)))*carico(S).tot*p)};
 // quello che non va adesso, una riga per macchina
 function avvisi(S){
@@ -219,7 +219,8 @@ function combinazioni(S){
   let r=[{...S.m}];for(const f of fasi(S)){if(S.st[f]!=='nuova')continue;const n=[];for(const m of r)for(const k of DI(f)){const T={...S,m:{...m,[f]:k}};if(!no(T,k)&&!lenta(T,k))n.push(T.m)}r=n}
   return r}
 // la linea che nasce da una macchina scelta nell'elenco
-function intorno(S,k){
+function intorno(S,k){const col=S.col;S=attorno(S,k);S.col=col;return S}
+function attorno(S,k){
   const f=MACCHINE[k].f;for(const p of Object.keys(PRODOTTI).sort((a,b)=>PRODOTTI[b].m.includes(k)*(9-PRODOTTI[b].m.indexOf(k))-PRODOTTI[a].m.includes(k)*(9-PRODOTTI[a].m.indexOf(k)))){
     if(f==='raggruppa'&&PRODOTTI[p].kg>=5)continue;prodotto(S,p);if(k==='bundlev')S.o.sacco='quadro';
     for(const kg of f==='riempi'?[S.kg,...pesiOk(p)]:[S.kg]){pesa(S,kg);if(k==='bundlev')S.m.riempi='mf50';if(no(S,k))continue;const q=corsa(S),pr=collo(S).per;S.q=Math.max(50,Math.min(q,Math.round((f==='riempi'?maxDi(S,k):f==='avvolgi'?regge(S,k)*carico(S).tot*pr:maxDi(S,k)*pr)*.7/50)*50));
@@ -305,14 +306,14 @@ const aggiungi=(S,f)=>(f==='avvolgi'?['n','s','d']:Object.keys(TRATTI)).map(c=>{
 const it=(v,d=0)=>v.toLocaleString('it-IT',{maximumFractionDigits:d,useGrouping:'always'});
 const FARE={riempi:'Riempie i sacchi',raggruppa:'Raggruppa i sacchetti',impila:'Impila sul pallet',avvolgi:'Avvolge il pallet'},STATI={nuova:'Nuova',ho:'Ce l’ho già',mano:'A mano'};
 const MANO={riempi:'riempire i sacchi',raggruppa:'raggruppare i sacchetti',impila:'impilare',avvolgi:'avvolgere i pallet'};
-const nomeDi=(S,f)=>S.st[f]==='nuova'?MACCHINE[S.m[f]].nome+(S.m[f]==='p700'&&S.o.twin?' TWIN':doppia(S,S.m[f])?' con presa doppia':''):S.st[f]==='ho'?{riempi:'La tua insaccatrice',raggruppa:'La tua confezionatrice',impila:'Il tuo pallettizzatore',avvolgi:'Il tuo avvolgitore'}[f]:'A mano';
+const nomeDi=(S,f)=>S.st[f]==='nuova'?MACCHINE[S.m[f]].nome+(S.m[f]==='p700'&&S.o.twin?' TWIN':doppia(S,S.m[f])?' con presa doppia':''):S.st[f]==='ho'?{riempi:'La tua insaccatrice',raggruppa:'La tua confezionatrice',impila:'Il tuo pallettizzatore',avvolgi:'Il tuo avvolgipallet'}[f]:'A mano';
 const vede=(S,k,o)=>(o!=='mag'||rulli(S))&&!(PRODOTTI[S.prod].polvere&&(o==='netto'||o==='dosa'));
 const comandi=(S,k)=>COMANDI[k].filter(([o,,v])=>vede(S,k,o)&&v.length>1).map(([o,t,v])=>[o,t,o==='dosa'?v.filter(x=>x[0]!=='coclea'):o==='pezzi'?v.filter(x=>pezziOk(S,k).includes(x[0])):v]);
 const scelte=(S,k)=>comandi(S,k).map(([o,t,v])=>[t,o,(v.find(x=>x[0]===S.o[o])||v[0])[1]]).filter(x=>x[1]!=='aperta');
 const colloDi=S=>({sacco:'sacchi',fardello:'fardelli',scatola:'scatole',vassoio:'vassoi'})[collo(S).tipo];
 const pezzi=(S,f)=>{const pal=f==='avvolgi',t=S.tr[f],n=t.split('n').length-1,sup=pianta(S).link[f]?.sup,r=[];if(pal&&!rulli(S))return'Li sposta il muletto';for(const c of t)if(c!=='n')r.push(pal?c==='s'?'tavola girevole a sinistra':'tavola girevole a destra':TRATTI[c][0].toLowerCase());return[pal||sup==='rulli'?'Rulliera':'Nastro',...r].join(', ')};
 function riepilogo(S){
-  const n=numeri(S),c=carico(S),P=PRODOTTI[S.prod],p=pianta(S),r=[['Prodotto',P.nome],['Sacco',`${kgn(S.kg)}, ${{cuscino:'a cuscino',soffietti:'con soffietti',quadro:'a fondo quadro',doypack:'doypack'}[S.o.sacco]}`],['Sacco pieno',misureDi(S)+(S.lar?'':' (stima)')],['Quantità',`${it(S.q)} sacchi all’ora (${it(n.t,1)} t)${S.fa&&Math.abs(S.q-S.fa)>.5?`, oggi ${it(S.fa)}`:''}`]];
+  const n=numeri(S),c=carico(S),P=PRODOTTI[S.prod],p=pianta(S),r=[['Prodotto',P.nome],['Sacco',`${kgn(S.kg)}, ${{cuscino:'a cuscino',soffietti:'a soffietto',quattro:'a quattro saldature',quadro:'a fondo quadro',doppio:'a doppio fondo quadro',doypack:'Doypack',totani:'Totani'}[S.o.sacco]}`],['Sacco pieno',misureDi(S)+(S.lar?'':' (stima)')],['Quantità',`${it(S.q)} sacchi all’ora (${it(n.t,1)} t)${S.fa&&Math.abs(S.q-S.fa)>.5?`, oggi ${it(S.fa)}`:''}`]];
   p.F.forEach((f,i)=>{if(i)r.push(['Collegamento '+i,pezzi(S,f)]);r.push([FARE[f],nomeDi(S,f)+(S.st[f]==='nuova'?scelte(S,S.m[f]).filter(x=>x[2]!=='No'&&!['sacco','twin','epal'].includes(x[1])).map(x=>`, ${(x[2]==='Sì'?x[0]:x[1]==='netto'?x[2]:x[0]+' '+x[2]).toLowerCase()}`).join(''):'')])});
   if(c.per>1)r.push(['Confezione',`${c.per} sacchetti, ${it(c.lung*100)} × ${it(c.larg*100)} × ${it(c.alt*100)} cm`]);
   r.push(['Pallet',`${PALL[2].find(x=>x[0]===S.o.epal)[1]}: ${c.tot} ${colloDi(S)}, ${c.strati} strati, ${it(c.peso)} kg, alto ${it(c.alto,2)} m${S.o.alto?` (massimo ${S.o.alto} cm)`:''}, ${c.nome.toLowerCase()}`],['Disposizione',`${{dritta:'dritta',l:'a L',u:'a U',z:'a Z',tua:'su misura'}[S.forma]}, circa ${it(p.lati[0])} × ${it(p.lati[1])} m`]);
@@ -330,6 +331,6 @@ function leggi(t){
   if(S.forma==='tua'){const q=(p.get('t')||'').split('.');TR.forEach((f,i)=>{if(new RegExp(`^[${f==='avvolgi'?'nsd':'nsdpacm'}]{0,${MAXP}}$`).test(q[i]||''))S.tr[f]=q[i]||''})}else disponi(S,S.forma)
   for(const c of (p.get('o')||'').split('~')){const [k,v]=c.split('.');if(k==='strati'||k==='alto')S.o[k]=Math.max(0,Math.min(k==='alto'?ALTO:30,Math.round(+v)||0));else if(Object.hasOwn(VALORI,k)&&k in OPZIONI)S.o[k]=VALORI[k].find(x=>String(x)===v)??OPZIONI[k]}
   const mis=(p.get('d')||'').split('x').map(Number);if(mis.length>1&&mis[0]&&!provaMisure(S,...mis))[S.lar,S.lun,S.spe=0]=mis;S.note=(p.get('x')||'').slice(0,600);S.ipotesi=(p.get('h')||'').split('|').filter(v=>['sacco','quantità','persone'].includes(v));if(!p.get('g')&&!S.ipotesi.includes('persone'))S.ipotesi.push('persone');FASI.forEach((f,i)=>{const g=/^([hm])([1-9])$/.exec((p.get('g')||'').split('.')[i]||'');if(g){S.oggi[f]=g[1]==='h'?'ho':'mano';S.gente[f]=+g[2]}else if(S.st[f]!=='nuova')S.oggi[f]=S.st[f]});S.ore=Math.max(1,Math.min(24,Math.round(+p.get('r'))||8));S.fa=+p.get('y')>0?ritmoOk(+p.get('y')):0;sistema(S);if(pianta(S).urti.length)disponi(S,'dritta');return S}
-const REGOLE={PRODOTTI,MACCHINE,COMANDI,FASI,FAM,fasi,DI,PESI,FARE,FORME,TRATTI,COLL,TR,MAXP,RC,PASSO,STATI,OPZIONI,nuovo,copia,disponi,misure,misureDi,provaMisure,provaAlto,PALLETTI:PALL[2],collo,colloDi,carico,maxDi,doppia,rulli,magazzino,forme,kgn,no,lenta,uso,regge,chiesto,pesiOk,pezziOk,pesa,consiglia,componi,sistema,prodotto,corsa,ritmoOk,tetto,avvisi,ritmo,numeri,combinazioni,intorno,proposte,posa,pianta,aggiungi,pezzi,nel,area,tocca,comandi,nomeDi,riepilogo,comeOggi,squadra,marchio,A_TESTA,fatica,capienza,prossima,adegua,resta,suMisura,perche,varianti,cosa,scrivi,leggi,it};
+const REGOLE={MF,PRODOTTI,MACCHINE,COMANDI,FASI,FAM,fasi,DI,PESI,FARE,FORME,TRATTI,COLL,TR,MAXP,RC,PASSO,STATI,OPZIONI,nuovo,copia,disponi,misure,misureDi,provaMisure,provaAlto,PALLETTI:PALL[2],collo,colloDi,carico,maxDi,doppia,rulli,magazzino,forme,kgn,no,lenta,uso,regge,chiesto,pesiOk,pezziOk,pesa,consiglia,componi,sistema,prodotto,corsa,ritmoOk,tetto,avvisi,ritmo,numeri,combinazioni,intorno,proposte,posa,pianta,aggiungi,pezzi,nel,area,tocca,comandi,nomeDi,riepilogo,comeOggi,squadra,marchio,A_TESTA,fatica,capienza,prossima,adegua,resta,suMisura,perche,varianti,cosa,scrivi,leggi,it};
 if(nodo)module.exports=REGOLE;else g.REGOLE=REGOLE;
 })(typeof window!=='undefined'?window:globalThis);

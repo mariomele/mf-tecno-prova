@@ -42,12 +42,12 @@ const VISTE=[['Sposta la vista trascinando','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3
  ['Metti le barriere di protezione','M4 5v15M12 5v15M20 5v15M4 9h16M4 15h16',barriere,1]]
 VISTE.forEach(([n,d,f,t],i)=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(!i||t)b.setAttribute('aria-pressed',false);b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
 // comandi
-const n1=v=>v.toLocaleString('it-IT',{maximumFractionDigits:1}),NOMI_TIPO={sacchi:'sacchi',fardelli:'fardelli',scatole:'cartoni'}
+const n1=v=>v.toLocaleString('it-IT',{maximumFractionDigits:1}),NOMI_TIPO={sacchi:'sacchi',fardelli:'fardelli',scatole:'scatole'}
 const corta=()=>{const s=DEMO.S();return s.pro&&!s.auto?1340:0}   // la SMART PRO ha la linea più corta
 const scelta=(nome,v,dentro)=>`<label><input type="radio" name="${nome}" value="${v}"><span>${dentro}</span></label>`
 const fig=(d,w=34)=>`<svg width="${w}" height="24" viewBox="0 0 34 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`
 $$('p-modello').innerHTML=scelta('p-modello',0,'SMART<small>fino a 500/ora</small>')+scelta('p-modello',1,'SMART PRO<small>fino a 800/ora</small>')
-$$('p-tipo').innerHTML=scelta('p-tipo','sacchi',fig('M3 4c9 2 19 2 28 0-2 5-2 11 0 16-9-2-19-2-28 0 2-5 2-11 0-16z')+'Sacchi')+scelta('p-tipo','fardelli',fig('M4 3h8v8H4zM13 3h8v8h-8zM22 3h8v8h-8zM4 13h8v8H4zM13 13h8v8h-8zM22 13h8v8h-8z')+'Fardelli')+scelta('p-tipo','scatole',fig('M5 3h10v7h4V3h10v18H5z')+'Cartoni')
+$$('p-tipo').innerHTML=scelta('p-tipo','sacchi',fig('M3 4c9 2 19 2 28 0-2 5-2 11 0 16-9-2-19-2-28 0 2-5 2-11 0-16z')+'Sacchi')+scelta('p-tipo','fardelli',fig('M4 3h8v8H4zM13 3h8v8h-8zM22 3h8v8h-8zM4 13h8v8H4zM13 13h8v8h-8zM22 13h8v8h-8z')+'Fardelli')+scelta('p-tipo','scatole',fig('M5 3h10v7h4V3h10v18H5z')+'Scatole')
 $$('p-formato').innerHTML=[0,1,2].map(i=>scelta('p-formato',i,'')).join('')
 $$('p-testa').innerHTML=scelta('p-testa','forche',fig('M4 2h26v5H4zM6 8h3v10h5v3H6zM15 8h3v10h5v3h-8zM24 8h3v10h4v3h-7z')+'Forche')+scelta('p-testa','ventose',fig('M4 2h26v5H4zM8 8h3v6l4 6H4l4-6zM23 8h3v6l4 6H19l4-6z')+'Ventose')+scelta('p-testa','pinza',fig('M3 2h28v5H3zM3 8h5v13H3zM26 8h5v13h-5zM11 11h12v10H11z')+'Pinza')
 $$('p-pallet').innerHTML=scelta('p-pallet',1,'EPAL 1<small>80 × 120 cm</small>')+scelta('p-pallet',2,'EPAL 2<small>100 × 120 cm</small>')
@@ -90,7 +90,7 @@ function aggiorna(){
   segna('p-modello',s.pro);segna('p-tipo',s.tipo);segna('p-testa',s.testa);segna('p-pallet',s.epal);$$('p-auto').checked=!!s.auto
   document.querySelectorAll('#formati button').forEach((b,i)=>{const r=$$('p-formato').children[i],[mis,kg]=b.querySelector('small').innerHTML.split('<br>');r.children[1].innerHTML=`${b.firstChild.textContent}<small>${mis}</small><small>${kg}</small>`;r.children[0].checked=b.getAttribute('aria-pressed')==='true'})
   document.getElementsByName('p-testa').forEach((r,i)=>r.disabled=document.getElementById('testa-'+i).disabled)   // le regole testata-prodotto sono quelle della demo
-  DEMO.N.colli.material=DEMO.N.presa.material=s.tipo==='sacchi'?SACCO:TINTA
+  DEMO.N.colli.material=DEMO.N.presa.material=VESTITI[s.tipo]
   // disegni e conteggi li calcola il motore; si aggiornano sul posto per non perdere il fuoco della tastiera
   const v=[...document.querySelectorAll('#s-schema label')]
   if(!$$('nove').children.length)$$('nove').innerHTML=v.map((l,i)=>scelta('p-disp',i,'')).join('')
@@ -110,7 +110,7 @@ $$('c-ora').oninput=e=>{const v=+e.target.value;if(v>=10&&v<=3600){DEMO.S().camb
 $$('c-apri').onclick=()=>{const a=$$('c-riga').hidden;$$('c-riga').hidden=!a;$$('c-apri').setAttribute('aria-expanded',a)}
 $$('reale').onchange=e=>{fattore=+e.target.value}
 $$('alza').onclick=()=>{if(dato==='pro'){DEMO.imposta('pro',1);$$('p-vel').focus({preventScroll:true})}else{$$('p-auto').focus({preventScroll:true});$$('p-auto').click()}}
-let SACCO,TINTA   // sacchi con la stampa del video, fardelli e cartoni con i colori della demo
+let SACCO,VESTITI   // le confezioni di motore/confezioni.js, in forma di lato 1
 window.VETRINA={ripresa:()=>({}),pannello:()=>queueMicrotask(aggiorna),inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si)}
 if(parent!==window)VETRINA.apri(false)
 const carica=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)})
@@ -119,10 +119,11 @@ const carica=s=>new Promise((ok,no)=>{const e=document.createElement('script');e
   await carica('../../motore/three.min.js')
   const Vero=THREE.WebGLRenderer;let attrezzata
   THREE.WebGLRenderer=function(o){const r=new Vero(o),f=r.render.bind(r);r.render=(s,c)=>{if(!attrezzata){attrezzata=1;r.render=f;luci(r,s);r.render=dipingi}dipingi(s,c)};const dipingi=(s,c)=>{camera(c,s);f(s,c)};return r}
-  await carica('../../motore/modello.js');await carica('demo/schemi.js');await carica('demo/demo.js')
-  const [g,t]=await Promise.all([fetch('delivery/sacco.json').then(r=>r.json()),new THREE.TextureLoader().loadAsync('delivery/sacco.jpg')])
-  t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(g.u,2));b.setIndex(g.i);b.computeVertexNormals()
-  const N=DEMO.N;N.forme.sacchi=b;TINTA=N.colli.material;SACCO=new THREE.MeshStandardMaterial({map:t,roughness:.5})
+  await carica('../../motore/modello.js');await carica('../../motore/confezioni.js');await carica('demo/schemi.js');await carica('demo/demo.js')
+  const N=DEMO.N,CF=CONFEZIONI,m={lung:.585,larg:.35,alt:.14},p={lung:.2,larg:.15,alt:.0766},C={lung:.4,larg:.3,alt:.23,per:12,tipo:'fardello'};await CF.pronte
+  const lato1=(g,m)=>{g.scale(1/m.lung,1/m.alt,1/m.larg);for(const k of ['position','normal']){const a=g.attributes[k];for(let i=0;i<a.count;i++)a.setXYZ(i,a.getZ(i),a.getX(i),a.getY(i))}return g}   // qui la lunghezza sta su y e l'altezza su z
+  const box=CF.scatola({lung:.4,larg:.35,alt:.25});SACCO=CF.tinta({m,tipo:'soffietti'});VESTITI={sacchi:SACCO,fardelli:[CF.tinta({m:p,tipo:'cuscino'}),CF.pellicola()],scatole:box.mat}
+  N.forme={sacchi:lato1(CF.sacco(m,'soffietti'),m),fardelli:lato1(CF.mazzo(p,'cuscino',C,i=>new THREE.Matrix4().makeTranslation((i%2-.5)*.2,(Math.floor(i/4)+.5)*.0766,(Math.floor(i/2)%2-.5)*.15)),C),scatole:lato1(box.geo,{lung:.4,larg:.35,alt:.25})}
   // nastro d'arrivo accorciato e grigio, così la linea sta tutta nel riquadro; i sacchi nascono dentro il suo tunnel
   const col=N.arrivo.geometry.attributes.color;for(let i=0;i<col.count;i++)if(col.getZ(i)>.15&&col.getX(i)<.1)col.setXYZ(i,.5,.53,.55);col.needsUpdate=true
   const alt=N.arrivo.geometry.attributes.position;for(let i=0;i<alt.count;i++)alt.setZ(i,Math.min(alt.getZ(i),1150));alt.needsUpdate=true

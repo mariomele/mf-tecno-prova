@@ -7,32 +7,14 @@ const vista={fuoco:V(0,1,0),d:20,az:.5,el:.42},meta={fuoco:V(0,1,0),d:20,az:.5,e
 
 // ---------- sacco e pallet ----------
 const mtx=new T.Matrix4(),qt=new T.Quaternion(),SU=V(0,1,0),UNO=V(1,1,1);
-function etichetta(S){
-  const c=document.createElement('canvas');c.width=768;c.height=528;const g=c.getContext('2d');g.fillStyle=S.col;g.fillRect(0,0,768,528);g.fillStyle='#144182';g.fillRect(70,120,628,250);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
-  const P=R.PRODOTTI[S.prod].nome,t=R.marchio(S)||P;let n=150;do{g.font=`700 ${n}px "Space Grotesk",sans-serif`;n-=6}while(g.measureText(t).width>570&&n>30);g.fillText(t,384,250);
-  const k=new T.Color(S.col),chiaro=k.r*.3+k.g*.59+k.b*.11>.5;g.fillStyle=chiaro?'#0d1f3f':'#fff';const u=`${S.nome?P+', ':''}${R.kgn(S.kg)}`;n=62;do{g.font=`600 ${n}px "Space Grotesk",sans-serif`;n-=4}while(g.measureText(u).width>640&&n>24);g.fillText(u,384,438);
-  if(S.o.maniglia){g.fillStyle='#1b2333';g.beginPath();g.ellipse(34,264,14,92,0,0,7);g.fill()}
-  const x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;x.anisotropy=8;return x}
-function geoSacco(m,tipo,a=10,b=2,d=7){
-  const {lung:l,larg:w,alt:h}=m,g=new T.BoxGeometry(l*.98,h,w*.98,a,b,d),p=g.attributes.position,sq=tipo!=='cuscino',e=tipo==='quadro'||tipo==='blocco'?16:sq?9:3.2;
-  for(let i=0;i<p.count;i++){const u=p.getX(i)/(l*.49),v=p.getZ(i)/(w*.49),y=p.getY(i)/(h/2),go=(1-Math.pow(Math.abs(u),tipo==='blocco'||e>3.2&&tipo!=='soffietti'&&u<0?40:e)*.86)*(tipo==='doypack'?1-.62*Math.pow(Math.max(0,(u+1)/2),1.6):1)*(1-Math.pow(Math.abs(v),e)*(sq?.25:.8));p.setY(i,y>0?y*h/2*go:y*h/2*Math.pow(go,.35));p.setX(i,p.getX(i)*(1-.05*v*v*(sq?0:1)))}
-  g.computeVertexNormals();return g}
 let sacco={},collo={}; // il sacco, e quello che va sul pallet: lo stesso sacco, un fardello o una scatola
-const stileSacco=S=>['sbs2000','sbs1200'].includes(S.m.riempi)&&S.st.riempi==='nuova'?'blocco':S.o.sacco;
+const stileSacco=S=>S.o.sacco,CF=CONFEZIONI;
 function spoglia(){for(const q of new Set([sacco,collo])){q.mat?.forEach(m=>{if(m!==M.film){m.map?.dispose();m.dispose()}});q.geo?.dispose()}sacco={};collo={}}
-function vesti(S){spoglia();const m=R.misure(S),C=R.collo(S),lato=mat(S.col,{roughness:.6}),sopra=new T.MeshStandardMaterial({envMapIntensity:.22,map:etichetta(S),roughness:.6});sacco={m,geo:geoSacco(m,stileSacco(S)),mat:[lato,lato,sopra,lato,lato,lato]};
-  collo=C.per===1?sacco:C.tipo==='scatola'?{m:C,geo:new T.BoxGeometry(C.lung,C.alt,C.larg),mat:(c=>{const f=new T.MeshStandardMaterial({envMapIntensity:.22,map:cartone(S,1),roughness:.9}),u=new T.MeshStandardMaterial({envMapIntensity:.22,map:cartone(S,0),roughness:.9});return[c,c,u,c,f,f]})(mat('#cfa269',{roughness:.95}))}:{m:C,geo:mazzo(S,C,m),mat:[lato,sopra,C.tipo==='vassoio'?mat('#cfa269',{roughness:.95,side:T.DoubleSide}):M.film]};
+function vesti(S){spoglia();const m=R.misure(S),C=R.collo(S),tipo=stileSacco(S),nome=R.marchio(S),prodotto=R.PRODOTTI[S.prod].nome,peso=R.kgn(S.kg),stampa=CF.tinta({m,tipo,col:S.col,nome,prodotto,peso,maniglia:S.o.maniglia,zip:S.o.zip,carta:S.st.riempi==='nuova'&&['sbs2000','sbs1200'].includes(S.m.riempi)});sacco={m,geo:CF.sacco(m,tipo),mat:[stampa]};
+  collo=C.per===1?sacco:C.tipo==='scatola'?{m:C,...CF.scatola(C,{americana:S.m.raggruppa==='cube',nastro:S.o.sigilla==='nastro',nome,riga:`${C.per} × ${peso}, ${prodotto}`})}:{m:C,geo:CF.mazzo(m,tipo,C,i=>dentro(C,m,i)),mat:[stampa,C.tipo==='vassoio'?CF.vassoio():CF.pellicola()]};
   for(const q of[sacco,collo])q.geo.userData.tieni=1}
-function cartone(S,lato){const c=document.createElement('canvas');c.width=512;c.height=384;const g=c.getContext('2d');g.fillStyle='#cfa269';g.fillRect(0,0,512,384);if(!lato){g.fillStyle='#b98d53';g.fillRect(0,189,512,6);g.fillStyle=S.o.sigilla==='nastro'||S.m.raggruppa!=='cube'?'#e3c48f':'#c39657';g.fillRect(0,160,512,64)}
-  g.fillStyle=S.col;g.fillRect(lato?140:300,lato?110:20,lato?232:190,lato?164:120);g.fillStyle='#144182';g.fillRect(lato?140:300,lato?160:58,lato?232:190,lato?66:46);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';const w=R.marchio(S)||R.PRODOTTI[S.prod].nome;let n=48;do{g.font=`700 ${n}px "Space Grotesk",sans-serif`;n-=3}while(g.measureText(w).width>(lato?210:170)&&n>12);g.fillText(w,lato?256:395,lato?194:82);const x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;x.anisotropy=8;return x}
 // posto del sacchetto i dentro il fardello o la scatola, dal fondo
 function dentro(C,m,i){const [a,b,h]=C.ritto?[m.alt,m.larg,m.lung]:[m.lung,m.larg,m.alt],x=(i%C.nx-(C.nx-1)/2)*a,z=(Math.floor(i/C.nx)%C.ny-(C.ny-1)/2)*b,y=(Math.floor(i/C.nx/C.ny)+.5)*h;return new T.Matrix4().compose(C.gira?V(z,y,-x):V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(0,C.gira?Math.PI/2:0,C.ritto?Math.PI/2:0,'YZX')),UNO)}
-// sacchetti fusi in una sola forma, con il film o il vassoio attorno
-function mazzo(S,C,m){const b=C.per>10?geoSacco(m,stileSacco(S),4,1,2):geoSacco(m,stileSacco(S),6,1,4),P=[],N=[],U=[],I=[[],[],[]],P0=b.attributes.position,v=V(0,0,0),nm=new T.Matrix3();let o=0;
-  const metti=(g,q,dove)=>{const p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;nm.getNormalMatrix(q);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(q);P.push(v.x,v.y-C.alt/2,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);U.push(u.getX(i),u.getY(i))}g.groups.forEach((r,k)=>{const d=I[dove(k)];for(let i=r.start;i<r.start+r.count;i++)d.push(g.index.array[i]+o)});o+=p.count};
-  for(let i=0;i<C.per;i++)metti(b,dentro(C,m,i),k=>k===2?1:0);
-  if(C.tipo==='vassoio'){const h=C.alt*.45;for(const s of[-1,1]){metti(new T.BoxGeometry(C.lung,h,.006),new T.Matrix4().makeTranslation(0,h/2,s*(C.larg/2-.003)),()=>2);metti(new T.BoxGeometry(.006,h,C.larg),new T.Matrix4().makeTranslation(s*(C.lung/2-.003),h/2,0),()=>2)}}else metti(new T.BoxGeometry(C.lung,C.alt,C.larg),new T.Matrix4().makeTranslation(0,C.alt/2,0),()=>2);
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I.flat());let k=0;I.forEach((l,i)=>{g.addGroup(k,l.length,i);k+=l.length});b.dispose();return g}
 const nuovoSacco=(q=sacco)=>{const o=new T.Mesh(q.geo,q.mat);o.castShadow=o.receiveShadow=true;o.userData.sacco=1;return o},uno=()=>nuovoSacco(),nuovoCollo=()=>nuovoSacco(collo);
 const sacchi=(n,g,q=collo)=>{const c=new T.InstancedMesh(q.geo,q.mat,n);c.castShadow=c.receiveShadow=true;c.frustumCulled=false;c.count=0;c.userData.sacco=1;g.add(c);return c};
 const metti=(c,i,x,y,z,lungo)=>c.setMatrixAt(i,mtx.compose(V(x,y,z),qt.setFromAxisAngle(SU,lungo?0:Math.PI/2),UNO));
@@ -274,7 +256,7 @@ function ritrai(k){
   if(k==='avvolgi')return scatto(560,385,()=>{const s=con({impila:'mano',avvolgi:'mano'});vesti(s);const c=pallet(s,65),u=crea(s,'avvolgi');c.userData.avvolto(.5,0);const o=u.userData.mano;o.position.set(.35,0,1.35);o.rotation.y=Math.PI;o.userData.passo(.8,1);mondo.add(c,u);ombre(V(0,0,0),3);vedi(0,.98,.2,5.4,.5,.2)});
   const S=R.intorno(R.nuovo(),'smart');return fotoLinea(S,560,385)}
 const fotoLinea=(S,w=640,h=440)=>scatto(w,h,()=>{linea(S,{guarda:''});for(let i=0;i<20;i++)passo(.5);disegna(0);meta.el=.42;stringi(tutte(),.95)});
-function fotoMacchina(k,ho){const w=360,h=270,f=R.MACCHINE[k].f,S=R.intorno(R.nuovo(),k);if(ho)S.st[f]='ho';R.disponi(S,'dritta');S.o.mag=0;S.col='#e6d3a8';return scatto(w,h,()=>{linea(S,{guarda:f});for(let i=0;i<16;i++)passo(.5);disegna(0);const n=L.st[f];mondo.children.forEach(o=>{if(o!==n&&(f!=='avvolgi'||!L.viaggio.some(q=>q.g===o&&(q.fase?q.fase==='W':q.t>0&&q.t<1))))o.visible=false});const b=L.scatole[f].clone();b.max.y=Math.max(b.max.y,new T.Box3().setFromObject(n).max.y);adatta([b.min.x+(k==='psm'?1.4:k==='prc'?2.4:.2),0,b.min.z+.2],[b.max.x-(k==='prc'?1:.1),b.max.y,b.max.z-.1],.97)})}
+function fotoMacchina(k,ho){const w=360,h=270,f=R.MACCHINE[k].f,S=R.intorno(R.nuovo(),k);if(ho)S.st[f]='ho';R.disponi(S,'dritta');S.o.mag=0;S.col=R.MF;return scatto(w,h,()=>{linea(S,{guarda:f});for(let i=0;i<16;i++)passo(.5);disegna(0);const n=L.st[f];mondo.children.forEach(o=>{if(o!==n&&(f!=='avvolgi'||!L.viaggio.some(q=>q.g===o&&(q.fase?q.fase==='W':q.t>0&&q.t<1))))o.visible=false});const b=L.scatole[f].clone();b.max.y=Math.max(b.max.y,new T.Box3().setFromObject(n).max.y);adatta([b.min.x+(k==='psm'?1.4:k==='prc'?2.4:.2),0,b.min.z+.2],[b.max.x-(k==='prc'?1:.1),b.max.y,b.max.z-.1],.97)})}
 
 // le foto escono su bianco anche se in quel momento la scena è sul grigio di «oggi»
 const suBianco=f=>(...a)=>{const c=scena.background.clone();scena.background.set('#ffffff');try{return f(...a)}finally{scena.background.copy(c)}};

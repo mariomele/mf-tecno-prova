@@ -82,7 +82,7 @@ $('o-cicli').textContent=S.cicli;$('c-strati').value=D.strati;$('c-cambio').valu
     const s=schema(i,S.epal,D.lung,D.larg),P=D.p.P,g=l.querySelector('svg'),t=l.querySelector('small');
     // due strati affiancati: quello dispari e quello pari
     g.setAttribute('viewBox',`${-P/2-90} -690 ${2*P+430} 1380`);
-    g.innerHTML=s.strati.map((a,n)=>`<g transform="translate(${n*(P+250)})"><rect x="${-P/2}" y="-600" width="${P}" height="1200" fill="#cfa269"/>`+a.map(c=>{const w=c.giro?D.lung:D.larg,h=c.giro?D.larg:D.lung;return `<rect x="${c.x-w/2+8}" y="${-c.y-h/2+8}" width="${w-16}" height="${h-16}" rx="40" fill="${{sacchi:'#f2c500',fardelli:'#ee9a78',scatole:'#e0b57a'}[S.tipo]}" stroke="#14264a" stroke-width="22"/>`}).join('')+'</g>').join('');
+    g.innerHTML=s.strati.map((a,n)=>`<g transform="translate(${n*(P+250)})"><rect x="${-P/2}" y="-600" width="${P}" height="1200" fill="#cfa269"/>`+a.map(c=>{const w=c.giro?D.lung:D.larg,h=c.giro?D.larg:D.lung;return `<rect x="${c.x-w/2+8}" y="${-c.y-h/2+8}" width="${w-16}" height="${h-16}" rx="40" fill="${{sacchi:'#5b9bd8',fardelli:'#5b9bd8',scatole:'#e0b57a'}[S.tipo]}" stroke="#14264a" stroke-width="22"/>`}).join('')+'</g>').join('');
     const [a,b]=s.strati.map(x=>x.length);
     t.innerHTML=`${a===b?a:a+' e '+b} per strato`+(s.come?`, ${s.come.toLowerCase()}`:'')+(s.sporge>=1?`<em>sporge ${num(s.sporge)} mm</em>`:'');
   });
