@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MF CUBE o WRAP AROUND? Confronto, proposta MF TECNO</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../prova/mf-confronto.css"><style>
+/* misure e colori rilevati dalla pagina vera di mftecno.com */
+:root{--blu:#28477d;--celeste:#6ec6fb;--fondo:#f5f5f5;--testo:#2a2d30;--grigio:#6b6f74;--bianco:#fff;--font:Satoshi,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--testo);font:400 15.2px/1.7 var(--font)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+header{max-width:1400px;margin:auto;padding:10px 40px 0}
+.sopra{display:flex;justify-content:flex-end;gap:24px;color:var(--grigio);font-size:15px}
+.menu{display:flex;align-items:center;white-space:nowrap;gap:clamp(20px,3vw,44px);padding-top:28px;font-weight:500;font-size:17px;color:var(--testo)}
+.menu img{width:164px;display:block}.menu .tasto{margin-left:auto;background:var(--celeste);color:#0f2a52;border-radius:40px;padding:9px 26px;font-weight:700;white-space:nowrap}
+main{max-width:1360px;margin:auto;padding:48px 20px 56px}
+.briciole{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 48px;padding:0;list-style:none;color:var(--blu);font-weight:500}
+.briciole li+li::before{content:"/";margin-right:6px;color:var(--grigio)}.briciole [aria-current]{color:var(--grigio)}
+.eroe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px}
+.scheda{position:relative;aspect-ratio:1;background:var(--bianco);border-radius:30px;overflow:hidden}
+.vista{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.vista.attiva{opacity:1;visibility:visible;transition:opacity .5s ease}
+.foto{padding:48px}.reale{object-fit:cover}
+
+.menu .qui{text-decoration:underline;text-decoration-color:var(--celeste);text-decoration-thickness:3px;text-underline-offset:8px}
+@media(max-width:1200px){.menu a:not(.tasto):not(.marchio),.sopra{display:none}}
+@media(max-width:860px){header{padding:4px 20px 0}.menu{gap:16px;padding-top:12px}.menu .tasto{font-size:14px;padding:9px 14px}.menu img{width:130px}}
+@media(max-width:380px){.menu{gap:10px}.menu .tasto{font-size:13px;padding:9px 10px}.menu img{width:104px}}
+@media(min-width:600px) and (max-width:1200px){.menu .qui{display:block!important}}
+.vicine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:72px}.vicine a{display:flex;align-items:center;gap:18px;padding:12px 24px 12px 12px;background:var(--bianco);border-radius:20px}.vicine a:hover{text-decoration:none;box-shadow:0 6px 28px rgb(20 40 80/.14)}.vicine a+a{flex-direction:row-reverse;text-align:right;padding:12px 12px 12px 24px}
+.vicine img{flex:none;width:104px;height:104px;border-radius:14px;object-fit:contain}.vicine span{flex:1;min-width:0;color:var(--grigio)}.vicine b{display:block;color:var(--blu);font-size:20px;line-height:1.3}
+.piede{background:var(--bianco)}.piede div{display:flex;flex-wrap:wrap;align-items:center;gap:20px 56px;max-width:1360px;margin:auto;padding:36px 20px}.piede p{margin:0}.piede a{color:var(--blu);font-weight:500}
+@media(max-width:600px){.vicine{gap:12px;margin-top:48px}.vicine a,.vicine a+a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;text-align:left}.vicine a+a{align-items:flex-end;text-align:right}.vicine img{width:80px;height:80px}.vicine b{font-size:17px}}
+</style></head><body><header>
+<nav class="sopra" aria-label="Servizio"><a href="https://www.mftecno.com/it/assistenza-mf-tecno/" target="_blank" rel="noopener">Assistenza</a><a href="https://www.mftecno.com/it/contatti/" target="_blank" rel="noopener">Contatti</a><a href="https://www.mftecno.com/it/mf-magazine/" target="_blank" rel="noopener">News</a><a href="https://www.mftecno.com/it/live-showroom/" target="_blank" rel="noopener">Live Showroom</a><a href="https://www.mftecno.com/it/careers/" target="_blank" rel="noopener">Lavora con noi</a><a href="https://www.mftecno.com/it/faq-mftecno/" target="_blank" rel="noopener">FAQ</a></nav>
+<nav class="menu" aria-label="Principale"><a class="marchio" href="indice.html"><img src="../pca-smart/source/logo-esteso.svg" alt="MF TECNO"></a><a class="qui" href="indice.html">Macchinari</a><a href="https://www.mftecno.com/it/prodotti/" target="_blank" rel="noopener">I tuoi prodotti</a><a href="https://www.mftecno.com/it/stili-di-confezione/" target="_blank" rel="noopener">Stili di Confezione</a><a href="https://www.mftecno.com/it/impianti-completi-di-confezionamento/" target="_blank" rel="noopener">Impianti completi</a><a href="https://www.mftecno.com/it/azienda/" target="_blank" rel="noopener">Chi siamo</a><a class="tasto" href="https://www.mftecno.com/it/richiesta/" target="_blank" rel="noopener">Parlaci del tuo progetto</a></nav>
+</header>
+<main><ol class="briciole"><li><a href="indice.html">Home</a></li><li><a href="indice.html">Macchinari</a></li><li><a href="indice.html#cartonatrici">Cartonatrici</a></li><li aria-current="page">Confronto</li></ol>
+<section class="mfc" data-mf-confronto="cartonatrici">
+<h1 class="mfc-titolo">MF CUBE o WRAP AROUND?</h1>
+<p class="mfc-testo">La prima riempie la scatola dall’alto, la seconda piega il cartone attorno al prodotto.</p>
+<ul class="mfc-elenco">
+<li data-mf-macchina="cartonatrice-mf-cube"><img src="../prova/img/cube-3d.jpg" alt="MF CUBE, modello 3D" width="640" height="640" loading="lazy"><h2>MF CUBE</h2><p>Forma la scatola, la riempie dall’alto e la chiude.</p><p class="mfc-vie"><a href="https://www.mftecno.com/it/richiesta/?tipo=preventivo&amp;product=cartonatrice-mf-cube">Contattaci</a><a href="mockup-cube.html">Vedi la scheda</a></p></li>
+<li data-mf-macchina="cartonatrice-wrap-around"><img src="../prova/img/wrap-3d.jpg" alt="WRAP AROUND, modello 3D" width="640" height="640" loading="lazy"><h2>WRAP AROUND</h2><p>Piega il cartone attorno al prodotto: scatole e vassoi aderenti.</p><p class="mfc-vie"><a href="https://www.mftecno.com/it/richiesta/?tipo=preventivo&amp;product=cartonatrice-wrap-around">Contattaci</a><a href="mockup-wrap.html">Vedi la scheda</a></p></li>
+</ul>
+<details class="mfc-dati"><summary>Tutti i dati delle 2 macchine</summary><div class="mfc-scorri" tabindex="0" role="region" aria-label="Dati delle macchine"><table><thead><tr><td></td><th scope="col">MF CUBE</th><th scope="col">WRAP AROUND</th></tr></thead><tbody>
+<tr><th scope="row">Velocità massima</th><td>720 scatole all’ora</td><td>1.200 scatole all’ora</td></tr>
+<tr><th scope="row">Scatole</th><td>Scatola americana</td><td>Vassoi, plateau, cassa americana</td></tr>
+<tr><th scope="row">Scatola più piccola</th><td>300 × 300 × 250 mm</td><td>200 × 100 × 100 mm</td></tr>
+<tr><th scope="row">Scatola più grande</th><td>600 × 500 × 550 mm</td><td>600 × 400 × 370 mm</td></tr>
+<tr><th scope="row">Potenza installata</th><td>18 kW</td><td>30 kW</td></tr>
+<tr><th scope="row">Aria compressa</th><td>450 Nl al minuto</td><td>300 Nl al minuto</td></tr>
+</tbody></table></div></details>
+<p class="mfc-nota">Valori massimi di sito e catalogo, senza fermate e cambi di formato. Misure 3D indicative. La scelta finale si conferma con un tecnico.</p>
+</section>
+</main>
+<footer class="piede"><div><a href="indice.html"><img src="../pca-smart/source/logo-esteso.svg" alt="MF TECNO, tutte le macchine" width="150"></a><p>Via del Lavoro, 9<br>06083 Bastia Umbra (PG)</p><p><a href="tel:+390758043623">+39 075 8043623</a><br><a href="mailto:info@mftecno.com">info@mftecno.com</a></p></div></footer><script type="module" src="pagina.js"></script></body></html>

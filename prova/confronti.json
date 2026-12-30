@@ -1,0 +1,1241 @@
+{
+ "prodotti": {
+  "pellet": "Pellet",
+  "crocchette": "Pet food",
+  "mangime": "Mangime",
+  "sementi": "Semi e cereali",
+  "riso": "Riso e legumi",
+  "farina": "Farina",
+  "zucchero": "Zucchero e sale",
+  "caffe": "Caffè",
+  "frutta": "Frutta secca",
+  "forno": "Pasta e caramelle",
+  "lettiera": "Lettiera",
+  "plastica": "Granuli plastici",
+  "inerti": "Sabbia e ghiaia"
+ },
+ "nota": "Valori massimi di sito e catalogo, senza fermate e cambi di formato. Misure 3D indicative. La scelta finale si conferma con un tecnico.",
+ "famiglie": {
+  "piccole": {
+   "cosa": "confezioni",
+   "prodotti": [
+    "riso",
+    "farina",
+    "zucchero",
+    "caffe",
+    "frutta",
+    "crocchette",
+    "forno"
+   ],
+   "pesi": [
+    0.5,
+    1,
+    3,
+    5
+   ],
+   "cursore": [
+    300,
+    7200,
+    100,
+    1800
+   ],
+   "domanda": "Che confezione vuoi?",
+   "risposte": [
+    "Va bene tutto",
+    "A cuscino",
+    "A fondo quadro",
+    "Doypack",
+    "Sottovuoto"
+   ],
+   "partenza": [
+    "confezionatrice-verticale-mf-50",
+    "confezionatrice-verticale-mf-52"
+   ],
+   "macchine": [
+    {
+     "slug": "confezionatrice-verticale-mf-50",
+     "m": "mf50",
+     "nome": "MF 50",
+     "img": "img/mf50-3d.jpg",
+     "vel": 6300,
+     "che": "Piccola e veloce, per confezioni fino a 1 kg.",
+     "punti": [
+      "La più veloce delle tre verticali: 105 confezioni al minuto nella versione Speedy",
+      "Occupa meno di 1 m²",
+      "Anche con film biodegradabili"
+     ],
+     "kg": [
+      0.5,
+      1
+     ],
+     "fa": [
+      "A cuscino",
+      "A fondo quadro",
+      "Doypack"
+     ],
+     "prodotti": [
+      "riso",
+      "farina",
+      "zucchero",
+      "frutta",
+      "crocchette",
+      "caffe"
+     ],
+     "formato": [
+      180,
+      280
+     ],
+     "kw": 16,
+     "litri": null
+    },
+    {
+     "slug": "confezionatrice-verticale-mf-52",
+     "m": "mf52",
+     "nome": "MF 52",
+     "img": "img/mf52-3d.jpg",
+     "vel": 4800,
+     "che": "Fa quasi ogni forma di sacchetto, fino a 5 kg.",
+     "punti": [
+      "Sei stili di confezione, compreso il doppio fondo quadro",
+      "Fino a 5 kg: cinque volte la MF 50",
+      "80 confezioni al minuto"
+     ],
+     "kg": [
+      0.5,
+      5
+     ],
+     "fa": [
+      "A cuscino",
+      "A fondo quadro",
+      "Doypack"
+     ],
+     "prodotti": [
+      "riso",
+      "farina",
+      "zucchero",
+      "caffe",
+      "frutta",
+      "crocchette",
+      "forno"
+     ],
+     "formato": [
+      330,
+      400
+     ],
+     "kw": 16,
+     "litri": null
+    },
+    {
+     "slug": "confezionatrice-verticale-mf-52-vacuum",
+     "m": "mf52v",
+     "nome": "MF 52 VACUUM",
+     "img": "img/mf52v-3d.jpg",
+     "vel": 1200,
+     "che": "Confezioni sottovuoto, compatte e a lunga durata.",
+     "punti": [
+      "Confezioni sottovuoto compatte e squadrate",
+      "Usa film accoppiati per il vuoto",
+      "Stampante e controllo peso su richiesta"
+     ],
+     "kg": [
+      0.5,
+      5
+     ],
+     "fa": [
+      "A fondo quadro",
+      "Sottovuoto"
+     ],
+     "prodotti": [
+      "riso",
+      "farina",
+      "caffe",
+      "crocchette"
+     ],
+     "formato": [
+      185,
+      200
+     ],
+     "kw": 19,
+     "litri": null
+    },
+    {
+     "slug": "flow-pack",
+     "m": "flow",
+     "nome": "Flowpack",
+     "img": "img/flow-3d.jpg",
+     "vel": 7200,
+     "che": "Avvolge nel film i prodotti che arrivano distesi sul nastro.",
+     "punti": [
+      "Per prodotti interi, non per granuli",
+      "Fino a 120 confezioni al minuto",
+      "La potenza più bassa: 4 kW"
+     ],
+     "kg": null,
+     "fa": [
+      "A cuscino"
+     ],
+     "prodotti": [
+      "forno"
+     ],
+     "formato": null,
+     "kw": 4,
+     "litri": null
+    }
+   ]
+  },
+  "confezionatrici": {
+   "cosa": "sacchi",
+   "prodotti": [
+    "mangime",
+    "pellet",
+    "sementi",
+    "crocchette",
+    "plastica",
+    "inerti"
+   ],
+   "pesi": [
+    5,
+    10,
+    20,
+    25,
+    50
+   ],
+   "cursore": [
+    50,
+    1800,
+    50,
+    900
+   ],
+   "domanda": "Che sacco vuoi?",
+   "risposte": [
+    "Va bene tutto",
+    "A cuscino",
+    "A fondo quadro",
+    "Doypack",
+    "Sottovuoto"
+   ],
+   "partenza": [
+    "confezionatrice-verticale-mf-54",
+    "confezionatrice-verticale-mf-60"
+   ],
+   "macchine": [
+    {
+     "slug": "confezionatrice-verticale-mf-54",
+     "m": "mf54",
+     "nome": "MF 54",
+     "img": "img/mf54-3d.jpg",
+     "vel": 1200,
+     "che": "Per i sacchi medi, da 5 a 20 kg.",
+     "punti": [
+      "Disponibile anche in versione Doypack, con zip",
+      "Fa anche i sacchi più stretti: da 100 mm",
+      "8 kW installati"
+     ],
+     "kg": [
+      5,
+      20
+     ],
+     "fa": [
+      "A cuscino",
+      "A fondo quadro",
+      "Doypack"
+     ],
+     "prodotti": [
+      "mangime",
+      "pellet",
+      "sementi",
+      "crocchette",
+      "inerti"
+     ],
+     "formato": [
+      480,
+      680
+     ],
+     "kw": 8,
+     "litri": 30
+    },
+    {
+     "slug": "confezionatrice-verticale-mf-58",
+     "m": "mf58",
+     "nome": "MF 58",
+     "img": "img/mf58-3d.jpg",
+     "vel": 1200,
+     "che": "Per i sacchi medio-grandi, da 5 a 30 kg.",
+     "punti": [
+      "Il doppio del volume della MF 54, con la stessa potenza",
+      "Bobina fino a 1200 mm di fascia",
+      "Lavora anche il terriccio"
+     ],
+     "kg": [
+      5,
+      30
+     ],
+     "fa": [
+      "A cuscino",
+      "A fondo quadro"
+     ],
+     "prodotti": [
+      "mangime",
+      "pellet",
+      "sementi",
+      "crocchette",
+      "plastica",
+      "inerti"
+     ],
+     "formato": [
+      580,
+      980
+     ],
+     "kw": 8,
+     "litri": 60
+    },
+    {
+     "slug": "confezionatrice-verticale-mf-60",
+     "m": "mf60",
+     "nome": "MF 60",
+     "img": "img/mf60-3d.jpg",
+     "vel": 1200,
+     "che": "Per i sacchi più grandi e pesanti, da 5 a 50 kg.",
+     "punti": [
+      "Arriva a 50 kg",
+      "Il sacco più grande della famiglia: 630 × 1080 mm",
+      "Maniglia e soffietti laterali su richiesta"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "A cuscino",
+      "A fondo quadro"
+     ],
+     "prodotti": [
+      "mangime",
+      "sementi",
+      "crocchette",
+      "plastica"
+     ],
+     "formato": [
+      630,
+      1080
+     ],
+     "kw": 10,
+     "litri": 80
+    },
+    {
+     "slug": "confezionatrice-verticale-mf-60-vacuum",
+     "m": "mf60v",
+     "nome": "MF 60 VACUUM",
+     "img": "img/mf60v-3d.jpg",
+     "vel": 100,
+     "che": "Sacchi grandi sottovuoto.",
+     "punti": [
+      "Sacchi sottovuoto compatti e squadrati",
+      "Per produzioni lente: 100 sacchi all’ora",
+      "Controllo peso su richiesta"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "A fondo quadro",
+      "Sottovuoto"
+     ],
+     "prodotti": [
+      "crocchette"
+     ],
+     "formato": [
+      390,
+      600
+     ],
+     "kw": 26,
+     "litri": null
+    },
+    {
+     "slug": "ffs-formatrice-tubolare",
+     "m": "tube",
+     "nome": "MF TUBE",
+     "img": "img/tube-3d.jpg",
+     "vel": 1800,
+     "che": "Parte da una bobina già a tubo ed è la più veloce.",
+     "punti": [
+      "La più veloce della famiglia: 1.800 sacchi all’ora",
+      "Lavora anche le polveri",
+      "Acciaio inox e sollevatore elettrico della bobina"
+     ],
+     "kg": [
+      10,
+      25
+     ],
+     "fa": [
+      "A cuscino"
+     ],
+     "prodotti": [
+      "mangime",
+      "pellet",
+      "sementi",
+      "crocchette",
+      "plastica",
+      "inerti"
+     ],
+     "formato": [
+      480,
+      900
+     ],
+     "kw": 20,
+     "litri": null
+    }
+   ]
+  },
+  "buste": {
+   "cosa": "buste",
+   "prodotti": [
+    "frutta",
+    "crocchette"
+   ],
+   "pesi": [
+    0.5,
+    1,
+    3,
+    5
+   ],
+   "cursore": [
+    200,
+    3000,
+    100,
+    1000
+   ],
+   "domanda": "Da cosa parti?",
+   "risposte": [
+    "Buste già pronte",
+    "Bobina di film"
+   ],
+   "partenza": [
+    "insaccatrice-automatica-mf-pouch-1000",
+    "insaccatrice-automatica-mf-pouch-3000"
+   ],
+   "macchine": [
+    {
+     "slug": "insaccatrice-automatica-mf-pouch-1000",
+     "m": "pouch1000",
+     "nome": "MF POUCH 1000",
+     "img": "img/pouch1000-3d.jpg",
+     "vel": 1200,
+     "che": "Buste già pronte, anche con zip. Sta in poco spazio.",
+     "punti": [
+      "La potenza più bassa: 7,5 kW",
+      "Fa anche le buste piccole: da 100 × 100 mm",
+      "Apre e presenta la busta in un solo punto"
+     ],
+     "kg": [
+      0.5,
+      3
+     ],
+     "fa": [
+      "Buste già pronte"
+     ],
+     "prodotti": [
+      "frutta",
+      "crocchette"
+     ],
+     "formato": [
+      200,
+      400
+     ],
+     "kw": 7.5,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-mf-pouch-3000",
+     "m": "pouch3000",
+     "nome": "MF POUCH 3000",
+     "img": "img/pouch3000-3d.jpg",
+     "vel": 3000,
+     "che": "La più veloce, per grandi produzioni di piccoli formati.",
+     "punti": [
+      "3.000 buste all’ora",
+      "La busta più grande: 260 × 550 mm",
+      "Controllo peso e metal detector"
+     ],
+     "kg": [
+      0.5,
+      5
+     ],
+     "fa": [
+      "Buste già pronte"
+     ],
+     "prodotti": [
+      "frutta",
+      "crocchette"
+     ],
+     "formato": [
+      260,
+      550
+     ],
+     "kw": 25,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-mf-pouch-3000-flexi",
+     "m": "flexi",
+     "nome": "MF POUCH 3000 FLEXI",
+     "img": "img/flexi-3d.jpg",
+     "vel": 2400,
+     "che": "Una macchina sola per buste già pronte e buste da bobina.",
+     "punti": [
+      "L’unica delle tre che parte anche dalla bobina",
+      "Fa anche il sacco a cuscino",
+      "Cambio formato rapido"
+     ],
+     "kg": [
+      0.5,
+      4
+     ],
+     "fa": [
+      "Buste già pronte",
+      "Bobina di film"
+     ],
+     "prodotti": [
+      "frutta",
+      "crocchette"
+     ],
+     "formato": [
+      260,
+      450
+     ],
+     "kw": 40,
+     "litri": null
+    }
+   ]
+  },
+  "carta": {
+   "cosa": "sacchi",
+   "prodotti": [
+    "farina",
+    "zucchero",
+    "lettiera"
+   ],
+   "pesi": [
+    1,
+    3,
+    5,
+    10,
+    15
+   ],
+   "cursore": [
+    200,
+    2000,
+    100,
+    1000
+   ],
+   "partenza": [
+    "insaccatrice-sbs-2000-sacchi-doppio-fondo-quadro",
+    "sbs-1200"
+   ],
+   "macchine": [
+    {
+     "slug": "insaccatrice-sbs-2000-sacchi-doppio-fondo-quadro",
+     "m": "sbs2000",
+     "nome": "SBS 2000",
+     "img": "img/sbs2000-3d.jpg",
+     "vel": 2000,
+     "che": "Sacchetti di carta per farina, zucchero e sale.",
+     "punti": [
+      "2.000 sacchi all’ora",
+      "Confezioni da 500 g a 5 kg",
+      "Aspira le polveri mentre riempie"
+     ],
+     "kg": [
+      0.5,
+      5
+     ],
+     "fa": [],
+     "prodotti": [
+      "farina",
+      "zucchero"
+     ],
+     "formato": [
+      190,
+      430
+     ],
+     "kw": 26,
+     "litri": null
+    },
+    {
+     "slug": "sbs-1200",
+     "m": "sbs1200",
+     "nome": "SBS 1200",
+     "img": "img/sbs1200-3d.jpg",
+     "vel": 1200,
+     "che": "Sacchi di carta più grandi, per lettiera e carbone.",
+     "punti": [
+      "Fino a 15 kg: tre volte la SBS 2000",
+      "Usa anche la carta con maniglia",
+      "Sacchi fino a 315 × 180 × 550 mm"
+     ],
+     "kg": [
+      3,
+      15
+     ],
+     "fa": [],
+     "prodotti": [
+      "lettiera"
+     ],
+     "formato": [
+      315,
+      550
+     ],
+     "kw": 22,
+     "litri": null
+    }
+   ]
+  },
+  "insaccatrici": {
+   "cosa": "sacchi",
+   "prodotti": [
+    "sementi",
+    "mangime",
+    "farina",
+    "zucchero",
+    "crocchette",
+    "riso"
+   ],
+   "pesi": [
+    5,
+    10,
+    25,
+    50
+   ],
+   "cursore": [
+    50,
+    1500,
+    50,
+    700
+   ],
+   "domanda": "Di cosa è fatto il sacco?",
+   "risposte": [
+    "Va bene tutto",
+    "Carta",
+    "Plastica (PE)",
+    "Rafia laminata",
+    "Rafia tessuta"
+   ],
+   "partenza": [
+    "insaccatrice-automatica-iaba-800-s",
+    "insaccatrice-automatica-iaba-1000"
+   ],
+   "macchine": [
+    {
+     "slug": "insaccatrice-semiautomatica",
+     "m": "dr",
+     "nome": "Serie DR",
+     "img": "img/dr-3d.jpg",
+     "vel": 600,
+     "che": "L’operatore mette il sacco, la macchina pesa e chiude.",
+     "punti": [
+      "Semiautomatica: la più semplice",
+      "Compatta, facile da collocare",
+      "Lavora anche la rafia tessuta"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "Carta",
+      "Plastica (PE)",
+      "Rafia laminata",
+      "Rafia tessuta"
+     ],
+     "prodotti": [
+      "sementi",
+      "farina",
+      "zucchero",
+      "crocchette",
+      "riso",
+      "mangime"
+     ],
+     "formato": [
+      600,
+      1000
+     ],
+     "kw": null,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-iaba-600",
+     "m": "iaba600",
+     "nome": "IABA 600",
+     "img": "img/iaba600-3d.jpg",
+     "vel": 600,
+     "che": "Automatica, per granuli e polveri.",
+     "punti": [
+      "Tre versioni, una dedicata alle farine",
+      "Lavora anche la rafia tessuta",
+      "Sacchi lisci, a soffietto e Pinch Top"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "Carta",
+      "Plastica (PE)",
+      "Rafia laminata",
+      "Rafia tessuta"
+     ],
+     "prodotti": [
+      "sementi",
+      "farina",
+      "zucchero",
+      "riso"
+     ],
+     "formato": [
+      600,
+      1100
+     ],
+     "kw": null,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-iaba-800-s",
+     "m": "iaba800",
+     "nome": "IABA 800 S",
+     "img": "img/iaba800-3d.jpg",
+     "vel": 800,
+     "che": "Semplice e robusta, per i granuli.",
+     "punti": [
+      "Magazzino sacchi automatico a 3 posizioni",
+      "Si adatta da sola ai diversi formati",
+      "800 sacchi all’ora"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "Carta",
+      "Plastica (PE)",
+      "Rafia laminata"
+     ],
+     "prodotti": [
+      "sementi",
+      "mangime",
+      "zucchero",
+      "crocchette",
+      "riso"
+     ],
+     "formato": [
+      550,
+      1100
+     ],
+     "kw": null,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-iaba-1000",
+     "m": "iaba1000",
+     "nome": "IABA 1000",
+     "img": "img/iaba1000-3d.jpg",
+     "vel": 1000,
+     "che": "Per alte produzioni di granuli.",
+     "punti": [
+      "1.000 sacchi all’ora",
+      "Configurazione modulare",
+      "Sonda di disaerazione e vibrazione dei sacchi"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "Carta",
+      "Plastica (PE)",
+      "Rafia laminata"
+     ],
+     "prodotti": [
+      "sementi",
+      "mangime",
+      "zucchero",
+      "crocchette",
+      "riso"
+     ],
+     "formato": [
+      600,
+      1100
+     ],
+     "kw": null,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-universal-1200",
+     "m": "uni1200",
+     "nome": "Universal 1200",
+     "img": "img/uni1200-3d.jpg",
+     "vel": 1150,
+     "che": "Cambia formato da sola, da 2 a 50 kg.",
+     "punti": [
+      "Parte da soli 2 kg",
+      "Si adatta da sola ai diversi formati",
+      "Molti modi di chiudere il sacco"
+     ],
+     "kg": [
+      2,
+      50
+     ],
+     "fa": [
+      "Carta",
+      "Plastica (PE)",
+      "Rafia laminata"
+     ],
+     "prodotti": [
+      "sementi",
+      "mangime",
+      "zucchero",
+      "crocchette",
+      "riso"
+     ],
+     "formato": [
+      550,
+      1100
+     ],
+     "kw": null,
+     "litri": null
+    },
+    {
+     "slug": "insaccatrice-automatica-iaba-600-d",
+     "m": "iaba600d",
+     "nome": "IABA 600 D",
+     "img": "img/iaba600d-3d.jpg",
+     "vel": 1500,
+     "che": "Due stazioni di riempimento: la più veloce.",
+     "punti": [
+      "1.500 sacchi all’ora: la più veloce",
+      "Doppia stazione di riempimento",
+      "Per granuli e per polveri"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [
+      "Carta",
+      "Plastica (PE)",
+      "Rafia laminata"
+     ],
+     "prodotti": [
+      "sementi",
+      "mangime",
+      "farina",
+      "zucchero",
+      "riso"
+     ],
+     "formato": [
+      600,
+      1100
+     ],
+     "kw": null,
+     "litri": null
+    }
+   ]
+  },
+  "fardellatrici": {
+   "cosa": "fardelli",
+   "prodotti": [
+    "farina",
+    "zucchero",
+    "crocchette"
+   ],
+   "pesi": [],
+   "cursore": [
+    60,
+    600,
+    20,
+    400
+   ],
+   "domanda": "Come arrivano i sacchetti?",
+   "risposte": [
+    "Distesi",
+    "In piedi"
+   ],
+   "partenza": [
+    "fardellatrice-mf-bundlee-h",
+    "fardellatrice-mf-bundlee-v"
+   ],
+   "macchine": [
+    {
+     "slug": "fardellatrice-mf-bundlee-h",
+     "m": "bundleh",
+     "nome": "Fardellatrice Orizzontale",
+     "img": "img/bundleh-3d.jpg",
+     "vel": 600,
+     "che": "Raggruppa i sacchetti distesi e li stringe nel film.",
+     "punti": [
+      "Per sacchi a cuscino, a soffietto e astucci",
+      "Moto continuo",
+      "Temperatura del tunnel regolabile dal pannello"
+     ],
+     "kg": null,
+     "fa": [
+      "Distesi"
+     ],
+     "prodotti": null,
+     "formato": null,
+     "kw": 14,
+     "litri": null
+    },
+    {
+     "slug": "fardellatrice-mf-bundlee-v",
+     "m": "bundlev",
+     "nome": "Fardellatrice Verticale",
+     "img": "img/bundlev-3d.jpg",
+     "vel": 600,
+     "che": "Raggruppa i sacchetti in piedi.",
+     "punti": [
+      "Per sacchetti a fondo quadro, brick e astucci",
+      "Motori brushless",
+      "Struttura in acciaio inox"
+     ],
+     "kg": null,
+     "fa": [
+      "In piedi"
+     ],
+     "prodotti": null,
+     "formato": null,
+     "kw": 14,
+     "litri": null
+    }
+   ]
+  },
+  "cartonatrici": {
+   "cosa": "scatole",
+   "prodotti": [
+    "riso",
+    "zucchero",
+    "farina",
+    "caffe"
+   ],
+   "pesi": [],
+   "cursore": [
+    60,
+    1200,
+    20,
+    600
+   ],
+   "domanda": "Che scatola ti serve?",
+   "risposte": [
+    "Scatola americana",
+    "Vassoio o plateau"
+   ],
+   "partenza": [
+    "cartonatrice-mf-cube",
+    "cartonatrice-wrap-around"
+   ],
+   "macchine": [
+    {
+     "slug": "cartonatrice-mf-cube",
+     "m": "cube",
+     "nome": "MF CUBE",
+     "img": "img/cube-3d.jpg",
+     "vel": 720,
+     "che": "Forma la scatola, la riempie dall’alto e la chiude.",
+     "punti": [
+      "La scatola più grande: 600 × 500 × 550 mm",
+      "Chiude con nastro o con colla a caldo",
+      "Struttura modulare"
+     ],
+     "kg": null,
+     "fa": [
+      "Scatola americana"
+     ],
+     "prodotti": null,
+     "formato": [
+      600,
+      550
+     ],
+     "kw": 18,
+     "litri": null
+    },
+    {
+     "slug": "cartonatrice-wrap-around",
+     "m": "wrap",
+     "nome": "WRAP AROUND",
+     "img": "img/wrap-3d.jpg",
+     "vel": 1200,
+     "che": "Piega il cartone attorno al prodotto: scatole e vassoi aderenti.",
+     "punti": [
+      "20 scatole al minuto",
+      "Fa anche vassoi e plateau",
+      "Scatole più piccole: da 200 × 100 × 100 mm"
+     ],
+     "kg": null,
+     "fa": [
+      "Scatola americana",
+      "Vassoio o plateau"
+     ],
+     "prodotti": null,
+     "formato": [
+      600,
+      370
+     ],
+     "kw": 30,
+     "litri": null
+    }
+   ]
+  },
+  "pallettizzatori": {
+   "cosa": "sacchi",
+   "prodotti": [
+    "mangime",
+    "pellet",
+    "sementi",
+    "plastica"
+   ],
+   "pesi": [
+    10,
+    15,
+    25,
+    50
+   ],
+   "cursore": [
+    100,
+    1500,
+    50,
+    450
+   ],
+   "partenza": [
+    "pallettizzatore-mf-pca-smart",
+    "pallettizzatore-mf-pca-smart-pro"
+   ],
+   "macchine": [
+    {
+     "slug": "pallettizzatore-mf-pca-smart",
+     "m": "smart",
+     "nome": "MF PCA SMART",
+     "img": "img/smart-3d.jpg",
+     "vel": 500,
+     "che": "Compatto, un solo braccio, per produzioni medie.",
+     "punti": [
+      "Automazione compatta, si adatta al fine linea",
+      "Ottimo rapporto qualità/prezzo",
+      "9 kW installati"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [],
+     "prodotti": null,
+     "formato": null,
+     "kw": 9,
+     "litri": null
+    },
+    {
+     "slug": "pallettizzatore-mf-pca-smart-pro",
+     "m": "pro",
+     "nome": "MF PCA SMART PRO",
+     "img": "img/smartpro-3d.jpg",
+     "vel": 800,
+     "che": "La SMART in alluminio, più leggera e più veloce.",
+     "punti": [
+      "800 cicli all’ora",
+      "Struttura alleggerita in alluminio",
+      "Motori brushless potenziati"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [],
+     "prodotti": null,
+     "formato": null,
+     "kw": 16,
+     "litri": null
+    },
+    {
+     "slug": "pallettizzatore-cartesiano-mf-pca-700-700-twin",
+     "m": "p700",
+     "nome": "MF PCA 700 TWIN",
+     "img": "img/p700-3d.jpg",
+     "vel": 700,
+     "che": "Quattro colonne e due pallet: non si ferma al cambio.",
+     "punti": [
+      "Doppia stazione: lavora mentre togli il pallet pieno",
+      "Pressore sacchi nella presa",
+      "9 kW installati"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [],
+     "prodotti": null,
+     "formato": null,
+     "kw": 9,
+     "litri": null
+    },
+    {
+     "slug": "pallettizzatore-irb-460",
+     "m": "irb",
+     "nome": "IRB 460",
+     "img": "img/irb-3d.jpg",
+     "vel": 1000,
+     "che": "Robot a quattro assi, veloce anche negli spazi stretti.",
+     "punti": [
+      "1.000 cicli all’ora",
+      "Per lavorare in spazi ristretti",
+      "Presa anticollisione con pressore"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [],
+     "prodotti": null,
+     "formato": null,
+     "kw": 9,
+     "litri": null
+    },
+    {
+     "slug": "pallettizzatore-6-colonne-mf-prc-1000",
+     "m": "prc",
+     "nome": "MF PRC 1000",
+     "img": "img/prc-3d.jpg",
+     "vel": 1200,
+     "che": "Sei colonne: prepara lo strato intero e lo posa.",
+     "punti": [
+      "Con la presa doppia arriva a circa 2.000 sacchi all’ora",
+      "Compatta lo strato sui lati e dall’alto",
+      "Fogli fra gli strati su richiesta"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [],
+     "prodotti": null,
+     "formato": null,
+     "kw": 21.5,
+     "litri": null
+    },
+    {
+     "slug": "pallettizzatore-a-spinta-psm-1500s",
+     "m": "psm",
+     "nome": "MF PSM 1500/S",
+     "img": "img/psm-3d.jpg",
+     "vel": 1500,
+     "che": "A spinta: compone lo strato e lo spinge sul pallet.",
+     "punti": [
+      "Il più veloce: 1.500 cicli all’ora",
+      "Pressa ogni strato prima di posarlo",
+      "Disponibile in versione No-Stop"
+     ],
+     "kg": [
+      5,
+      50
+     ],
+     "fa": [],
+     "prodotti": null,
+     "formato": null,
+     "kw": 9,
+     "litri": null
+    }
+   ]
+  },
+  "avvolgitori": {
+   "cosa": "pallet",
+   "prodotti": [
+    "mangime",
+    "pellet",
+    "sementi",
+    "farina"
+   ],
+   "pesi": [],
+   "cursore": [
+    5,
+    60,
+    5,
+    25
+   ],
+   "domanda": "Che cosa conta per te?",
+   "risposte": [
+    "Avvolgere e basta",
+    "Che faccia tutto da solo",
+    "Tenere fermo un carico instabile"
+   ],
+   "partenza": [
+    "mf-spw-20",
+    "avvolgipallet-mf-wrap-35"
+   ],
+   "macchine": [
+    {
+     "slug": "mf-spw-20",
+     "m": "spw",
+     "nome": "MF SPW 20",
+     "img": "img/spw-3d.jpg",
+     "vel": 20,
+     "che": "Semiautomatico: l’operatore aggancia e taglia il film.",
+     "punti": [
+      "Il più semplice da usare",
+      "Rampa per il transpallet su richiesta",
+      "Colonna in acciaio inox di serie"
+     ],
+     "kg": null,
+     "fa": [
+      "Avvolgere e basta"
+     ],
+     "prodotti": null,
+     "formato": null,
+     "kw": null,
+     "litri": null
+    },
+    {
+     "slug": "avvolgipallet-mf-wrap-35",
+     "m": "wrap35",
+     "nome": "MF WRAP 35",
+     "img": "img/wrap35-3d.jpg",
+     "vel": 35,
+     "che": "Automatico, con tavola girevole.",
+     "punti": [
+      "Aggancia e taglia il film da solo",
+      "Si inserisce in una linea che c’è già",
+      "4,5 kW installati"
+     ],
+     "kg": null,
+     "fa": [
+      "Avvolgere e basta",
+      "Che faccia tutto da solo"
+     ],
+     "prodotti": null,
+     "formato": null,
+     "kw": 4.5,
+     "litri": null
+    },
+    {
+     "slug": "avvolgipallet-mf-wrap-60",
+     "m": "wrap60",
+     "nome": "MF WRAP 60",
+     "img": "img/wrap60-3d.jpg",
+     "vel": 60,
+     "che": "Il braccio gira, il pallet resta fermo.",
+     "punti": [
+      "60 pallet all’ora",
+      "Per i carichi molto instabili",
+      "Aggancia e taglia il film da solo"
+     ],
+     "kg": null,
+     "fa": [
+      "Avvolgere e basta",
+      "Che faccia tutto da solo",
+      "Tenere fermo un carico instabile"
+     ],
+     "prodotti": null,
+     "formato": null,
+     "kw": 6.5,
+     "litri": null
+    }
+   ]
+  }
+ }
+}

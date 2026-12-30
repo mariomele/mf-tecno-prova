@@ -11,6 +11,8 @@ const MACCHINE={
   tube:{nome:'MF TUBE',max:1800,parti:1400,az:.45,el:.2,taglia:[.9,1.6],prod:['pellet','farina','mangime','plastica'],com:['sacco','dosa','aperta']},
   uni1200:{nome:'UNIVERSAL 1200',max:1150,parti:900,az:.42,el:.24,taglia:[.9,1.6],prod:['sementi','mangime','zucchero','riso'],com:['sacco','chiude','dosa','aperta','maniglia'],via:['IABA 600 D','arriva a 1.500 sacchi all’ora','insaccatrice-automatica-iaba-600-d']},
   cube:{nome:'MF CUBE',max:720,parti:480,az:.42,el:.3,taglia:[1.3,1.3],prod:['riso','zucchero','farina','caffe'],com:['pezzi','sigilla','aperta'],via:['WRAP AROUND','arriva a 1.200 scatole all’ora','cartonatrice-wrap-around']},
+  smart:{nome:'PCA SMART',max:500,parti:400,az:.5,el:.3,taglia:[.8,1.6],prod:['pellet','sementi','mangime','plastica'],com:['testa','epal','schema','inter']},   // le due SMART hanno il loro pannello: qui servono solo ai confronti
+  pro:{nome:'PCA SMART PRO',max:800,parti:600,az:.5,el:.3,taglia:[.8,1.6],prod:['pellet','sementi','mangime','plastica'],com:['testa','epal','schema','inter']},
   p700:{nome:'PCA 700 TWIN',max:700,parti:550,az:.5,el:.3,taglia:[.8,2.6],prod:['pellet','sementi','mangime','plastica'],com:['twin','testa','epal','schema','inter'],via:['PRC 1000','arriva a 1.200 cicli all’ora','pallettizzatore-6-colonne-mf-prc-1000']},
   prc:{nome:'PRC 1000',max:1200,parti:900,az:.5,el:.3,taglia:[1,1.4],prod:['mangime','sementi','farina','pellet'],com:['epal','schema','inter','falda'],via:['PSM 1500/S','arriva a 1.500 cicli all’ora','pallettizzatore-a-spinta-psm-1500s']},
   psm:{nome:'PSM 1500/S',max:1500,parti:1100,az:.5,el:.3,taglia:[1,1.7],prod:['mangime','sementi','farina','pellet'],com:['epal','schema','inter']},
@@ -86,10 +88,11 @@ function inquadra(W,H){
   const b=D.L.box,c=new THREE.PerspectiveCamera(32,W/H,.1,220),v=new THREE.Vector3,fx=(X[0]+X[1])/2,fz=(b.z0+b.z1)/2,alto=D.alto(),P=[];for(const x of[X[0]+.6,X[1]-.7])for(const y of[0,.95])for(const z of[b.z0+.5,b.z1-.5])P.push([x,y,z]);for(const x of[b.x0+.2,b.x1-.2])for(const z of[b.z0+.4,b.z1-.4])P.push([x,alto,z])
   let d=4,y=alto*.47;for(const da of[-.75,0,.75])for(;d<60;d*=1.02){const az=A.az+da;c.position.set(fx+d*Math.cos(A.el)*Math.sin(az),y+d*Math.sin(A.el),fz+d*Math.cos(A.el)*Math.cos(az));c.lookAt(fx,y,fz);c.updateMatrixWorld();if(P.every(p=>{v.set(...p).project(c);return Math.abs(v.x)<.97&&Math.abs(v.y)<.93}))break}
   Object.assign(PARTENZA,{az:A.az,el:A.el,d,x:fx,y,z:fz})}
+let gara=null,omino=null
 SCENA.camera=(c,dt)=>{
-  const W=$$('scena').clientWidth,H=$$('scena').clientHeight,ch=chiusa(),lato=ch||stretto()?0:330,sotto=ch?W<510?40:0:stretto()?58:172,su=ch?W<510?64:58:stretto()?8:16,u=W-lato,h=H-sotto-su,f=[W,H,ch,S.o.twin,X].join()
+  const W=$$('scena').clientWidth,H=$$('scena').clientHeight,ch=chiusa(),lato=ch||stretto()?0:330,sotto=gara?0:ch?W<510?40:0:stretto()?58:172,su=gara?0:ch?W<510?64:58:stretto()?8:16,u=W-lato,h=H-sotto-su,f=[W,H,ch,S.o.twin,X].join()
   if(firma!==f){const prima=!firma;firma=f;inquadra(u,h);casa();if(prima||calmo)Object.assign(ora,mira)}
-  if(ch&&!FOTO){if(!calmo)arco+=Math.min(.1,dt);const a=A.az+.75*Math.sin(arco/16*Math.PI);casa();mira.az=a;ora.az=a+Math.atan2(Math.sin(ora.az-a),Math.cos(ora.az-a))*.9}
+  if(gara)Object.assign(mira,PARTENZA,gara);else if(ch&&!FOTO){if(!calmo)arco+=Math.min(.1,dt);const a=A.az+.75*Math.sin(arco/16*Math.PI);casa();mira.az=a;ora.az=a+Math.atan2(Math.sin(ora.az-a),Math.cos(ora.az-a))*.9}
   const k=calmo?1:1-Math.exp(-dt/.09);for(const n in mira)ora[n]+=(mira[n]-ora[n])*k
   c.fov=2*Math.atan(Math.tan(16*Math.PI/180)*H/h)*180/Math.PI;c.aspect=W/H;c.near=.1;c.far=120;c.setViewOffset(W,H,-lato/2,(sotto-su)/2,W,H);c.updateProjectionMatrix()
   const o=ora;c.position.set(o.x+o.d*Math.cos(o.el)*Math.sin(o.az),o.y+o.d*Math.sin(o.el),o.z+o.d*Math.cos(o.el)*Math.cos(o.az));c.lookAt(o.x,o.y,o.z);c.updateMatrixWorld();marcia(dt)}
@@ -164,6 +167,14 @@ avvio();$$('avvio').onclick=()=>{voglio=!voglio;avvio()};$$('reale').onchange=e=
 {const g=$$('quadrante').querySelector('svg'),leggi=e=>{const b=g.getBoundingClientRect(),k=252/b.width,x=(e.clientX-b.left)*k-126,y=104-(e.clientY-b.top)*(148/b.height);let a=Math.atan2(y,x)/TAU;if(a<-90)a+=360;velocita((195-a)/210*A.max)}
  g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);$$('p-vel').focus({preventScroll:true});e.preventDefault();leggi(e)};g.onpointermove=e=>g.hasPointerCapture(e.pointerId)&&leggi(e);g.addEventListener('wheel',e=>{e.preventDefault();velocita(q-Math.sign(e.deltaY)*PASSI[2])},{passive:false})}
 addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('chiudi',location.origin)})
-window.VETRINA={inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si)};if(parent!==window||FOTO)VETRINA.apri(false)
+// per i confronti: lavoro uguale per due macchine, vista e grandezza decise da chi le ospita
+window.VETRINA={inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si),
+  vista(v){gara=v},get partenza(){return {...PARTENZA}},get misure(){return D.L.mis},
+  lavora({prod,kg}={}){if(prod&&R.PRODOTTI[prod]&&A.prod.concat(prod).some(p=>p===prod&&pesi(p).length)){S.prod=prod;S.col=R.PRODOTTI[prod].col}const p=pesi(S.prod);if(kg&&p.length)S.kg=p.reduce((a,b)=>Math.abs(b-kg)<Math.abs(a-kg)?b:a);if(FAM==='raggruppa'&&!R.pezziOk(S,K).includes(S.o.pezzi))S.o.pezzi=R.pezziOk(S,K).at(-1);rifai();metti();firma=''},
+  marcia(si,ora,volte=1){voglio=si;fattore=volte;if(ora)velocita(ora)},
+  quote(si){misure=si;quote()},persona(si){omino=si||null;metti()}};
+// una persona alta 1,75 accanto alla macchina, per capire la grandezza
+function metti(){const m=D.mondo,v=m.getObjectByName('omino');if(v)m.remove(v);if(!omino)return;const o=MODELLI.persona(),b=D.L.box;o.name='omino';o.position.set(b.x0*.72+b.x1*.28,0,b.z1+.9);o.rotation.y=.5;taglia(o);m.add(o)}
+if(parent!==window||FOTO)VETRINA.apri(false)
 try{SCENA.avvia($$('scena'),()=>{});SCENA.muta();rifai();comandi();conti();if(FOTO)SCENA.prova(20)
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.dataset.pronta=1;parent.postMessage('pronta',location.origin)}))}catch(e){console.error(e);parent.postMessage('errore',location.origin)}
