@@ -14,6 +14,7 @@ const FORME={
   doppio:{e:8,salda:[[.945,.972]],s:[[0,.93,.94,.02,0,1],[.012,.975,1,.03,0],[.45,.975,1,.05,0,1],[.9,.975,1,.03,0],[.925,.97,.98,.02,0,1],[.985,.87,.62,0,0],[1,.85,.58,0,0,1]]},
   doypack:{e:2.6,salda:[[.9,1]],zip:.87,s:[[0,.84,.8,.5,0,1],[.025,.92,.95,.55,0],[.2,.945,1,.66,0,1],[.5,.965,.78,.76,0,1],[.7,.98,.42,.8,0],[.84,.995,.07,.5,0,1],[.88,1,.03,0,0],[.972,1,.02,0,0],[.99,.975,.018,0,0],[1,.92,.015,0,0,1]]},
   totani:{e:5,salda:[[.9,1]],zip:.865,s:[[0,.95,.98,.03,0,1],[.015,.985,1,.05,0],[.35,.98,.98,.09,.02,1],[.58,.93,.82,.12,.08],[.73,.82,.34,.12,.14,1],[.8,.74,.05,0,0],[.815,.765,.035,0,0,1],[.965,.765,.02,0,0],[.985,.75,.02,0,0],[1,.7,.015,0,0,1]]},
+  pinch:{e:5,salda:[[.9,.915]],s:[[0,.94,.5,.04,0,1],[.03,.955,.72,.08,0],[.07,.975,.97,.09,0],[.3,.975,1,.1,.01,1],[.72,.975,.98,.1,.03],[.88,.97,.86,.08,.04,1],[.93,.965,.6,.03,0],[.985,.95,.42,.02,0,1],[1,.94,.38,0,0,1]]},   // testa piegata e incollata: è la chiusura pinch top
   film:{e:9,s:[[0,.93,.9,.02,0,1],[.035,.99,.98,.03,0,1],[.965,.99,.98,.03,0,1],[1,.93,.9,.02,0,1]]}};
 // lontano: 0 da vicino, 1 dentro un fardello, 2 dentro un fardello con tanti sacchetti
 function sacco(m,tipo,lontano=0){
@@ -47,7 +48,7 @@ function rilievo(tipo){if(pieghe[tipo])return pieghe[tipo];const c=document.crea
 function tinta({m,tipo='cuscino',col=MF,nome='',prodotto='',peso='',maniglia,zip,carta}){
   const F=FORME[tipo],W=1024*FRONTE,map=tela(1024,1024,g=>{
     g.fillStyle=col;g.fillRect(0,0,1024,1024);const lum=chiaro(col),A=lum?'rgba(0,0,0,':'rgba(255,255,255,',B=lum?'rgba(255,255,255,':'rgba(0,10,40,';
-    if(['soffietti','quadro','quattro','totani'].includes(tipo)){for(let y=0;y<700;y+=4){const f=g.createLinearGradient(W,0,1024,0),k=.32*(1-y/700);f.addColorStop(0,'rgba(0,10,40,0)');f.addColorStop(.5,`rgba(0,10,40,${k})`);f.addColorStop(1,'rgba(0,10,40,0)');g.fillStyle=f;g.fillRect(W,y,1024-W,4)}}
+    if(['soffietti','quadro','quattro','totani','pinch'].includes(tipo)){for(let y=0;y<700;y+=4){const f=g.createLinearGradient(W,0,1024,0),k=.32*(1-y/700);f.addColorStop(0,'rgba(0,10,40,0)');f.addColorStop(.5,`rgba(0,10,40,${k})`);f.addColorStop(1,'rgba(0,10,40,0)');g.fillStyle=f;g.fillRect(W,y,1024-W,4)}}
     g.save();g.beginPath();g.rect(0,0,W,1024);g.clip();const H=100*m.lung/m.larg;g.scale(W/100,1024/H);   // da qui il fronte è largo 100 e le proporzioni sono quelle vere
     const forma=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y*H):g.moveTo(x,y*H));g.fill()};
     forma(B+'.16)',[0,0],[52,0],[78,.62],[0,.9]);forma(A+'.09)',[27,.24],[52,.7],[64,1],[0,1],[0,.72]);forma(A+'.12)',[100,.52],[100,.78],[38,.93],[46,.72]);
@@ -69,7 +70,10 @@ function mazzo(m,tipo,C,posto){
   const b=sacco(m,tipo,C.per>10?2:1),P=[],N=[],U=[],I=[[],[]],v=new T.Vector3,nm=new T.Matrix3;let o=0;
   const metti=(g,q,k)=>{const p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;nm.getNormalMatrix(q);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(q);P.push(v.x,v.y-C.alt/2,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);U.push(u.getX(i),u.getY(i))}for(const i of g.index.array)I[k].push(i+o);o+=p.count;g!==b&&g.dispose()},sta=(x,y,z)=>new T.Matrix4().makeTranslation(x,y,z);
   for(let i=0;i<C.per;i++)metti(b,posto(i),0);
-  if(C.tipo==='vassoio'){const h=C.alt*.45;for(const s of[-1,1]){metti(new T.BoxGeometry(C.lung,h,.006),sta(0,h/2,s*(C.larg/2-.003)),1);metti(new T.BoxGeometry(.006,h,C.larg),sta(s*(C.lung/2-.003),h/2,0),1)}}
+  if(C.tipo==='vassoio'){const h=C.alt*(C.forma==='plateau'?.3:.45);
+    if(C.forma==='plateau')for(const x of[-1,1])for(const z of[-1,1]){metti(new T.BoxGeometry(.05,C.alt,.006),sta(x*(C.lung/2-.025),C.alt/2,z*(C.larg/2-.003)),1);metti(new T.BoxGeometry(.006,C.alt,.05),sta(x*(C.lung/2-.003),C.alt/2,z*(C.larg/2-.025)),1)}   // sponde basse e angoli alti
+    if(C.forma==='coperchio'){metti(new T.BoxGeometry(C.lung+.012,.006,C.larg+.012),sta(0,C.alt,0),1);for(const s of[-1,1]){metti(new T.BoxGeometry(C.lung+.012,C.alt*.3,.006),sta(0,C.alt*.85,s*(C.larg/2+.004)),1);metti(new T.BoxGeometry(.006,C.alt*.3,C.larg+.012),sta(s*(C.lung/2+.004),C.alt*.85,0),1)}}
+    for(const s of[-1,1]){metti(new T.BoxGeometry(C.lung,h,.006),sta(0,h/2,s*(C.larg/2-.003)),1);metti(new T.BoxGeometry(.006,h,C.larg),sta(s*(C.lung/2-.003),h/2,0),1)}}
   else metti(sacco({lung:C.lung+.008,larg:C.larg+.012,alt:C.alt},'film',1),sta(0,C.alt/2,0),1);
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I.flat());g.addGroup(0,I[0].length,0);g.addGroup(I[0].length,I[1].length,1);b.dispose();return g}
 const vassoio=()=>new T.MeshStandardMaterial({color:new T.Color(CARTONE).convertSRGBToLinear(),roughness:.95,envMapIntensity:.22,side:T.DoubleSide});

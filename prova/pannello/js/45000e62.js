@@ -42,6 +42,7 @@ const MACCHINE={
 const A=MACCHINE[K],COSA={riempi:A.piccoli?['confezioni','Confezione in lavorazione']:['sacchi','Sacco in lavorazione'],raggruppa:R.MACCHINE[K].g==='f'?['fardelli','Sacchetti nel fardello']:['scatole','Sacchetti nella scatola'],impila:['cicli','Sul pallet'],avvolgi:['pallet','Pallet in avvolgimento']}[FAM]
 const PASSI=A.max>2000?[A.max>4000?2000:1000,A.max>4000?500:200,50]:A.max>1000?[{1200:400,1800:600}[A.max]||500,100,10]:A.max>100?[200,50,10]:[A.max>40?20:10,5,1],MIN=Math.ceil(A.max*.3/PASSI[2])*PASSI[2]
 document.title='Prova la '+A.nome
+const COLLI=FAM==='impila'||FAM==='avvolgi',FONDI=FAM==='riempi'?R.forme(K):COLLI?STILI.DAL_SITO:STILI.SOLO[K]||[];let colli='sacchi',vicino=false   // colli: cosa arriva a pallettizzatori e avvolgipallet
 let S=R.intorno(R.nuovo(),K),q=A.parti,X=[0,0]
 {const p=A.prod.find(p=>pesi(p).length);S.prod=p;S.kg=A.kg||(pesi(p).includes(S.kg)?S.kg:pesi(p).find(v=>v===R.PRODOTTI[p].kg)||pesi(p)[pesi(p).length>>1]);S.col=R.MF}
 if(K==='p700')S.o.twin=1;if(FAM==='avvolgi')S.o.alto=180;if(FAM==='riempi'||FAM==='raggruppa')S.o.aperta=0
@@ -51,7 +52,7 @@ function spw(dt){const L=D.L,T=3600/q,o=L.viaggio[0],m=L.mul,t=L.arrivo=(L.arriv
   const pal=ar?0:t<6?1-s(t/6):s((t-T+6)/6),su=ar?0:t<7.5?1-s((t-6)/1.5):s((t-T+7.5)/1.5),mul=t<7.5?pal:t>T-7.5?pal:t<T/2?s((t-7.5)/4):1-s((t-T+11.5)/4)
   o.x=L.x0-pal*lon;o.y=L.yw+su*.14;m.p=[L.x0-.64-mul*lon,o.z,0];m.h=o.y;o.t=Math.max(0,Math.min(1,(t-11.5)/(T-23)));o.fase=o.t>0&&o.t<1?'W':'via'
   const f=Math.max(0,Math.min(1,(o.t-.1)/.8));o.gira=f*Math.PI*2*S.o.giri;o.g.userData.avvolto(f>=.5?1:f*2,o.t);if(ar)D.mondo.remove(m.g)}
-function pesi(p){return R.PESI.filter(kg=>{const T={...S,prod:p,kg,lar:0,lun:0,spe:0,o:{...S.o}};return (FAM==='raggruppa'?kg<5:FAM==='riempi'||kg>=5)&&!R.no(T,K)})}
+function pesi(p){return R.PESI.filter(kg=>{const T={...S,prod:p,kg,lar:0,lun:0,spe:0,o:{...S.o}};return (FAM==='raggruppa'||colli!=='sacchi'?kg<5:FAM==='riempi'||kg>=5)&&!R.no(T,K)&&(colli==='sacchi'||R.pezziOk(T,T.m.raggruppa).length)})}
 // ---------- la macchina sola: le altre stazioni restano nel motore ma non si vedono ----------
 // ai due capi tutto sfuma nel bianco: nastri, rulliere, pallet e ombre
 THREE.ShaderChunk.dithering_fragment+=`
@@ -62,7 +63,7 @@ const piani=[new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THR
 function taglia(o){o.traverse(c=>{if(!c.material||visti.has(c))return;visti.add(c);for(const m of[].concat(c.material)){m.clippingPlanes=piani;m.clipShadows=true;if(m.map&&c.userData.sacco)m.side=THREE.DoubleSide}})}
 const SUO=R.COMANDI[K].some(c=>c[0]==='prot')
 function rifai(){
-  const per=R.collo(S).per;for(const f of R.FASI)S.st[f]=f===FAM?'nuova':'ho';if(FAM!=='impila')S.m.impila='irb';R.disponi(S,'dritta');S.q=FAM==='avvolgi'?R.carico(S).tot*q:q*(FAM==='raggruppa'?per:1)
+  for(const f of R.FASI)S.st[f]=f===FAM?'nuova':'ho';if(COLLI)S.st.raggruppa='nuova';const per=R.collo(S).per;if(FAM!=='impila')S.m.impila='irb';R.disponi(S,'dritta');S.q=FAM==='avvolgi'?R.carico(S).tot*q*per:q*(FAM==='riempi'?1:per)
   D.linea(S,{guarda:null});const L=D.L,G=L.G[FAM],P=L.p.posti[FAM],a=L.p.aree[FAM]
   X=[a[0]-A.taglia[0],a[2]+A.taglia[1]];piani[0].constant=-X[0];piani[1].constant=X[1]
   for(const f of L.F)if(f!==FAM)L.st[f].visible=false
@@ -73,7 +74,7 @@ function rifai(){
   ritmo(1);quote();ombra()}
 function ombra(){const b=D.L.box;D.ombre(new THREE.Vector3((X[0]+X[1])/2,0,(b.z0+b.z1)/2),Math.max(X[1]-X[0],b.h*1.5)/2+.8)}
 // cambia il passo della macchina senza ricostruire la scena
-function ritmo(nuova){const L=D.L,C=L.C,t0=3600/q,era=[L.tf0,L.tp];if(K==='spw'&&!nuova)L.arrivo*=t0/L.T;L.T=t0;L.tf0=FAM==='raggruppa'?t0/C.per:t0;L.tc=t0;L.tp=t0*.97
+function ritmo(nuova){const L=D.L,C=L.C,t0=3600/q,era=[L.tf0,L.tp];if(K==='spw'&&!nuova)L.arrivo*=t0/L.T;L.T=t0;L.tf0=FAM==='riempi'?t0:t0/C.per;L.tc=t0;L.tp=t0*.97
   if(!nuova){L.tf*=L.tf0/era[0];if(L.presa)L.presa.t*=L.tp/era[1]}if(L.grp)L.grp.tg=t0*.9;L.fl.forEach((o,i)=>o.v=Math.max(.36,o.passo*1.15/(i?L.tc:L.tf0)));if(FAM==='avvolgi')L.tw=Math.max(t0*.5,t0-17)}   // 17 s: un pallet esce, l’altro entra
 // chi non vede la stazione dopo non deve aspettarla: i pezzi escono dal quadro e basta
 SCENA.passo=dt=>{const L=D.L;if(!L||FAM==='impila')return false;L.t+=dt
@@ -85,7 +86,13 @@ SCENA.passo=dt=>{const L=D.L;if(!L||FAM==='impila')return false;L.t+=dt
   return true}
 // ---------- camera ----------
 const mira={az:A.az,el:A.el,d:12,x:0,y:1,z:0},ora={...mira},PARTENZA={};let arco=0,misure=false,firma=''
-function casa(){Object.assign(mira,PARTENZA);if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
+// da vicino: dove la confezione esce dalla macchina, o il pallet che si sta facendo
+function primoPiano(){const L=D.L,b=L.box,v=new THREE.Vector3;if(COLLI){(FAM==='impila'?L.car[L.k].g:L.st.avvolgi).getWorldPosition(v);const alto=L.tipo==='strati';return{az:A.az+.1,el:.38,d:alto?7.2:5.4,x:v.x,y:alto?1.55:FAM==='impila'?.95:1.15,z:v.z}}   // a strati le confezioni si preparano in alto
+  const m=FAM==='riempi'?R.misure(S):L.C,o=(FAM==='riempi'?L.fl[0]:L.ult).n.map(c=>c.g.position).sort((p,q)=>Math.abs(p.x-b.x1)-Math.abs(q.x-b.x1))[0];return o?{az:.5,el:.5,d:1.5+m.lung*2.6,x:b.x1+.3,y:o.y+.06,z:o.z}:{}}
+// sulle macchine lente può non esserci niente in vista: il sacco più vicino si porta all'uscita
+function accosta(si){vicino=si;if(si&&!COLLI){const x=D.L.box.x1,n=(FAM==='riempi'?D.L.fl[0]:D.L.ult).n,o=n.slice().sort((p,q)=>Math.abs(p.g.position.x-x)-Math.abs(q.g.position.x-x))[0],m=o&&x+.1-o.g.position.x;if(o&&Math.abs(m)>.6){o.s=Math.max(0,o.s+m);o.g.visible=true;o.g.userData.via=0;SCENA.prova1(1e-6)}}
+  $$('vista').querySelector('[data-vicino]').setAttribute('aria-pressed',si);casa()}
+function casa(){Object.assign(mira,PARTENZA);if(vicino&&!chiusa()){Object.assign(mira,primoPiano());return}if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
 // la distanza che tiene la macchina intera per tutto l'arco
 function inquadra(W,H){
   const b=D.L.box,c=new THREE.PerspectiveCamera(32,W/H,.1,220),v=new THREE.Vector3,fx=(X[0]+X[1])/2,fz=(b.z0+b.z1)/2,alto=D.alto(),P=[];for(const x of[X[0]+.6,X[1]-.7])for(const y of[0,.95])for(const z of[b.z0+.5,b.z1-.5])P.push([x,y,z]);for(const x of[b.x0+.2,b.x1-.2])for(const z of[b.z0+.4,b.z1-.4])P.push([x,alto,z])
@@ -121,18 +128,22 @@ function quote(){
 // ---------- barra delle viste ----------
 const ico=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
 const VISTE=[['Sposta la vista trascinando','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',b=>{mod=mod==='gira'?'sposta':'gira';b.setAttribute('aria-pressed',mod==='sposta');mano.classList.toggle('sposta',mod==='sposta')},1],
- ['Allontana','M5 12h14',()=>zoom(1.25)],['Avvicina','M12 5v14M5 12h14',()=>zoom(.8)],['Torna alla vista iniziale','M4 11l8-7 8 7M6 10v10h12V10',casa],
+ ['Allontana','M5 12h14',()=>zoom(1.25)],['Avvicina','M12 5v14M5 12h14',()=>zoom(.8)],['Torna alla vista iniziale','M4 11l8-7 8 7M6 10v10h12V10',()=>accosta(false)],
  ['Mostra le misure della macchina','M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v3',b=>{misure=!misure;b.setAttribute('aria-pressed',misure);quote();conti();casa()},1]]
+VISTE.push(['Guarda la confezione da vicino','M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10',()=>accosta(!vicino),1])
 VISTE.push(['Metti le barriere di protezione','M4 5v15M12 5v15M20 5v15M4 9h16M4 15h16',b=>{S.o.prot=+!S.o.prot;b.setAttribute('aria-pressed',!!S.o.prot);rifai();conti();casa()},1])
-VISTE.forEach(([n,d,f,t])=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(t)b.setAttribute('aria-pressed',false);b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
+VISTE.forEach(([n,d,f,t])=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(t)b.setAttribute('aria-pressed',false);if(n.startsWith('Guarda la conf'))b.dataset.vicino='';b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
 // ---------- comandi: vengono dalle opzioni di catalogo già scritte in regole.js ----------
 const CORTI={netto:'Peso netto',multi:'Multitesta',coclea:'Coclea',nastro:'Nastro adesivo',colla:'Colla a caldo'},LEVE={aperta:['Guarda dentro','Apre le protezioni'],maniglia:['Maniglia sul sacco','Per portarlo a mano'],giostra:['Carosello cambio formato','Tubi formatori già pronti'],inter:['Fogli tra gli strati','Tengono fermi i sacchi'],falda:['Foglio sul fondo','Protegge il primo strato'],premi:['Pressore dall’alto','Tiene fermo il carico'],top:['Foglio di copertura','Protegge dalla polvere'],twin:['Doppia stazione Twin','Non si ferma al cambio pallet'],zip:['Chiusura a zip','Si apre e si richiude'],rampa:['Rampa per il transpallet','Per caricare senza muletto']}
 const DISP={8:'Più colli',1:'Incrociato',0:'A colonna',2:'Tre più due',3:'A girandola'},scelta=(n,v,t,si)=>`<label><input type="radio" name="${n}" value="${v}"${si?' checked':''}><span>${t}</span></label>`,campo=(t,n,l,v,due)=>`<fieldset><legend>${t}</legend><div class="fila sola${due?' due':''}">${l.map(([k,x])=>scelta(n,k,x,String(k)===String(v))).join('')}</div></fieldset>`
 function comandi(){
   const dove=document.activeElement?.name,val=document.activeElement?.value,C=Object.fromEntries(R.COMANDI[K].map(c=>[c[0],c])),h=[]
-  h.push(campo({riempi:'Cosa confezioni',raggruppa:COSA[0]==='fardelli'?'Cosa raggruppi':'Cosa metti in scatola',impila:'Cosa pallettizzi',avvolgi:'Cosa c’è sul pallet'}[FAM],'prod',A.prod.filter(p=>pesi(p).length).map(p=>[p,R.PRODOTTI[p].nome.replace(' e cereali',' e grani')]),S.prod,1))
-  const p=pesi(S.prod),i=Math.max(0,Math.min(p.length-4,p.indexOf(S.kg)-1)),mostrati=p.length>4?p.slice(i,i+4):p;if(mostrati.length>1)h.push(campo(FAM==='raggruppa'?'Peso del sacchetto':A.piccoli?'Peso della confezione':'Peso del sacco','kg',mostrati.map(v=>[v,R.kgn(v)]),S.kg))
-  for(const k of A.com){
+  if(COLLI)h.push(STILI.fila(FAM==='impila'?'Confezioni da pallettizzare':'Confezioni sul pallet','colli',STILI.COLLI,colli,K))
+  if(FAM==='raggruppa'&&COSA[0]==='scatole'){const w=K==='wrap';h.push(STILI.fila('Stile di confezione',w?'cartone':'americana',w?C.cartone[2].map(x=>x[0]):['americana'],w?S.o.cartone:'americana',K))}
+  if(FONDI.length&&colli==='sacchi')h.push(STILI.fila(COLLI?'Tipo di sacco':FAM==='raggruppa'?'Sacchetti da raggruppare':'Stile di confezione','sacco',FONDI,S.o.sacco,K))
+  h.push(campo({riempi:'Cosa confezioni',raggruppa:COSA[0]==='fardelli'?'Cosa raggruppi':'Cosa metti in scatola',impila:'Cosa pallettizzi',avvolgi:'Cosa c’è sul pallet'}[FAM],'prod',(colli==='sacchi'?A.prod:STILI.PICCOLI).filter(p=>pesi(p).length).map(p=>[p,R.PRODOTTI[p].nome.replace(' e cereali',' e grani')]),S.prod,1))
+  const p=pesi(S.prod),i=Math.max(0,Math.min(p.length-4,p.indexOf(S.kg)-1)),mostrati=p.length>4?p.slice(i,i+4):p;if(mostrati.length>1)h.push(campo(FAM==='raggruppa'||colli!=='sacchi'?'Peso del sacchetto':A.piccoli?'Peso della confezione':'Peso del sacco','kg',mostrati.map(v=>[v,R.kgn(v)]),S.kg))
+  for(const k of A.com){if(k==='sacco'||k==='cartone')continue
     if(LEVE[k])h.push(`<label class="levetta"><input type="checkbox" name="${k}"${S.o[k]?' checked':''}><span>${LEVE[k][0]}<small>${LEVE[k][1]}</small></span></label>`)
     else if(k==='epal')h.push(campo('Pallet','epal',[[1,'EPAL 1<small>80 × 120 cm</small>'],[2,'EPAL 2<small>100 × 120 cm</small>']],S.o.epal))
     else if(k==='schema')h.push(campo('Disposizione sul pallet','schema',[8,1,0].map(v=>[v,DISP[v]]),S.o.schema))
@@ -141,9 +152,10 @@ function comandi(){
     else{const v=C[k][2];if(v.length>1)h.push(campo(C[k][1],k,v.map(([a,b])=>[a,CORTI[a]||b]),S.o[k],v.length>3))}}
   h.push('<p class="nota">Valori indicativi, senza fermate e cambi di formato.</p>');$$('comandi').innerHTML=h.join('');if(dove)[...document.getElementsByName(dove)].find(r=>r.type==='checkbox'||r.value===val)?.focus({preventScroll:true})}
 $$('comandi').onchange=e=>{const {name:n,value:v,type,checked}=e.target
-  if(n==='prod'){S.prod=v;S.col=R.PRODOTTI[v].col;const p=pesi(v);if(!p.includes(S.kg))S.kg=p.find(x=>x===R.PRODOTTI[v].kg)||p[p.length>>1]}else if(n==='kg')S.kg=+v;else S.o[n]=type==='checkbox'?+checked:isNaN(v)?v:+v
+  if(n==='prod'){S.prod=v;S.col=R.PRODOTTI[v].col;const p=pesi(v);if(!p.includes(S.kg))S.kg=p.find(x=>x===R.PRODOTTI[v].kg)||p[p.length>>1]}else if(n==='kg')S.kg=+v
+  else if(n==='colli'){colli=v;if(v!=='sacchi'){S.o.sacco='cuscino';S.m.raggruppa=v==='fardelli'?'bundleh':'cube'}const p=(v==='sacchi'?A.prod:STILI.PICCOLI).find(p=>pesi(p).length),w=pesi(p);S.prod=p;S.kg=v==='sacchi'?w.find(x=>x===R.PRODOTTI[p].kg)||w[w.length>>1]:w.includes(1)?1:w[0]}else S.o[n]=type==='checkbox'?+checked:isNaN(v)?v:+v
   if(FAM==='raggruppa'&&!R.pezziOk(S,K).includes(S.o.pezzi))S.o.pezzi=R.pezziOk(S,K).at(-1)
-  rifai();comandi();conti()}
+  rifai();comandi();conti();if(['sacco','colli','cartone'].includes(n))accosta(true);else if(vicino)casa()}
 // ---------- marcia ----------
 const TAU=Math.PI/180,punto=(v,r)=>[126+r*Math.cos((195-210*v)*TAU),104-r*Math.sin((195-210*v)*TAU)],curva=v=>{const [x,y]=punto(0,92),[a,b]=punto(v,92);return `M${x} ${y}A92 92 0 ${v*210>180?1:0} 1 ${a} ${b}`}
 {$$('pista').setAttribute('d',curva(1));let g='';for(let v=0;v<=A.max;v+=PASSI[1]){const eti=v%PASSI[0]===0,[a,b]=punto(v/A.max,79),[c,d]=punto(v/A.max,eti?71:75),[e,f]=punto(v/A.max,57);g+=`<path d="M${a} ${b}L${c} ${d}" stroke="#8ea6d6" stroke-width="2"/>`+(eti?`<text x="${e}" y="${f}">${v}</text>`:'')}$$('tacche').innerHTML=g;if(A.max>=1000)$$('cifra').style.fontSize='29px';$$('unita').textContent=COSA[0]+' all’ora';Object.assign($$('p-vel'),{min:MIN,max:A.max,step:PASSI[2],value:q});$$('p-vel').setAttribute('aria-label',`Velocità, ${COSA[0]} all’ora`)}
@@ -159,7 +171,7 @@ function marcia(dt){
 if(A.via){$$('consiglio').innerHTML=`<b>Ti serve più produzione?</b>${A.via[0]} ${A.via[1]}`;$$('alza').textContent='Vedi '+A.via[0];$$('alza').href='#';$$('alza').dataset.scheda=A.via[2];if(A.via[2].startsWith('http')){$$('alza').target='_blank';$$('alza').rel='noopener'}}
 function conti(){
   const C=R.carico(S),m=FAM==='riempi'?R.misure(S):C,kg=FAM==='avvolgi'?C.peso:FAM==='riempi'?S.kg:C.kg,vol=(FAM==='avvolgi'?C.tot:1)*m.lung*m.larg*m.alt,u=(d,v,s='')=>{$$(d).innerHTML=v+(s?` <small>${s}</small>`:'')}
-  $$('e-che').textContent=COSA[1];$$('t-turno').textContent=`In 8 ore, ${n0(q*8*kg/1000)} t`;u('e-ton',n1(q*kg/1000)+' t',FAM==='riempi'?'':FAM==='impila'?n0(q)+' sacchi':FAM==='avvolgi'?n0(q*C.tot)+' sacchi':n0(q*C.per)+' sacchetti')
+  $$('e-che').textContent=COSA[1];$$('t-turno').textContent=`In 8 ore, ${n0(q*8*kg/1000)} t`;u('e-ton',n1(q*kg/1000)+' t',FAM==='riempi'?'':COLLI?n0(FAM==='impila'?q:q*C.tot)+' '+R.colloDi(S):n0(q*C.per)+' sacchetti')
   if(FAM==='riempi'){$$('t-due').textContent='Volume all’ora';u('e-due',n1(q*vol)+' m³');$$('t-tre').textContent=A.piccoli?'Una confezione ogni':'Un sacco pronto ogni';u('e-tre',n1(3600/q)+' s');u('e-turno',n0(q*8)+' '+(A.piccoli?'pezzi':COSA[0]))}
   else if(FAM==='raggruppa'){$$('t-due').textContent=`${COSA[0]==='fardelli'?'Fardello':`Scatola da ${n1(C.kg)} kg`}, in cm`;u('e-due',[C.lung,C.larg,C.alt].map(v=>n0(v*100)).join(' × '));$$('t-tre').textContent=COSA[0]==='fardelli'?'Un fardello ogni':'Una scatola ogni';u('e-tre',n1(3600/q)+' s');u('e-turno',n0(q*8)+' '+COSA[0])}
   else if(FAM==='impila'){$$('t-due').textContent='Pallet finito';u('e-due',n0(C.peso)+' kg',C.strati+' strati');$$('t-tre').textContent='Un pallet pronto in';u('e-tre',n1(C.tot/q*60)+' min');u('e-turno',Math.floor(q*8/C.tot)+' pallet')}

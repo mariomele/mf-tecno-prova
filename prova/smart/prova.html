@@ -80,7 +80,8 @@ label:hover span{background:#dbe6f4}:checked+span,label:hover :checked+span{back
 <div class="cambio"><label class="levetta"><input type="checkbox" id="p-auto"><span>Cambio pallet automatico<small id="p-vale"></small></span></label>
 <div class="passo" id="c-riga" hidden><label for="c-ora">Tempo cambio attuale</label><button type="button" id="c-meno" aria-label="Meno tempo">−</button><input type="number" id="c-ora" min="10" max="3600" inputmode="numeric" aria-describedby="c-uni"><span id="c-uni">s</span><button type="button" id="c-piu" aria-label="Più tempo">+</button></div>
 <button type="button" class="linguetta" id="c-apri" aria-expanded="false" aria-controls="c-riga" aria-label="Cambia il tempo di cambio pallet attuale" title="Cambia il tempo di cambio pallet attuale"></button></div>
-<fieldset><legend>Cosa pallettizzi</legend><div class="fila" id="p-tipo"></div></fieldset>
+<fieldset><legend>Confezioni da pallettizzare</legend><div class="fila stili" id="p-tipo"></div></fieldset>
+<fieldset id="q-sacco"><legend>Tipo di sacco</legend><div class="fila stili" id="p-sacco"></div></fieldset>
 <fieldset><legend>Misura in mm e peso</legend><div class="fila sola" id="p-formato"></div></fieldset>
 <fieldset><legend>Testata di presa</legend><div class="fila" id="p-testa"></div></fieldset>
 <fieldset><legend>Pallet</legend><div class="fila sola" id="p-pallet"></div></fieldset>
@@ -89,4 +90,4 @@ label:hover span{background:#dbe6f4}:checked+span,label:hover :checked+span{back
 <div class="nove" id="nove" role="group" aria-labelledby="t-disp" hidden></div>
 <div id="vista" role="group" aria-label="Vista"></div>
 <div id="motore" hidden></div>
-<script src="js/6ae809a9.js"></script></body></html>
+<script src="../../motore/stili.js"></script><script src="js/6ae809a9.js"></script></body></html>

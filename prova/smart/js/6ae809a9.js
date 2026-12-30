@@ -31,23 +31,25 @@ mano.onpointerup=mano.onpointercancel=e=>{dita.delete(e.pointerId);prima=0}
 mano.addEventListener('wheel',e=>{e.preventDefault();saluta();zoom(Math.exp(stringi(e.deltaY,-80,80)*.0025))},{passive:false})
 $$('aiuto').textContent=dito?'Un dito per girarla, due per spostarla e ingrandirla':'Trascina per girarla, rotella per lo zoom, tasto destro per spostarla'
 const ico=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
-const base=()=>{const {auto,prot}=DEMO.S(),v=misure?auto?QUOTATA_AUTO:QUOTATA:auto?AUTO:VIDEO;return prot?{...v,d:v.d*(auto?1.14:1.3),e:Math.max(v.e,.42)}:v}   // con le barriere si guarda un po' più da lontano e dall'alto
+let vicino=false;function accosta(si){vicino=si;$$('vista').querySelector('[data-vicino]').setAttribute('aria-pressed',si);casa()}
+const base=()=>{if(vicino&&!document.body.classList.contains('spettacolo'))return{a:.5,e:.4,d:5,x:1.15,y:-.35,z:.7};const {auto,prot}=DEMO.S(),v=misure?auto?QUOTATA_AUTO:QUOTATA:auto?AUTO:VIDEO;return prot?{...v,d:v.d*(auto?1.14:1.3),e:Math.max(v.e,.42)}:v}   // con le barriere si guarda un po' più da lontano e dall'alto
 function barriere(b){const p=+!DEMO.S().prot;b.setAttribute('aria-pressed',!!p);DEMO.imposta('prot',p);aggiorna();casa()}
 function misura(b){misure=!misure;b.setAttribute('aria-pressed',misure);DEMO.imposta('vista',misure?'misure':'tutto');casa()}
 function casa(){PARTENZA=base();meta.a=PARTENZA.a+Math.round((meta.a-PARTENZA.a)/2/Math.PI)*2*Math.PI;for(const q of 'edxyz')meta[q]=PARTENZA[q]}
 const VISTE=[['Sposta la vista trascinando','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',b=>{mod=mod==='gira'?'sposta':'gira';b.setAttribute('aria-pressed',mod==='sposta');mano.classList.toggle('sposta',mod==='sposta')}],
  ['Allontana','M5 12h14',()=>zoom(1.25)],['Avvicina','M12 5v14M5 12h14',()=>zoom(.8)],
- ['Torna alla vista iniziale','M4 11l8-7 8 7M6 10v10h12V10',casa],
+ ['Torna alla vista iniziale','M4 11l8-7 8 7M6 10v10h12V10',()=>accosta(false)],
  ['Mostra le misure della macchina','M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v3',misura,1],
+ ['Guarda la confezione da vicino','M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10',()=>accosta(!vicino),1],
  ['Metti le barriere di protezione','M4 5v15M12 5v15M20 5v15M4 9h16M4 15h16',barriere,1]]
-VISTE.forEach(([n,d,f,t],i)=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(!i||t)b.setAttribute('aria-pressed',false);b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
+VISTE.forEach(([n,d,f,t],i)=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(!i||t)b.setAttribute('aria-pressed',false);if(n.startsWith('Guarda la conf'))b.dataset.vicino='';b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
 // comandi
 const n1=v=>v.toLocaleString('it-IT',{maximumFractionDigits:1}),NOMI_TIPO={sacchi:'sacchi',fardelli:'fardelli',scatole:'scatole'}
 const corta=()=>{const s=DEMO.S();return s.pro&&!s.auto?1340:0}   // la SMART PRO ha la linea più corta
 const scelta=(nome,v,dentro)=>`<label><input type="radio" name="${nome}" value="${v}"><span>${dentro}</span></label>`
 const fig=(d,w=34)=>`<svg width="${w}" height="24" viewBox="0 0 34 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`
 $$('p-modello').innerHTML=scelta('p-modello',0,'SMART<small>fino a 500/ora</small>')+scelta('p-modello',1,'SMART PRO<small>fino a 800/ora</small>')
-$$('p-tipo').innerHTML=scelta('p-tipo','sacchi',fig('M3 4c9 2 19 2 28 0-2 5-2 11 0 16-9-2-19-2-28 0 2-5 2-11 0-16z')+'Sacchi')+scelta('p-tipo','fardelli',fig('M4 3h8v8H4zM13 3h8v8h-8zM22 3h8v8h-8zM4 13h8v8H4zM13 13h8v8h-8zM22 13h8v8h-8z')+'Fardelli')+scelta('p-tipo','scatole',fig('M5 3h10v7h4V3h10v18H5z')+'Scatole')
+$$('p-tipo').innerHTML=STILI.bottoni('p-tipo',STILI.COLLI,'sacchi');$$('p-sacco').innerHTML=STILI.bottoni('p-sacco',STILI.DAL_SITO,'soffietti');$$('p-sacco').onchange=e=>{stile(e.target.value);accosta(true)}
 $$('p-formato').innerHTML=[0,1,2].map(i=>scelta('p-formato',i,'')).join('')
 $$('p-testa').innerHTML=scelta('p-testa','forche',fig('M4 2h26v5H4zM6 8h3v10h5v3H6zM15 8h3v10h5v3h-8zM24 8h3v10h4v3h-7z')+'Forche')+scelta('p-testa','ventose',fig('M4 2h26v5H4zM8 8h3v6l4 6H4l4-6zM23 8h3v6l4 6H19l4-6z')+'Ventose')+scelta('p-testa','pinza',fig('M3 2h28v5H3zM3 8h5v13H3zM26 8h5v13h-5zM11 11h12v10H11z')+'Pinza')
 $$('p-pallet').innerHTML=scelta('p-pallet',1,'EPAL 1<small>80 × 120 cm</small>')+scelta('p-pallet',2,'EPAL 2<small>100 × 120 cm</small>')
@@ -80,6 +82,7 @@ const chiudiTendina=()=>{$$('nove').hidden=true;$$('tendina').setAttribute('aria
 $$('tendina').onclick=()=>{const a=$$('nove').hidden;$$('nove').hidden=!a;$$('tendina').setAttribute('aria-expanded',a);if(a)$$('nove').querySelector(':checked')?.focus()}
 $$('p-vel').oninput=e=>DEMO.imposta('cicli',+e.target.value)
 for(const [id,k] of [['p-modello','pro'],['p-tipo','tipo'],['p-formato','formato'],['p-testa','testa'],['p-pallet','epal']])$$(id).onchange=e=>DEMO.imposta(k,isNaN(e.target.value)?e.target.value:+e.target.value)
+$$('p-tipo').addEventListener('change',()=>accosta(true))
 $$('p-auto').onchange=e=>{DEMO.imposta('auto',+e.target.checked);casa()}
 $$('nove').onchange=e=>DEMO.imposta('schema',+e.target.value)
 $$('nove').onpointerup=()=>setTimeout(()=>{chiudiTendina();$$('tendina').focus({preventScroll:true})},120)   // col clic si chiude, con le frecce resta aperta
@@ -87,7 +90,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$$('nove').hidden){chiud
 function aggiorna(){
   if(!window.DEMO||!SACCO)return;const s=DEMO.S(),D=DEMO.stato().D,segna=(n,v)=>document.getElementsByName(n).forEach(r=>r.checked=r.value===String(v))
   $$('p-vel').max=massimo();$$('p-vel').value=s.cicli
-  segna('p-modello',s.pro);segna('p-tipo',s.tipo);segna('p-testa',s.testa);segna('p-pallet',s.epal);$$('p-auto').checked=!!s.auto
+  segna('p-modello',s.pro);segna('p-tipo',s.tipo);segna('p-sacco',tipoSacco);$$('q-sacco').hidden=s.tipo!=='sacchi';segna('p-testa',s.testa);segna('p-pallet',s.epal);$$('p-auto').checked=!!s.auto
   document.querySelectorAll('#formati button').forEach((b,i)=>{const r=$$('p-formato').children[i],[mis,kg]=b.querySelector('small').innerHTML.split('<br>');r.children[1].innerHTML=`${b.firstChild.textContent}<small>${mis}</small><small>${kg}</small>`;r.children[0].checked=b.getAttribute('aria-pressed')==='true'})
   document.getElementsByName('p-testa').forEach((r,i)=>r.disabled=document.getElementById('testa-'+i).disabled)   // le regole testata-prodotto sono quelle della demo
   DEMO.N.colli.material=DEMO.N.presa.material=VESTITI[s.tipo]
@@ -110,7 +113,7 @@ $$('c-ora').oninput=e=>{const v=+e.target.value;if(v>=10&&v<=3600){DEMO.S().camb
 $$('c-apri').onclick=()=>{const a=$$('c-riga').hidden;$$('c-riga').hidden=!a;$$('c-apri').setAttribute('aria-expanded',a)}
 $$('reale').onchange=e=>{fattore=+e.target.value}
 $$('alza').onclick=()=>{if(dato==='pro'){DEMO.imposta('pro',1);$$('p-vel').focus({preventScroll:true})}else{$$('p-auto').focus({preventScroll:true});$$('p-auto').click()}}
-let SACCO,VESTITI   // le confezioni di motore/confezioni.js, in forma di lato 1
+let tipoSacco='soffietti',stile=()=>{},SACCO,VESTITI   // le confezioni di motore/confezioni.js, in forma di lato 1
 window.VETRINA={ripresa:()=>({}),pannello:()=>queueMicrotask(aggiorna),inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si)}
 if(parent!==window)VETRINA.apri(false)
 const carica=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)})
@@ -124,6 +127,7 @@ const carica=s=>new Promise((ok,no)=>{const e=document.createElement('script');e
   const lato1=(g,m)=>{g.scale(1/m.lung,1/m.alt,1/m.larg);for(const k of ['position','normal']){const a=g.attributes[k];for(let i=0;i<a.count;i++)a.setXYZ(i,a.getZ(i),a.getX(i),a.getY(i))}return g}   // qui la lunghezza sta su y e l'altezza su z
   const box=CF.scatola({lung:.4,larg:.35,alt:.25});SACCO=CF.tinta({m,tipo:'soffietti'});VESTITI={sacchi:SACCO,fardelli:[CF.tinta({m:p,tipo:'cuscino'}),CF.pellicola()],scatole:box.mat}
   N.forme={sacchi:lato1(CF.sacco(m,'soffietti'),m),fardelli:lato1(CF.mazzo(p,'cuscino',C,i=>new THREE.Matrix4().makeTranslation((i%2-.5)*.2,(Math.floor(i/4)+.5)*.0766,(Math.floor(i/2)%2-.5)*.15)),C),scatole:lato1(box.geo,{lung:.4,larg:.35,alt:.25})}
+  stile=v=>{tipoSacco=v;SACCO=VESTITI.sacchi=CF.tinta({m,tipo:v});N.forme.sacchi=lato1(CF.sacco(m,v),m);const t=DEMO.S().testa;DEMO.imposta('tipo','sacchi');DEMO.imposta('testa',t);aggiorna()}
   // nastro d'arrivo accorciato e grigio, così la linea sta tutta nel riquadro; i sacchi nascono dentro il suo tunnel
   const col=N.arrivo.geometry.attributes.color;for(let i=0;i<col.count;i++)if(col.getZ(i)>.15&&col.getX(i)<.1)col.setXYZ(i,.5,.53,.55);col.needsUpdate=true
   const alt=N.arrivo.geometry.attributes.position;for(let i=0;i<alt.count;i++)alt.setZ(i,Math.min(alt.getZ(i),1150));alt.needsUpdate=true

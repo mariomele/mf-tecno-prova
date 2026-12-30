@@ -8,7 +8,7 @@ const vista={fuoco:V(0,1,0),d:20,az:.5,el:.42},meta={fuoco:V(0,1,0),d:20,az:.5,e
 // ---------- sacco e pallet ----------
 const mtx=new T.Matrix4(),qt=new T.Quaternion(),SU=V(0,1,0),UNO=V(1,1,1);
 let sacco={},collo={}; // il sacco, e quello che va sul pallet: lo stesso sacco, un fardello o una scatola
-const stileSacco=S=>S.o.sacco,CF=CONFEZIONI;
+const stileSacco=S=>S.o.chiude==='pinch'&&S.st.riempi==='nuova'&&['cuscino','soffietti'].includes(S.o.sacco)&&R.COMANDI[S.m.riempi].some(c=>c[0]==='chiude')?'pinch':S.o.sacco,CF=CONFEZIONI;
 function spoglia(){for(const q of new Set([sacco,collo])){q.mat?.forEach(m=>{if(m!==M.film){m.map?.dispose();m.dispose()}});q.geo?.dispose()}sacco={};collo={}}
 function vesti(S){spoglia();const m=R.misure(S),C=R.collo(S),tipo=stileSacco(S),nome=R.marchio(S),prodotto=R.PRODOTTI[S.prod].nome,peso=R.kgn(S.kg),stampa=CF.tinta({m,tipo,col:S.col,nome,prodotto,peso,maniglia:S.o.maniglia,zip:S.o.zip,carta:S.st.riempi==='nuova'&&['sbs2000','sbs1200'].includes(S.m.riempi)});sacco={m,geo:CF.sacco(m,tipo),mat:[stampa]};
   collo=C.per===1?sacco:C.tipo==='scatola'?{m:C,...CF.scatola(C,{americana:S.m.raggruppa==='cube',nastro:S.o.sigilla==='nastro',nome,riga:`${C.per} × ${peso}, ${prodotto}`})}:{m:C,geo:CF.mazzo(m,tipo,C,i=>dentro(C,m,i)),mat:[stampa,C.tipo==='vassoio'?CF.vassoio():CF.pellicola()]};

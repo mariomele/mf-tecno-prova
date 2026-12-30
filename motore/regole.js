@@ -65,13 +65,13 @@ const PALL=['epal','Pallet',[[1,'EPAL 1, 80 × 120'],[2,'EPAL 2, 100 × 120'],[3
 const GIRI=['giri','Giri di film',[[8,'8'],[12,'12'],[16,'16']]],PREM=['premi','Pressore dall’alto',SI],TOP=['top','Foglio di copertura',SI],APERTA=['aperta','Guarda dentro',SI],PEZZI=['pezzi','Sacchetti per confezione',[4,6,10,12,20].map(n=>[n,String(n)])],ZIP=['zip','Chiusura a zip',SI];
 const SPEEDY=['speedy','Versione',[[0,'Standard'],[1,'Speedy']]],BOCCA=[DOSA,SACCO('cuscino','soffietti'),CHIUDE,MANIGLIA,APERTA];
 const COMANDI={
-  dr:[['netto','Pesata',[[1,'Peso netto'],[0,'Peso lordo']]],['chiude','Chiusura',CHIUDE[2].slice(0,2)],SACCO('cuscino','soffietti')],
-  mf50:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio'),APERTA],mf52:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio','doypack'),APERTA],mf52v:[['campana','Campane del vuoto',[[1,'Una'],[2,'Due']]],DOSA,SACCO('quadro'),APERTA],
+  dr:[['netto','Pesata',[[1,'Peso netto'],[0,'Peso lordo']]],['chiude','Chiusura',CHIUDE[2]],SACCO('cuscino','soffietti')],
+  mf50:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio','doypack'),APERTA],mf52:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio','doypack'),APERTA],mf52v:[['campana','Campane del vuoto',[[1,'Una'],[2,'Due']]],DOSA,SACCO('quadro'),APERTA],
   mf54:[DOSA,SACCO('cuscino','soffietti','quattro','quadro','doypack'),MANIGLIA,APERTA],mf58:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),['giostra','Carosello cambio formato',SI],MANIGLIA,APERTA],mf60:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),MANIGLIA,APERTA],mf60v:[DOSA,SACCO('quadro','quattro'),APERTA],tube:[DOSA,SACCO('cuscino','soffietti'),APERTA],
   flow:[SACCO('cuscino','soffietti'),['bobina','Bobina del film',[['alto','Dall’alto'],['basso','Dal basso']]]],
-  pouch1000:[DOSA,SACCO('doypack','totani','soffietti','quadro'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','totani','soffietti','cuscino'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],sbs2000:[DOSA,SACCO('doppio','quadro','soffietti'),APERTA],sbs1200:[DOSA,SACCO('quadro'),MANIGLIA,APERTA],
+  pouch1000:[DOSA,SACCO('doypack','totani','soffietti','quadro'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],sbs2000:[DOSA,SACCO('doppio','quadro','soffietti'),APERTA],sbs1200:[DOSA,SACCO('doppio','soffietti'),MANIGLIA,APERTA],
   iaba600:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,MANIGLIA,APERTA],iaba800:BOCCA,iaba1000:[DOSA,SACCO('cuscino','soffietti','quadro'),CHIUDE,MANIGLIA,APERTA],uni1200:BOCCA,iaba600d:BOCCA,
-  bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Wrap'],['vassoio','Vassoio']]],APERTA],
+  bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Wrap'],['vassoio','Vassoio'],['coperchio','Vassoio con coperchio'],['plateau','Plateau']]],APERTA],
   smart:[TESTA,PALL,MAG,STRATI,INTER,PROT],pro:[TESTA,PALL,MAG,STRATI,INTER,PROT],p700:[['twin','Versione',[[0,'Un pallet'],[1,'Twin, due pallet']]],TESTA,PALL,MAG,INTER,PROT],irb:[TESTA,PALL,MAG,INTER,PROT],
   prc:[PALL,STRATI,INTER,PROT],psm:[PALL,INTER,PROT],
   spw:[GIRI,PREM,['rampa','Rampa per transpallet',SI]],wrap35:[GIRI,PREM,TOP,PROT],wrap60:[GIRI,PREM,TOP,PROT]};
@@ -105,7 +105,7 @@ function collo(S){
   if(S.kg>=5)return{...misure(S),per:1,kg:S.kg,tipo:'sacco'};
   const k=S.st.raggruppa==='nuova'?S.m.raggruppa:'cube',key=[S.prod,S.kg,S.lar,S.lun,S.spe,k,S.o.pezzi,S.o.cartone].join();if(cl[key])return cl[key];
   let n=S.o.pezzi,d=disposto(S,k,n);if(!d){n=pezziOk(S,k).pop()||4;d=disposto(S,k,n)||{lung:.4,larg:.3,alt:.25,nx:2,ny:2,nz:1}}
-  return cl[key]={...d,per:n,kg:n*S.kg,tipo:MACCHINE[k].g==='f'?'fardello':k==='wrap'&&S.o.cartone==='vassoio'?'vassoio':'scatola'}}
+  return cl[key]={...d,per:n,kg:n*S.kg,tipo:MACCHINE[k].g==='f'?'fardello':k==='wrap'&&S.o.cartone!=='cassa'?'vassoio':'scatola',forma:S.o.cartone}}
 const cache={};
 function carico(S){
   const m=collo(S),M=S.st.impila==='mano'?{alto:Math.max(1.8,S.o.alto/100),peso:1500}:MACCHINE[S.m.impila],o=S.o,key=[S.prod,S.kg,m.lung,m.larg,m.alt,m.per,M.alto,M.peso,o.epal,o.schema,o.strati,o.alto,o.falda,rulli(S)].join();if(cache[key])return cache[key];
@@ -164,7 +164,7 @@ function sistema(S){
   return squadra(S)}
 // tieni = la quantità l'ha detta il cliente: cambiando peso resta la sua
 const pesa=(S,kg,tieni)=>{const era=S.kg<5;S.kg=kg;S.lar=S.lun=S.spe=0;S.o.strati=0;if(era!==kg<5){S.o.dosa=kg<5?'multi':'netto';if(!tieni){S.q=kg<5?1000:400;S.fa=0}}return S};
-function prodotto(S,k,tieni){pesa(S,PRODOTTI[k].kg,tieni);S.prod=k;S.col=PRODOTTI[k].col;S.o.netto=PRODOTTI[k].polvere?0:1;S.o.dosa=S.kg<5?'multi':'netto';if(['sbs2000','sbs1200','mf52v'].includes(PRODOTTI[k].m[0]))S.o.sacco=PRODOTTI[k].m[0]==='sbs2000'?'doppio':'quadro';return sistema(S)}
+function prodotto(S,k,tieni){pesa(S,PRODOTTI[k].kg,tieni);S.prod=k;S.col=PRODOTTI[k].col;S.o.netto=PRODOTTI[k].polvere?0:1;S.o.dosa=S.kg<5?'multi':'netto';if(['sbs2000','sbs1200','mf52v'].includes(PRODOTTI[k].m[0]))S.o.sacco=PRODOTTI[k].m[0]==='mf52v'?'quadro':'doppio';return sistema(S)}
 const corsa=S=>S.kg<5?6000:2000; // fin dove arriva il cursore: a mano si può scrivere di più
 const ritmoOk=q=>Math.max(1,Math.min(99999,Math.round(q*100)/100)); // i centesimi servono a ritrovare il totale al giorno scritto dal cliente
 // oltre questo ritmo una macchina sola non basta: conta anche l’avvolgipallet, che con i pallet leggeri è il primo a fermarsi
