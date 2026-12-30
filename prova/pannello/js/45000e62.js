@@ -60,12 +60,15 @@ THREE.ShaderChunk.dithering_fragment+=`
 #endif`
 const piani=[new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THREE.Vector3(-1,0,0),0)],visti=new WeakSet
 function taglia(o){o.traverse(c=>{if(!c.material||visti.has(c))return;visti.add(c);for(const m of[].concat(c.material)){m.clippingPlanes=piani;m.clipShadows=true;if(m.map&&c.userData.sacco)m.side=THREE.DoubleSide}})}
+const SUO=R.COMANDI[K].some(c=>c[0]==='prot')
 function rifai(){
   const per=R.collo(S).per;for(const f of R.FASI)S.st[f]=f===FAM?'nuova':'ho';if(FAM!=='impila')S.m.impila='irb';R.disponi(S,'dritta');S.q=FAM==='avvolgi'?R.carico(S).tot*q:q*(FAM==='raggruppa'?per:1)
   D.linea(S,{guarda:null});const L=D.L,G=L.G[FAM],P=L.p.posti[FAM],a=L.p.aree[FAM]
   X=[a[0]-A.taglia[0],a[2]+A.taglia[1]];piani[0].constant=-X[0];piani[1].constant=X[1]
   for(const f of L.F)if(f!==FAM)L.st[f].visible=false
   const b=new THREE.Box3();for(const o of D.mondo.children){if(o.isLineLoop||o.geometry?.type==='PlaneGeometry'){o.visible=false;continue}if(Object.values(L.st).includes(o))continue;b.setFromObject(o);if(b.min.x>X[1]-.05||b.max.x<X[0]+.05)o.userData.via=1,o.visible=false}
+  // dove il motore non ha un recinto suo: tutto intorno, aperto dove passa il nastro, con un accesso a barriera di luce davanti
+  if(S.o.prot&&!SUO){const [x0,x1,z0,z1]=G.box,v=[['z1',(x0+x1)/2,Math.min(1.8,x1-x0-.3),1]];if(G.ini)v.push(['x0',G.ini[0][2],1.1,0]);if(G.esce)v.push(['x1',G.esce.at(-1)[2],1.1,0]);L.st[FAM].add(MODELLI.recinto([x0-.12,x1+.12,z0-.15,z1+.3],v))}
   L.box={x0:a[0],x1:a[2],z0:a[1],z1:a[3],h:G.h};if(K==='spw'){for(const o of L.viaggio.splice(1))D.usa(o.g);L.x0=L.viaggio[0].x;L.arrivo=1200/q;spw(0)}else if(FAM==='avvolgi'){const v=L.vie[0],u=v.at(-1);L.vie[0]=[...v.slice(0,-1),[u[0]+3,u[1]]];L.uf+=3;L.arrivo=3600/q}else L.tw=1
   ritmo(1);quote();ombra()}
 function ombra(){const b=D.L.box;D.ombre(new THREE.Vector3((X[0]+X[1])/2,0,(b.z0+b.z1)/2),Math.max(X[1]-X[0],b.h*1.5)/2+.8)}
@@ -120,7 +123,7 @@ const ico=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke
 const VISTE=[['Sposta la vista trascinando','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',b=>{mod=mod==='gira'?'sposta':'gira';b.setAttribute('aria-pressed',mod==='sposta');mano.classList.toggle('sposta',mod==='sposta')},1],
  ['Allontana','M5 12h14',()=>zoom(1.25)],['Avvicina','M12 5v14M5 12h14',()=>zoom(.8)],['Torna alla vista iniziale','M4 11l8-7 8 7M6 10v10h12V10',casa],
  ['Mostra le misure della macchina','M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v3',b=>{misure=!misure;b.setAttribute('aria-pressed',misure);quote();conti();casa()},1]]
-if(R.COMANDI[K].some(c=>c[0]==='prot'))VISTE.push(['Metti le barriere di protezione','M4 5v15M12 5v15M20 5v15M4 9h16M4 15h16',b=>{S.o.prot=+!S.o.prot;b.setAttribute('aria-pressed',!!S.o.prot);rifai();conti();casa()},1])
+VISTE.push(['Metti le barriere di protezione','M4 5v15M12 5v15M20 5v15M4 9h16M4 15h16',b=>{S.o.prot=+!S.o.prot;b.setAttribute('aria-pressed',!!S.o.prot);rifai();conti();casa()},1])
 VISTE.forEach(([n,d,f,t])=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(t)b.setAttribute('aria-pressed',false);b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
 // ---------- comandi: vengono dalle opzioni di catalogo già scritte in regole.js ----------
 const CORTI={cuscino:'A cuscino',soffietti:'Soffietti',quadro:'Fondo quadro',netto:'Peso netto',multi:'Multitesta',coclea:'Coclea',nastro:'Nastro adesivo',colla:'Colla a caldo'},LEVE={aperta:['Guarda dentro','Apre le protezioni'],maniglia:['Maniglia sul sacco','Per portarlo a mano'],giostra:['Carosello cambio formato','Tubi formatori già pronti'],inter:['Fogli tra gli strati','Tengono fermi i sacchi'],falda:['Foglio sul fondo','Protegge il primo strato'],premi:['Pressore dall’alto','Tiene fermo il carico'],top:['Foglio di copertura','Protegge dalla polvere'],twin:['Doppia stazione Twin','Non si ferma al cambio pallet'],zip:['Chiusura a zip','Si apre e si richiude'],rampa:['Rampa per il transpallet','Per caricare senza muletto']}
