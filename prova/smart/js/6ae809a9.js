@@ -106,7 +106,7 @@ function aggiorna(){
   const inOtto=c=>Math.floor(480/(D.giri.length/s.cicli*60+c/60));guadagno=inOtto(s.cambioAuto)-inOtto(s.cambio);dato=null
   const cs=s.cambio;if(document.activeElement!==$$('c-ora'))$$('c-ora').value=cs;$$('c-meno').disabled=cs<=10;$$('c-piu').disabled=cs>=3600
   $$('p-vale').textContent=s.auto?'Magazzino pallet e rulliere aggiunti':guadagno>0?`${guadagno} pallet in più in 8 ore`:'Nessuno deve cambiare il pallet'
-  $$('ingombro').hidden=!misure;if(misure){saluta();const q=document.getElementById('n-quote').textContent.split('. I metri')[0];const n=document.getElementById('netti').textContent;$$('ingombro').innerHTML=s.prot?`${n1(DEMO.superfici().chiusa)+' m²'} dentro le barriere<small>${n} occupati dalla macchina</small>`:`${n} occupati a terra<small>${q}</small>`}}
+  $$('ingombro').hidden=!misure;if(misure){saluta();const q=document.getElementById('n-quote').textContent.split('. I metri')[0];const n=document.getElementById('netti').textContent;$$('ingombro').innerHTML=s.prot?`${n1(DEMO.superfici().chiusa)+' m²'} dentro le barriere<br>${n} occupati dalla macchina<small>Le misure esatte vengono fornite a progetto avanzato</small>`:`${q}<br>Area occupata ${n}<small>Le misure esatte vengono fornite a progetto avanzato</small>`}}
 // il tempo a mano lo sa il cliente: 90 s è solo il punto di partenza
 for(const [id,d] of [['c-meno',-15],['c-piu',15]])$$(id).onclick=()=>{const s=DEMO.S();s.cambio=stringi(s.cambio+d,10,3600);aggiorna()}
 $$('c-ora').oninput=e=>{const v=+e.target.value;if(v>=10&&v<=3600){DEMO.S().cambio=v;aggiorna()}};$$('c-ora').onblur=e=>{e.target.value=DEMO.S().cambio}

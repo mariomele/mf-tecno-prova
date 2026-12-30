@@ -1,35 +1,510 @@
 {
-  "confezionatrice-verticale-mf-50": {"attiva": true, "nome": "MF 50", "pannello": "pannello/prova.html?m=mf50", "fermo": "img/mf50-3d.jpg", "video": {"youtube": "mvSeNUk8150", "fermo": "img/mf50-video.jpg"}, "ar": "MF-TECNO-MF-50", "spazio": "5 × 4"},
-  "confezionatrice-verticale-mf-52": {"attiva": true, "nome": "MF 52", "pannello": "pannello/prova.html?m=mf52", "fermo": "img/mf52-3d.jpg", "video": {"youtube": "mEsadksDWik", "fermo": "img/mf52-video.jpg"}, "ar": "MF-TECNO-MF-52", "spazio": "5 × 4"},
-  "confezionatrice-verticale-mf-52-vacuum": {"attiva": true, "nome": "MF 52 VACUUM", "pannello": "pannello/prova.html?m=mf52v", "fermo": "img/mf52v-3d.jpg", "video": {"youtube": "Vhx4qnfSbvs", "fermo": "img/mf52v-video.jpg"}, "ar": "MF-TECNO-MF-52-VACUUM", "spazio": "7 × 4"},
-  "confezionatrice-verticale-mf-54": {"attiva": true, "nome": "MF 54", "pannello": "pannello/prova.html?m=mf54", "fermo": "img/mf54-3d.jpg", "video": {"youtube": "TI9bV17mjkQ", "fermo": "img/mf54-video.jpg"}, "ar": "MF-TECNO-MF-54", "spazio": "5,5 × 4,5"},
-  "confezionatrice-verticale-mf-58": {"attiva": true, "nome": "MF 58", "pannello": "pannello/prova.html?m=mf58", "fermo": "img/mf58-3d.jpg", "video": {"youtube": "EQ5BXxh3CDU", "fermo": "img/mf58-video.jpg"}, "ar": "MF-TECNO-MF-58", "spazio": "5,5 × 4,5"},
-  "confezionatrice-verticale-mf-60": {"attiva": true, "nome": "MF 60", "pannello": "pannello/prova.html?m=mf60", "fermo": "img/mf60-3d.jpg", "video": {"youtube": "fvIZDB-fSxc", "fermo": "img/mf60-video.jpg"}, "ar": "MF-TECNO-MF-60", "spazio": "6 × 4,5"},
-  "confezionatrice-verticale-mf-60-vacuum": {"attiva": true, "nome": "MF 60 VACUUM", "pannello": "pannello/prova.html?m=mf60v", "fermo": "img/mf60v-3d.jpg", "video": {"youtube": "dAjascIFDzg", "fermo": "img/mf60v-video.jpg"}, "ar": "MF-TECNO-MF-60-VACUUM", "spazio": "8,5 × 4,5"},
-  "ffs-formatrice-tubolare": {"attiva": true, "nome": "FFS Formatrice Tubolare", "pannello": "pannello/prova.html?m=tube", "fermo": "img/tube-3d.jpg", "video": {"youtube": "_geLDcMP6wI", "fermo": "img/tube-video.jpg"}, "ar": "MF-TECNO-MF-TUBE", "spazio": "8 × 4"},
-  "flow-pack": {"attiva": true, "nome": "Flowpack", "pannello": "pannello/prova.html?m=flow", "fermo": "img/flow-3d.jpg", "video": {"youtube": "Ar9AByjWjbc", "fermo": "img/flow-video.jpg"}, "ar": "MF-TECNO-FLOWPACK", "spazio": "7,5 × 2"},
-  "insaccatrice-automatica-mf-pouch-1000": {"attiva": true, "nome": "MF POUCH 1000", "pannello": "pannello/prova.html?m=pouch1000", "fermo": "img/pouch1000-3d.jpg", "video": {"youtube": "blpSWSjOX7k", "fermo": "img/pouch1000-video.jpg"}, "ar": "MF-TECNO-POUCH-1000", "spazio": "5,5 × 3,5"},
-  "insaccatrice-automatica-mf-pouch-3000": {"attiva": true, "nome": "MF POUCH 3000", "pannello": "pannello/prova.html?m=pouch3000", "fermo": "img/pouch3000-3d.jpg", "video": {"youtube": "y8GxIrwCjyA", "fermo": "img/pouch3000-video.jpg"}, "ar": "MF-TECNO-POUCH-3000", "spazio": "9,5 × 3,5"},
-  "insaccatrice-automatica-mf-pouch-3000-flexi": {"attiva": true, "nome": "MF POUCH 3000 FLEXI", "pannello": "pannello/prova.html?m=flexi", "fermo": "img/flexi-3d.jpg", "video": {"youtube": "e9qDy2YpRLU", "fermo": "img/flexi-video.jpg"}, "ar": "MF-TECNO-POUCH-3000-FLEXI", "spazio": "11,5 × 3,5"},
-  "insaccatrice-sbs-2000-sacchi-doppio-fondo-quadro": {"attiva": true, "nome": "SBS 2000", "pannello": "pannello/prova.html?m=sbs2000", "fermo": "img/sbs2000-3d.jpg", "video": {"youtube": "n6ZLELNaeHk", "fermo": "img/sbs2000-video.jpg"}, "ar": "MF-TECNO-SBS-2000", "spazio": "8 × 3,5"},
-  "sbs-1200": {"attiva": true, "nome": "SBS 1200", "pannello": "pannello/prova.html?m=sbs1200", "fermo": "img/sbs1200-3d.jpg", "video": {"youtube": "7DAikL_4V_w", "fermo": "img/sbs1200-video.jpg"}, "ar": "MF-TECNO-SBS-1200", "spazio": "9,5 × 3,5"},
-  "insaccatrice-semiautomatica": {"attiva": true, "nome": "Insaccatrice semiautomatica DR", "pannello": "pannello/prova.html?m=dr", "fermo": "img/dr-3d.jpg", "video": {"youtube": "3Z6N2Yk4NBg", "fermo": "img/dr-video.jpg"}, "ar": "MF-TECNO-SERIE-DR", "spazio": "6 × 2,5"},
-  "insaccatrice-automatica-iaba-600": {"attiva": true, "nome": "IABA 600", "pannello": "pannello/prova.html?m=iaba600", "fermo": "img/iaba600-3d.jpg", "video": {"youtube": "zMraUaq2kGg", "fermo": "img/iaba600-video.jpg"}, "ar": "MF-TECNO-IABA-600", "spazio": "8 × 4"},
-  "insaccatrice-automatica-iaba-800-s": {"attiva": true, "nome": "IABA 800 S", "pannello": "pannello/prova.html?m=iaba800", "fermo": "img/iaba800-3d.jpg", "video": {"youtube": "G7rwk6H3OSM", "fermo": "img/iaba800-video.jpg"}, "ar": "MF-TECNO-IABA-800-S", "spazio": "9,5 × 4"},
-  "insaccatrice-automatica-iaba-1000": {"attiva": true, "nome": "IABA 1000", "pannello": "pannello/prova.html?m=iaba1000", "fermo": "img/iaba1000-3d.jpg", "video": {"youtube": "OvarTSOQcSc", "fermo": "img/iaba1000-video.jpg"}, "ar": "MF-TECNO-IABA-1000", "spazio": "10 × 4"},
-  "insaccatrice-automatica-iaba-600-d": {"attiva": true, "nome": "IABA 600 D", "pannello": "pannello/prova.html?m=iaba600d", "fermo": "img/iaba600d-3d.jpg", "video": {"youtube": "iLpe2wR7dho", "fermo": "img/iaba600d-video.jpg"}, "ar": "MF-TECNO-IABA-600-D", "spazio": "10 × 4"},
-  "insaccatrice-automatica-universal-1200": {"attiva": true, "nome": "Universal 1200", "pannello": "pannello/prova.html?m=uni1200", "fermo": "img/uni1200-3d.jpg", "video": {"youtube": "VaCgsgKe9rw", "fermo": "img/uni1200-video.jpg"}, "ar": "MF-TECNO-UNIVERSAL-1200", "spazio": "10 × 4"},
-  "fardellatrice-mf-bundlee-h": {"attiva": true, "nome": "Fardellatrice Orizzontale", "pannello": "pannello/prova.html?m=bundleh", "fermo": "img/bundleh-3d.jpg", "video": {"youtube": "CPnn42N74v4", "fermo": "img/bundleh-video.jpg"}, "ar": "MF-TECNO-FARDELLATRICE-O", "spazio": "9 × 3"},
-  "fardellatrice-mf-bundlee-v": {"attiva": true, "nome": "Fardellatrice Verticale", "pannello": "pannello/prova.html?m=bundlev", "fermo": "img/bundlev-3d.jpg", "video": {"youtube": "_ZZccIlTqJU", "fermo": "img/bundlev-video.jpg"}, "ar": "MF-TECNO-FARDELLATRICE-V", "spazio": "9,5 × 3"},
-  "cartonatrice-mf-cube": {"attiva": true, "nome": "Cartonatrice MF CUBE", "pannello": "pannello/prova.html?m=cube", "fermo": "img/cube-3d.jpg", "video": {"youtube": "y7uJrdqpw8c", "fermo": "img/cube-video.jpg"}, "ar": "MF-TECNO-MF-CUBE", "spazio": "9 × 4"},
-  "cartonatrice-wrap-around": {"attiva": true, "nome": "WRAP AROUND", "pannello": "pannello/prova.html?m=wrap", "fermo": "img/wrap-3d.jpg", "video": {"youtube": "S6QsIKwvwkA", "fermo": "img/wrap-video.jpg"}, "ar": "MF-TECNO-WRAP-AROUND", "spazio": "8,5 × 4"},
-  "pallettizzatore-mf-pca-smart": {"attiva": true, "nome": "MF PCA SMART", "pannello": "smart/prova.html", "fermo": "img/smart-3d.jpg", "video": {"file": "img/smart-video.mp4", "fermo": "img/smart-video.jpg"}, "ar": "MF-TECNO-PCA-SMART", "spazio": "6 × 3,5"},
-  "pallettizzatore-mf-pca-smart-pro": {"attiva": true, "nome": "MF PCA SMART PRO", "pannello": "smart/prova.html?modello=pro", "fermo": "img/smartpro-3d.jpg", "video": {"youtube": "QZnqFPOeCMc", "fermo": "img/smartpro-video.jpg"}, "ar": "MF-TECNO-PCA-SMART-PRO", "spazio": "5,5 × 3,5"},
-  "pallettizzatore-cartesiano-mf-pca-700-700-twin": {"attiva": true, "nome": "MF PCA 700 TWIN", "pannello": "pannello/prova.html?m=p700", "fermo": "img/p700-3d.jpg", "video": {"youtube": "viMvluw2BQQ", "fermo": "img/p700-video.jpg"}, "ar": "MF-TECNO-PCA-700-TWIN", "spazio": "8,5 × 6,5"},
-  "pallettizzatore-irb-460": {"attiva": true, "nome": "IRB 460", "pannello": "pannello/prova.html?m=irb", "fermo": "img/irb-3d.jpg", "video": {"youtube": "Xim5Ji1PbdM", "fermo": "img/irb-video.jpg"}, "ar": "MF-TECNO-IRB-460", "spazio": "8,5 × 4,5"},
-  "pallettizzatore-6-colonne-mf-prc-1000": {"attiva": true, "nome": "MF PRC 1000 – 6 colonne", "pannello": "pannello/prova.html?m=prc", "fermo": "img/prc-3d.jpg", "video": {"youtube": "jKzAcGzIB-c", "fermo": "img/prc-video.jpg"}, "ar": "MF-TECNO-PRC-1000", "spazio": "13,5 × 5,5"},
-  "pallettizzatore-a-spinta-psm-1500s": {"attiva": true, "nome": "MF PSM 1500/S", "pannello": "pannello/prova.html?m=psm", "fermo": "img/psm-3d.jpg", "video": {"youtube": "2j7O5xI7xq8", "fermo": "img/psm-video.jpg"}, "ar": "MF-TECNO-PSM-1500-S", "spazio": "10 × 6"},
-  "mf-spw-20": {"attiva": true, "nome": "MF SPW 20", "pannello": "pannello/prova.html?m=spw", "fermo": "img/spw-3d.jpg", "video": {"youtube": "K-vtKOLCdOA", "fermo": "img/spw-video.jpg"}, "ar": "MF-TECNO-SPW-20", "spazio": "3,5 × 3,5"},
-  "avvolgipallet-mf-wrap-35": {"attiva": true, "nome": "MF WRAP 35", "pannello": "pannello/prova.html?m=wrap35", "fermo": "img/wrap35-3d.jpg", "video": {"youtube": "05vZGnM0C_I", "fermo": "img/wrap35-video.jpg"}, "ar": "MF-TECNO-WRAP-35", "spazio": "9 × 4,5"},
-  "avvolgipallet-mf-wrap-60": {"attiva": true, "nome": "MF WRAP 60", "pannello": "pannello/prova.html?m=wrap60", "fermo": "img/wrap60-3d.jpg", "video": {"youtube": "a6oTrCIlJCQ", "fermo": "img/wrap60-video.jpg"}, "ar": "MF-TECNO-WRAP-60", "spazio": "7,5 × 6"}
+ "confezionatrice-verticale-mf-50": {
+  "attiva": true,
+  "nome": "MF 50",
+  "pannello": "pannello/prova.html?m=mf50",
+  "fermo": "img/mf50-3d.jpg",
+  "video": {
+   "youtube": "mvSeNUk8150",
+   "fermo": "img/mf50-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-50",
+  "spazio": "5 × 4"
+ },
+ "confezionatrice-verticale-mf-52": {
+  "attiva": true,
+  "nome": "MF 52",
+  "pannello": "pannello/prova.html?m=mf52",
+  "fermo": "img/mf52-3d.jpg",
+  "video": {
+   "youtube": "mEsadksDWik",
+   "fermo": "img/mf52-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-52",
+  "spazio": "5 × 4"
+ },
+ "confezionatrice-verticale-mf-52-vacuum": {
+  "attiva": true,
+  "nome": "MF 52 VACUUM",
+  "pannello": "pannello/prova.html?m=mf52v",
+  "fermo": "img/mf52v-3d.jpg",
+  "video": {
+   "youtube": "Vhx4qnfSbvs",
+   "fermo": "img/mf52v-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-52-VACUUM",
+  "spazio": "7 × 4"
+ },
+ "confezionatrice-verticale-mf-54": {
+  "attiva": true,
+  "nome": "MF 54",
+  "pannello": "pannello/prova.html?m=mf54",
+  "fermo": "img/mf54-3d.jpg",
+  "video": {
+   "youtube": "TI9bV17mjkQ",
+   "fermo": "img/mf54-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-54",
+  "spazio": "5,5 × 4,5"
+ },
+ "confezionatrice-verticale-mf-58": {
+  "attiva": true,
+  "nome": "MF 58",
+  "pannello": "pannello/prova.html?m=mf58",
+  "fermo": "img/mf58-3d.jpg",
+  "video": {
+   "youtube": "EQ5BXxh3CDU",
+   "fermo": "img/mf58-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-58",
+  "spazio": "5,5 × 4,5"
+ },
+ "confezionatrice-verticale-mf-60": {
+  "attiva": true,
+  "nome": "MF 60",
+  "pannello": "pannello/prova.html?m=mf60",
+  "fermo": "img/mf60-3d.jpg",
+  "video": {
+   "youtube": "fvIZDB-fSxc",
+   "fermo": "img/mf60-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-60",
+  "spazio": "6 × 4,5"
+ },
+ "confezionatrice-verticale-mf-60-vacuum": {
+  "attiva": true,
+  "nome": "MF 60 VACUUM",
+  "pannello": "pannello/prova.html?m=mf60v",
+  "fermo": "img/mf60v-3d.jpg",
+  "video": {
+   "youtube": "dAjascIFDzg",
+   "fermo": "img/mf60v-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-60-VACUUM",
+  "spazio": "8,5 × 4,5"
+ },
+ "ffs-formatrice-tubolare": {
+  "attiva": true,
+  "nome": "FFS Formatrice Tubolare",
+  "pannello": "pannello/prova.html?m=tube",
+  "fermo": "img/tube-3d.jpg",
+  "video": {
+   "youtube": "_geLDcMP6wI",
+   "fermo": "img/tube-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-TUBE",
+  "spazio": "8 × 4"
+ },
+ "flow-pack": {
+  "attiva": true,
+  "nome": "Flowpack",
+  "pannello": "pannello/prova.html?m=flow",
+  "fermo": "img/flow-3d.jpg",
+  "video": {
+   "youtube": "Ar9AByjWjbc",
+   "fermo": "img/flow-video.jpg"
+  },
+  "ar": "MF-TECNO-FLOWPACK",
+  "spazio": "7,5 × 2"
+ },
+ "insaccatrice-automatica-mf-pouch-1000": {
+  "attiva": true,
+  "nome": "MF POUCH 1000",
+  "pannello": "pannello/prova.html?m=pouch1000",
+  "fermo": "img/pouch1000-3d.jpg",
+  "video": {
+   "youtube": "blpSWSjOX7k",
+   "fermo": "img/pouch1000-video.jpg"
+  },
+  "ar": "MF-TECNO-POUCH-1000",
+  "spazio": "5,5 × 3,5"
+ },
+ "insaccatrice-automatica-mf-pouch-3000": {
+  "attiva": true,
+  "nome": "MF POUCH 3000",
+  "pannello": "pannello/prova.html?m=pouch3000",
+  "fermo": "img/pouch3000-3d.jpg",
+  "video": {
+   "youtube": "y8GxIrwCjyA",
+   "fermo": "img/pouch3000-video.jpg"
+  },
+  "ar": "MF-TECNO-POUCH-3000",
+  "spazio": "9,5 × 3,5"
+ },
+ "insaccatrice-automatica-mf-pouch-3000-flexi": {
+  "attiva": true,
+  "nome": "MF POUCH 3000 FLEXI",
+  "pannello": "pannello/prova.html?m=flexi",
+  "fermo": "img/flexi-3d.jpg",
+  "video": {
+   "youtube": "e9qDy2YpRLU",
+   "fermo": "img/flexi-video.jpg"
+  },
+  "ar": "MF-TECNO-POUCH-3000-FLEXI",
+  "spazio": "11,5 × 3,5"
+ },
+ "insaccatrice-sbs-2000-sacchi-doppio-fondo-quadro": {
+  "attiva": true,
+  "nome": "SBS 2000",
+  "pannello": "pannello/prova.html?m=sbs2000",
+  "fermo": "img/sbs2000-3d.jpg",
+  "video": {
+   "youtube": "n6ZLELNaeHk",
+   "fermo": "img/sbs2000-video.jpg"
+  },
+  "ar": "MF-TECNO-SBS-2000",
+  "spazio": "8 × 3,5"
+ },
+ "sbs-1200": {
+  "attiva": true,
+  "nome": "SBS 1200",
+  "pannello": "pannello/prova.html?m=sbs1200",
+  "fermo": "img/sbs1200-3d.jpg",
+  "video": {
+   "youtube": "7DAikL_4V_w",
+   "fermo": "img/sbs1200-video.jpg"
+  },
+  "ar": "MF-TECNO-SBS-1200",
+  "spazio": "9,5 × 3,5"
+ },
+ "insaccatrice-semiautomatica": {
+  "attiva": true,
+  "nome": "Insaccatrice semiautomatica DR",
+  "pannello": "pannello/prova.html?m=dr",
+  "fermo": "img/dr-3d.jpg",
+  "video": {
+   "youtube": "3Z6N2Yk4NBg",
+   "fermo": "img/dr-video.jpg"
+  },
+  "ar": "MF-TECNO-SERIE-DR",
+  "spazio": "6 × 2,5"
+ },
+ "insaccatrice-automatica-iaba-600": {
+  "attiva": true,
+  "nome": "IABA 600",
+  "pannello": "pannello/prova.html?m=iaba600",
+  "fermo": "img/iaba600-3d.jpg",
+  "video": {
+   "youtube": "zMraUaq2kGg",
+   "fermo": "img/iaba600-video.jpg"
+  },
+  "ar": "MF-TECNO-IABA-600",
+  "spazio": "8 × 4"
+ },
+ "insaccatrice-automatica-iaba-800-s": {
+  "attiva": true,
+  "nome": "IABA 800 S",
+  "pannello": "pannello/prova.html?m=iaba800",
+  "fermo": "img/iaba800-3d.jpg",
+  "video": {
+   "youtube": "G7rwk6H3OSM",
+   "fermo": "img/iaba800-video.jpg"
+  },
+  "ar": "MF-TECNO-IABA-800-S",
+  "spazio": "9,5 × 4"
+ },
+ "insaccatrice-automatica-iaba-1000": {
+  "attiva": true,
+  "nome": "IABA 1000",
+  "pannello": "pannello/prova.html?m=iaba1000",
+  "fermo": "img/iaba1000-3d.jpg",
+  "video": {
+   "youtube": "OvarTSOQcSc",
+   "fermo": "img/iaba1000-video.jpg"
+  },
+  "ar": "MF-TECNO-IABA-1000",
+  "spazio": "10 × 4"
+ },
+ "insaccatrice-automatica-iaba-600-d": {
+  "attiva": true,
+  "nome": "IABA 600 D",
+  "pannello": "pannello/prova.html?m=iaba600d",
+  "fermo": "img/iaba600d-3d.jpg",
+  "video": {
+   "youtube": "iLpe2wR7dho",
+   "fermo": "img/iaba600d-video.jpg"
+  },
+  "ar": "MF-TECNO-IABA-600-D",
+  "spazio": "10 × 4"
+ },
+ "insaccatrice-automatica-universal-1200": {
+  "attiva": true,
+  "nome": "Universal 1200",
+  "pannello": "pannello/prova.html?m=uni1200",
+  "fermo": "img/uni1200-3d.jpg",
+  "video": {
+   "youtube": "VaCgsgKe9rw",
+   "fermo": "img/uni1200-video.jpg"
+  },
+  "ar": "MF-TECNO-UNIVERSAL-1200",
+  "spazio": "10 × 4"
+ },
+ "fardellatrice-mf-bundlee-h": {
+  "attiva": true,
+  "nome": "Fardellatrice Orizzontale",
+  "pannello": "pannello/prova.html?m=bundleh",
+  "fermo": "img/bundleh-3d.jpg",
+  "video": {
+   "youtube": "CPnn42N74v4",
+   "fermo": "img/bundleh-video.jpg"
+  },
+  "ar": "MF-TECNO-FARDELLATRICE-O",
+  "spazio": "9 × 3"
+ },
+ "fardellatrice-mf-bundlee-v": {
+  "attiva": true,
+  "nome": "Fardellatrice Verticale",
+  "pannello": "pannello/prova.html?m=bundlev",
+  "fermo": "img/bundlev-3d.jpg",
+  "video": {
+   "youtube": "_ZZccIlTqJU",
+   "fermo": "img/bundlev-video.jpg"
+  },
+  "ar": "MF-TECNO-FARDELLATRICE-V",
+  "spazio": "9,5 × 3"
+ },
+ "cartonatrice-mf-cube": {
+  "attiva": true,
+  "nome": "Cartonatrice MF CUBE",
+  "pannello": "pannello/prova.html?m=cube",
+  "fermo": "img/cube-3d.jpg",
+  "video": {
+   "youtube": "y7uJrdqpw8c",
+   "fermo": "img/cube-video.jpg"
+  },
+  "ar": "MF-TECNO-MF-CUBE",
+  "spazio": "9 × 4"
+ },
+ "cartonatrice-wrap-around": {
+  "attiva": true,
+  "nome": "WRAP AROUND",
+  "pannello": "pannello/prova.html?m=wrap",
+  "fermo": "img/wrap-3d.jpg",
+  "video": {
+   "youtube": "S6QsIKwvwkA",
+   "fermo": "img/wrap-video.jpg"
+  },
+  "ar": "MF-TECNO-WRAP-AROUND",
+  "spazio": "8,5 × 4"
+ },
+ "pallettizzatore-mf-pca-smart": {
+  "attiva": true,
+  "nome": "MF PCA SMART",
+  "pannello": "smart/prova.html",
+  "fermo": "img/smart-3d.jpg",
+  "video": {
+   "file": "img/smart-video.mp4",
+   "fermo": "img/smart-video.jpg"
+  },
+  "ar": "MF-TECNO-PCA-SMART",
+  "spazio": "6 × 3,5"
+ },
+ "pallettizzatore-mf-pca-smart-pro": {
+  "attiva": true,
+  "nome": "MF PCA SMART PRO",
+  "pannello": "smart/prova.html?modello=pro",
+  "fermo": "img/smartpro-3d.jpg",
+  "video": {
+   "youtube": "QZnqFPOeCMc",
+   "fermo": "img/smartpro-video.jpg"
+  },
+  "ar": "MF-TECNO-PCA-SMART-PRO",
+  "spazio": "5,5 × 3,5"
+ },
+ "pallettizzatore-cartesiano-mf-pca-700-700-twin": {
+  "attiva": true,
+  "nome": "MF PCA 700 TWIN",
+  "pannello": "pannello/prova.html?m=p700",
+  "fermo": "img/p700-3d.jpg",
+  "video": {
+   "youtube": "viMvluw2BQQ",
+   "fermo": "img/p700-video.jpg"
+  },
+  "ar": "MF-TECNO-PCA-700-TWIN",
+  "spazio": "8,5 × 6,5"
+ },
+ "pallettizzatore-irb-460": {
+  "attiva": true,
+  "nome": "IRB 460",
+  "pannello": "pannello/prova.html?m=irb",
+  "fermo": "img/irb-3d.jpg",
+  "video": {
+   "youtube": "Xim5Ji1PbdM",
+   "fermo": "img/irb-video.jpg"
+  },
+  "ar": "MF-TECNO-IRB-460",
+  "spazio": "8,5 × 4,5"
+ },
+ "pallettizzatore-6-colonne-mf-prc-1000": {
+  "attiva": true,
+  "nome": "MF PRC 1000 – 6 colonne",
+  "pannello": "pannello/prova.html?m=prc",
+  "fermo": "img/prc-3d.jpg",
+  "video": {
+   "youtube": "jKzAcGzIB-c",
+   "fermo": "img/prc-video.jpg"
+  },
+  "ar": "MF-TECNO-PRC-1000",
+  "spazio": "13,5 × 5,5"
+ },
+ "pallettizzatore-a-spinta-psm-1500s": {
+  "attiva": true,
+  "nome": "MF PSM 1500/S",
+  "pannello": "pannello/prova.html?m=psm",
+  "fermo": "img/psm-3d.jpg",
+  "video": {
+   "youtube": "2j7O5xI7xq8",
+   "fermo": "img/psm-video.jpg"
+  },
+  "ar": "MF-TECNO-PSM-1500-S",
+  "spazio": "10 × 6"
+ },
+ "mf-spw-20": {
+  "attiva": true,
+  "nome": "MF SPW 20",
+  "pannello": "pannello/prova.html?m=spw",
+  "fermo": "img/spw-3d.jpg",
+  "video": {
+   "youtube": "K-vtKOLCdOA",
+   "fermo": "img/spw-video.jpg"
+  },
+  "ar": "MF-TECNO-SPW-20",
+  "spazio": "3,5 × 3,5"
+ },
+ "avvolgipallet-mf-wrap-35": {
+  "attiva": true,
+  "nome": "MF WRAP 35",
+  "pannello": "pannello/prova.html?m=wrap35",
+  "fermo": "img/wrap35-3d.jpg",
+  "video": {
+   "youtube": "05vZGnM0C_I",
+   "fermo": "img/wrap35-video.jpg"
+  },
+  "ar": "MF-TECNO-WRAP-35",
+  "spazio": "9 × 4,5"
+ },
+ "avvolgipallet-mf-wrap-60": {
+  "attiva": true,
+  "nome": "MF WRAP 60",
+  "pannello": "pannello/prova.html?m=wrap60",
+  "fermo": "img/wrap60-3d.jpg",
+  "video": {
+   "youtube": "a6oTrCIlJCQ",
+   "fermo": "img/wrap60-video.jpg"
+  },
+  "ar": "MF-TECNO-WRAP-60",
+  "spazio": "7,5 × 6"
+ },
+ "insaccatrice-big-bag": {
+  "attiva": true,
+  "nome": "Insaccatrice Big Bag",
+  "pannello": "trasporto/prova.html?m=bigbag",
+  "fermo": "img/bigbag-3d.jpg",
+  "video": {
+   "youtube": "2Yi3VRozkgE",
+   "fermo": "img/bigbag-video.jpg"
+  },
+  "ar": "MF-TECNO-BIG-BAG",
+  "spazio": "7,5 × 4,5"
+ },
+ "svuota-big-bag": {
+  "attiva": true,
+  "nome": "Svuota Big Bag",
+  "pannello": "trasporto/prova.html?m=svuota",
+  "fermo": "img/svuota-3d.jpg",
+  "video": {
+   "youtube": "zpcFnUBaOI4",
+   "fermo": "img/svuota-video.jpg"
+  },
+  "ar": "MF-TECNO-SVUOTA-BIG-BAG",
+  "spazio": "5 × 2,5"
+ },
+ "trasporto-tubolare-a-catena": {
+  "attiva": true,
+  "nome": "Trasportatore tubolare",
+  "pannello": "trasporto/prova.html?m=tubolare",
+  "fermo": "img/tubolare-3d.jpg",
+  "video": {
+   "youtube": "B-LNDp7owQg",
+   "fermo": "img/tubolare-video.jpg"
+  },
+  "ar": "MF-TECNO-TUBOLARE",
+  "spazio": "5,5 × 3"
+ },
+ "trasportatori-a-coclea": {
+  "attiva": true,
+  "nome": "Trasportatore a coclea",
+  "pannello": "trasporto/prova.html?m=coclea",
+  "fermo": "img/coclea-3d.jpg",
+  "ar": "MF-TECNO-COCLEA",
+  "spazio": "4 × 1,5"
+ },
+ "trasportatore-a-coclea-tubolare": {
+  "attiva": true,
+  "nome": "Trasportatore a Coclea Tubolare",
+  "pannello": "trasporto/prova.html?m=cocleatubo",
+  "fermo": "img/cocleatubo-3d.jpg",
+  "ar": "MF-TECNO-COCLEA-TUBOLARE",
+  "spazio": "4 × 2"
+ },
+ "trasportatore-a-coclea-a-cassa-aperta": {
+  "attiva": true,
+  "nome": "Trasportatore a Coclea a Cassa Aperta",
+  "pannello": "trasporto/prova.html?m=cocleacassa",
+  "fermo": "img/cocleacassa-3d.jpg",
+  "ar": "MF-TECNO-COCLEA-CASSA-APERTA",
+  "spazio": "5,5 × 1,5"
+ },
+ "trasportatore-a-palette": {
+  "attiva": true,
+  "nome": "Trasportatore a Palette",
+  "pannello": "trasporto/prova.html?m=palette",
+  "fermo": "img/palette-3d.jpg",
+  "video": {
+   "youtube": "gyaWAeC0ErY",
+   "fermo": "img/palette-video.jpg"
+  },
+  "ar": "MF-TECNO-PALETTE",
+  "spazio": "5 × 2"
+ },
+ "trasportatore-a-catena-redler": {
+  "attiva": true,
+  "nome": "Redler",
+  "pannello": "trasporto/prova.html?m=redler",
+  "fermo": "img/redler-3d.jpg",
+  "ar": "MF-TECNO-REDLER",
+  "spazio": "7,5 × 2"
+ },
+ "elevatore-a-tazze": {
+  "attiva": true,
+  "nome": "Elevatore a Tazze",
+  "pannello": "trasporto/prova.html?m=tazze",
+  "fermo": "img/tazze-3d.jpg",
+  "video": {
+   "youtube": "DKS-i7WTZhA",
+   "fermo": "img/tazze-video.jpg"
+  },
+  "ar": "MF-TECNO-ELEVATORE-TAZZE",
+  "spazio": "3,5 × 2"
+ },
+ "elevatore-a-bilancelle": {
+  "attiva": true,
+  "nome": "Elevatore a Tazze Basculanti",
+  "pannello": "trasporto/prova.html?m=bilancelle",
+  "fermo": "img/bilancelle-3d.jpg",
+  "video": {
+   "youtube": "mEsadksDWik",
+   "fermo": "img/bilancelle-video.jpg"
+  },
+  "ar": "MF-TECNO-TAZZE-BASCULANTI",
+  "spazio": "5,5 × 2,5"
+ },
+ "vibrovaglio": {
+  "attiva": true,
+  "nome": "Vibrovaglio",
+  "pannello": "trasporto/prova.html?m=vibrovaglio",
+  "fermo": "img/vibrovaglio-3d.jpg",
+  "ar": "MF-TECNO-VIBROVAGLIO",
+  "spazio": "4 × 2,5"
+ }
 }

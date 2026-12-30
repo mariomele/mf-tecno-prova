@@ -27,17 +27,17 @@ export async function monta(el, scelte = {}) {
 <button type="button" class="mfp-chiudi" aria-label="Chiudi la prova" title="Chiudi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`
   const $ = s => pezzi.querySelector(s), dalvivo = $('.mfp-pannello'), filmato = $('.mfp-film'), guarda = $('.mfp-guarda'), prova = $('.mfp-prova'), pausa = $('.mfp-pausa'), chiudi = $('.mfp-chiudi')
   $('[data-v="3d"]').src = $('[data-a="3d"] img').src = file(M.fermo); $('[data-v="3d"]').alt = `Modello 3D ${M.nome} al lavoro`
-  guarda.querySelector('img').src = $('[data-a=video] img').src = file(M.video.fermo); guarda.setAttribute('aria-label', `Guarda il video ${M.nome}`)
+  if (M.video) guarda.querySelector('img').src = $('[data-a=video] img').src = file(M.video.fermo); else { $('[data-a=video]').remove(); filmato.remove() } guarda.setAttribute('aria-label', `Guarda il video ${M.nome}`)
   $('[data-a=foto] img').src = foto.currentSrc || foto.src; dalvivo.title = `${M.nome} in 3D da girare e regolare`
   foto.classList.add('mfp-vista', 'mfp-foto'); foto.dataset.v = 'foto'; el.append(pezzi); el.classList.add('mfp')
 
   let viste = [foto, ...pezzi.querySelectorAll('.mfp-vista')], tasti = [...pezzi.querySelectorAll('[data-a]')]
-  const giro = { '3d': ['video', 4000], video: ['foto', 2000], foto: ['3d', 2000] }   // finché nessuno tocca si passa da una vista all'altra
+  const giro = { '3d': [M.video ? 'video' : 'foto', 4000], video: ['foto', 2000], foto: ['3d', 2000] }   // finché nessuno tocca si passa da una vista all'altra
   let ora = '3d', timer = 0, toccato = calmo || fisso, pronta = false, visibile = true, fermo3d = calmo, opzione = false, dopoPagina = false
   const conta = (azione, altro) => el.dispatchEvent(new CustomEvent('mf-prova', { bubbles: true, cancelable: true, detail: { azione, macchina: chi, ...altro } }))   // per le statistiche
   // 3D e video si comportano nello stesso modo: partono, si fermano, dicono se sono fermi
   const tre = { get paused() { return fermo3d }, play() { fermo3d = false; vivo(); icona() }, pause() { fermo3d = true; vivo(); icona() } }
-  const tubo = M.video.file ? daFile() : daYouTube()
+  const tubo = !M.video ? { partito: false, paused: true, play() {}, pause() {} } : M.video.file ? daFile() : daYouTube()
   const film = () => ora === '3d' ? pronta ? tre : null : ora === 'video' ? tubo : null
   function icona() {
     const v = film(), fermo = !timer && (!v || v.paused); pausa.hidden = !v && !timer
