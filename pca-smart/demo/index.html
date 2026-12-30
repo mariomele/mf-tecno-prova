@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo PCA Smart</title>
+<meta name="claude:search" content="Demo 3D interattiva del pallettizzatore cartesiano PCA Smart. Dal pannello si scelgono SMART o SMART PRO, sacchi o scatole, il modulo automatico con magazzino pallet e rulliere, disposizione sul pallet, EPAL 1 o EPAL 2, misure, peso, strati e cicli all'ora; la macchina lavora in tempo reale e la pagina mostra colli, altezza, carico, sporgenza e tempo per pallet. Pannello blu a destra, macchina blu e grigia su fondo chiaro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--blu:#1b3360;--scuro:#14264a;--cielo:#48cbff;--linea:#46619a;--tenue:#c9d7f2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blu);color:#fff;font:16px/1.4 Figtree,"Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 392px;overflow:hidden}
+h1,h2,p,dl,dd,fieldset{margin:0;padding:0;border:0}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+#scena{position:relative;background:#e4eaf2;overflow:hidden}
+#scena canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#attesa{position:absolute;inset:0;display:grid;place-items:center;color:#14264a;font-weight:600;padding:24px;text-align:center}
+#dati{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--scuro);border-top:3px solid var(--cielo)}
+#dati div{padding:12px 14px 14px}
+#dati dt{font-size:14px;color:var(--tenue)}
+#dati dd{font-size:clamp(19px,1.9vw,27px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+#dati small{display:block;font-size:13px;font-weight:500;color:var(--tenue);line-height:1.3;margin-top:3px}
+#dati .no{background:#c4242b}#dati .no dt,#dati .no small{color:#fff}
+aside{height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--linea) transparent;padding:0 20px 24px;display:flex;flex-direction:column;gap:20px}
+.capo{position:sticky;top:0;z-index:2;background:var(--blu);margin:0 -20px;padding:16px 20px 14px;border-bottom:1px solid var(--linea);display:grid;gap:12px}
+.capo header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.capo img{width:112px;height:auto;display:block}h1{font-size:21px;font-weight:800;line-height:1.1}
+.via{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+button{font:700 16px Figtree,"Segoe UI",sans-serif;min-height:46px;border-radius:10px;border:1.5px solid var(--linea);background:none;color:#fff;padding:0 16px;cursor:pointer}
+#avvia{background:var(--cielo);border-color:var(--cielo);color:#0d2145;font-size:18px}
+button:hover{border-color:var(--cielo)}
+:focus-visible,input:focus-visible+span{outline:3px solid var(--cielo);outline-offset:2px}
+legend,h2{font-size:16px;font-weight:700;padding:0;margin-bottom:8px}
+.seg label[hidden]{display:none!important}.seg :disabled+span{opacity:.45}.seg :disabled{cursor:not-allowed}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg label,.dis label{position:relative;display:block}
+.seg input,.dis input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span,.dis span{display:grid;place-content:center;text-align:center;min-height:46px;padding:5px 6px;border:1.5px solid var(--linea);border-radius:10px;font-weight:600;line-height:1.2}
+.seg small,.dis small{font-weight:500;font-size:13px;color:var(--tenue)}
+:checked+span{background:#fff;color:var(--scuro);border-color:#fff}:checked+span small{color:#3d5078}
+#fogli:not([hidden]){display:grid;gap:18px}.modulo{position:relative;display:block}.modulo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.modulo span{display:block;padding:10px 74px 11px 14px;border:1.5px solid var(--linea);border-radius:10px;position:relative}.modulo small{display:block;font-size:13px;color:var(--tenue);line-height:1.3}
+.modulo span::before,.modulo span::after{content:"";position:absolute;top:50%;border-radius:20px;transform:translateY(-50%)}.modulo span::before{right:14px;width:46px;height:26px;background:#46619a}.modulo span::after{right:37px;width:20px;height:20px;background:#fff}.modulo :checked+span::before{background:#0b7fb0}.modulo :checked+span::after{right:17px}
+.dis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dis span{height:100%;justify-items:center;align-content:start;gap:6px;padding:9px 4px 8px}
+.dis svg{width:80px;height:56px;display:block}.dis small{display:block}.dis em{display:block;font-style:normal;color:#ffb3b3;font-weight:600}.dis :checked+span em{color:#b3141b}
+.dis.dis{grid-template-columns:repeat(3,minmax(0,1fr))}.dis b{font-size:15px}
+#formati{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}#formati button{padding:7px 4px;line-height:1.25}#formati small{display:block;font-size:13px;font-weight:500;color:var(--tenue)}
+[aria-pressed=true]{background:#fff;color:var(--scuro);border-color:#fff}#formati [aria-pressed=true] small{color:#3d5078}
+#misure,#ritmo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#ritmo .riga{grid-column:1/-1;margin:0}
+.passo label{font-weight:500;display:block;margin-bottom:4px}.passo>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1.5px solid var(--linea);border-radius:10px;overflow:hidden}.passo>div button{border:0;border-radius:0;padding:0;font-size:22px;background:#29457c}.passo>div button:hover{background:#355593}
+.passo input{width:100%;border:0;background:none;color:#fff;font:800 18px Figtree,"Segoe UI",sans-serif;text-align:center;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}.passo input::-webkit-inner-spin-button{display:none}.passo :focus-visible{outline-offset:-3px}
+.passo small{display:block;font-size:13px;color:var(--tenue);line-height:1.3;margin-top:6px}#massimo{width:100%;min-height:38px;margin-top:6px;padding:0 6px;font-size:14px}
+#mq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#mq div{background:var(--scuro);border-radius:10px;padding:10px 12px}#mq dt{font-size:14px;color:var(--tenue)}#mq dd{font-size:24px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}#mq small{display:block;font-size:13px;line-height:1.3;color:var(--tenue)}
+#carta{margin:10px 0 0;padding:0;font-size:14px;line-height:1.35;color:var(--tenue);display:grid;grid:repeat(4,auto)/auto-flow minmax(0,1fr);gap:5px 8px}#carta li{margin-left:18px}#carta .scelto{color:#fff}
+#n-quote{font-size:14px;color:var(--tenue);margin-top:8px}
+.riga{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;margin-top:6px}
+.riga output{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.riga label{font-weight:500}.riga small{grid-column:1/-1;font-size:13px;color:var(--tenue)}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--cielo);cursor:pointer}
+details{border-top:1px solid var(--linea);padding-top:10px;font-size:14px;color:var(--tenue)}summary{min-height:36px;cursor:pointer;font-weight:700;font-size:15px;color:#fff}details p{margin-top:8px}
+@media(max-width:900px){#dati{grid-template-columns:repeat(3,minmax(0,1fr))}#dati div{padding:8px 12px}body{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:720px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:54% minmax(0,1fr)}#dati dd{font-size:18px}#dati dt{font-size:13px}#dati div{padding:6px 10px}#dati small{display:none}aside{padding-inline:16px}.capo{margin-inline:-16px;padding:10px 16px}.capo header{display:none}}
+</style></head><body>
+<main><div id="scena"><p id="attesa">Carico la macchina…</p></div><dl id="dati"></dl></main>
+<aside aria-label="Pannello di controllo">
+<div class="capo"><header><h1>PCA Smart</h1><img src="logo.png" alt="MF TECNO Packaging Systems" width="360" height="107"></header>
+<div class="via"><button id="avvia">Avvia</button><button id="daccapo">Ricomincia</button></div>
+<button id="finale" type="button">Guarda il pallet pieno che parte</button></div>
+<fieldset><legend>Modello</legend><div class="seg" id="s-pro"></div><ul id="carta"></ul></fieldset>
+<fieldset><legend>Vista</legend><div class="seg" id="s-vista"></div></fieldset>
+<fieldset id="quote"><legend>Disegno quotato</legend><div class="seg" id="s-disegno"></div><dl id="mq"><div><dt>Netti occupati</dt><dd id="netti"></dd><small>sagome a terra di macchina e quadro</small></div><div><dt>Lordi</dt><dd id="lordi"></dd><small id="n-lordi"></small></div></dl><p id="n-quote"></p></fieldset>
+<fieldset><legend>Scorrere del tempo</legend><div class="seg" id="s-tempo"></div></fieldset>
+<fieldset><legend>Prodotto</legend><div class="seg" id="s-tipo"></div></fieldset>
+<fieldset><legend>Testata di presa</legend><div class="seg" id="s-testa"></div></fieldset>
+<label class="modulo"><input type="checkbox" id="auto"><span><b>Modulo automatico</b><small>Magazzino pallet e rulliere: il pallet si cambia da solo</small></span></label>
+<label class="modulo"><input type="checkbox" id="avv"><span><b>Avvolgitore a fine linea</b><small>MF WRAP 35: il pallet pieno arriva sulla tavola, gira e il film lo chiude. Accende anche il cambio pallet automatico.</small></span></label>
+<label class="modulo"><input type="checkbox" id="prot"><span><b>Protezioni</b><small>Recinzione, cancelli, barriere ottiche e arresti di emergenza</small></span></label>
+<div id="fogli"><fieldset><legend>Falda sul fondo del pallet</legend><div class="seg" id="s-falda"></div></fieldset>
+<fieldset><legend>Interfalda tra gli strati</legend><div class="seg" id="s-interf"></div></fieldset></div>
+<fieldset><legend>Disposizione sul pallet</legend><div class="dis" id="s-schema"></div></fieldset>
+<fieldset><legend>Pallet</legend><div class="seg" id="s-epal"></div></fieldset>
+<section><h2>Misure e peso</h2><div id="formati"></div><div id="misure"></div></section>
+<section><h2>Ritmo e strati</h2><div id="ritmo"></div></section>
+<fieldset><legend>Si parte da</legend><div class="seg" id="s-pieno"></div></fieldset>
+<details><summary>Da dove vengono i numeri</summary>
+<p>Catalogo SMART e SMART PRO: fino a 500 e 800 cicli all'ora escluso il cambio pallet, 50 kg per collo, 1800 mm di altezza pallet compreso, 1500 kg per pallet. Portata dei pallet dal sito EPAL.</p>
+<p>I movimenti seguono i tempi misurati su un video della SMART; la SMART PRO fa gli stessi movimenti, più in fretta. Le sue forme sono adattate dalla SMART agli ingombri del suo disegno.</p>
+<p> Peso e misure cambiano il pallet, non la velocità della macchina.</p>
+<p>Il modulo automatico segue gli ingombri del disegno a catalogo. La stazione posa la falda sul pallet vuoto in attesa, come nel video della macchina.</p>
+<p>Il catalogo offre l’interfalda ma non dice come viene posata. Qui la prende la pinza con le ventose, da una pila accanto alla linea, e ogni foglio occupa un ciclo. Fogli spessi 3 mm, peso non contato.</p>
+<p>Le protezioni sono indicative: il catalogo non le disegna. Distanze, altezza e barriere vere dipendono dalla valutazione dei rischi dell’impianto.</p>
+<p>Sono esempi da confermare: tempi di cambio pallet, forma del magazzino, schemi di posa, formati pronti, spessori, misure delle scatole e pinza a ganasce.</p></details>
+</aside>
+<script src="three.min.js"></script><script src="modello.js"></script><script src="schemi.js"></script><script src="demo.js"></script>
+</body></html>

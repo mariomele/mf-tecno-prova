@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prova la macchina</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#28477d;--celeste:#6ec6fb;--notte:#12234a;--verde:#1fa35c;--rosso:#d2312d;--velo:#eaf0f8;--testo:#2a2d30;--grigio:#5d646c;--bianco:#fff;--font:Satoshi,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bianco);color:var(--testo);font:500 16px/1.35 var(--font)}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+#scena{position:absolute;inset:0}#scena canvas{display:block;width:100%;height:100%}#attesa{display:none}
+#mano{position:absolute;inset:0;touch-action:none;cursor:grab}#mano:active{cursor:grabbing}#mano.sposta{cursor:move}
+/* a sinistra cosa lavora la macchina, in basso i comandi di marcia */
+#comandi{position:absolute;left:20px;top:20px;bottom:20px;width:310px;display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:16px 18px;overflow-y:auto;scrollbar-width:thin;background:rgb(255 255 255/.95);border-radius:22px;box-shadow:0 6px 28px rgb(20 40 80/.13)}
+#marcia{position:absolute;left:350px;right:20px;bottom:20px;margin:0 auto;max-width:780px;height:172px;display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:14px 26px;padding:12px 28px 12px 24px;border-radius:26px;background:var(--notte);color:var(--bianco);box-shadow:0 12px 34px rgb(12 26 60/.34)}
+#avvio{display:grid;place-content:center;justify-items:center;gap:5px;width:104px;height:104px;border:5px solid rgb(255 255 255/.9);border-radius:50%;background:var(--verde);color:var(--bianco);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.35),inset 0 -8px 14px rgb(0 0 0/.2);transition:transform .1s,box-shadow .1s,background-color .3s}
+#avvio:active{transform:translateY(4px);box-shadow:0 1px 0 rgb(0 0 0/.35),inset 0 -4px 10px rgb(0 0 0/.25)}#avvio.va{background:var(--rosso)}
+#quadrante{position:relative;width:252px;height:148px}#quadrante svg{display:block;width:100%;height:100%;overflow:visible;touch-action:none;cursor:pointer}
+#p-vel{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}#quadrante:has(:focus-visible){outline:3px solid var(--celeste);outline-offset:4px;border-radius:18px}
+#quadrante text{fill:#b9c9e8;font:500 12px var(--font);text-anchor:middle;dominant-baseline:middle}#quadrante #cifra{fill:#fff;font:700 38px var(--font);font-variant-numeric:tabular-nums}#quadrante #unita{font-size:13px}
+#pomello{cursor:grab}#quadrante svg:active,#quadrante svg:active #pomello{cursor:grabbing}
+#esito{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 20px;margin:0;font-size:14px;line-height:1.2;color:#c6d3ee}#esito dt,#esito dd{margin:0}#esito dd{color:var(--bianco);font-weight:700;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}#esito dd small{font-size:14px;font-weight:500;color:#c6d3ee}
+#esito .ora{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}#esito .ora dd{font-size:18px}
+#reale{position:absolute;left:24px;top:-18px;display:flex;gap:2px;padding:3px;border-radius:20px;background:var(--bianco);box-shadow:0 3px 12px rgb(12 26 60/.24)}
+#reale label{position:relative;display:block}#reale input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#reale span{display:flex;align-items:center;justify-content:center;gap:7px;min-width:42px;height:30px;padding:0 11px;border-radius:16px;color:var(--blu);font-size:14px;font-weight:700}#reale label:hover span{background:var(--velo)}#reale :checked+span{background:var(--blu)!important;color:var(--bianco)}#reale :focus-visible+span{outline:3px solid var(--celeste);outline-offset:2px}
+#reale label:first-child span::before{content:"";width:9px;height:9px;border-radius:50%;background:#8fa3c4}#reale:not(.ferma) label:first-child :checked+span::before{background:#3ddc84}
+@media(prefers-reduced-motion:no-preference){#reale:not(.ferma) label:first-child :checked+span::before{animation:batte 1.6s ease-in-out infinite}}@keyframes batte{50%{opacity:.35}}
+#esito dd small{white-space:nowrap}
+#invito{position:absolute;bottom:calc(100% + 28px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;padding:10px 10px 10px 20px;border-radius:20px;background:var(--celeste);color:var(--notte);line-height:1.25;box-shadow:0 8px 26px rgb(12 26 60/.26);transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1),visibility 0s}
+#invito b{display:block}#invito button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--notte);color:var(--bianco);font-weight:700;cursor:pointer}#invito button:hover{background:#1d3770}
+#invito.via{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#ingombro{position:absolute;left:350px;right:0;top:24px;margin:0 auto;width:max-content;max-width:calc(100% - 520px);padding:9px 18px;border-radius:20px;background:var(--bianco);color:var(--blu);font-weight:700;text-align:center;box-shadow:0 4px 18px rgb(20 40 80/.16)}#ingombro small{display:block;font-size:14px;font-weight:500;color:var(--grigio)}
+#esito #carico{grid-column:1/-1;display:block;height:9px;border-radius:9px;background:rgb(255 255 255/.16);overflow:hidden}#carico i{display:block;height:100%;border-radius:9px;background:var(--celeste);transform-origin:0 50%;transform:scaleX(0)}
+fieldset{margin:0;padding:0;border:0;min-width:0}legend,.eti{display:flex;justify-content:space-between;width:100%;padding:0;margin:0 0 6px;font-weight:700;font-size:15px;color:var(--blu)}
+:disabled+span{opacity:.38}:disabled{cursor:not-allowed!important}label:hover :disabled+span{background:var(--velo)}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.fila label,.nove label{position:relative;display:block}.fila input,.nove input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fila span,.nove span{display:grid;justify-items:center;align-content:end;gap:4px;height:100%;min-height:44px;padding:7px 4px;border-radius:13px;background:var(--velo);color:var(--blu);font-weight:700;font-size:15px;line-height:1.15;text-align:center}
+.fila svg{display:block}.fila.sola span{align-content:center}.fila small{white-space:nowrap}.fila small,.nove small{font-weight:500;font-size:13px;color:var(--grigio)}
+label:hover span{background:#dbe6f4}:checked+span,label:hover :checked+span{background:var(--blu);color:var(--bianco)}:checked+span small{color:#dbe6f4}input:focus-visible+span{outline:3px solid var(--celeste);outline-offset:2px}
+.nove em{display:block;font-style:normal;color:#b3141b;font-weight:700}:checked+span em{color:#ffc9c9}
+#tendina{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 14px 6px 10px;border:0;border-radius:13px;background:var(--velo);color:var(--blu);font-weight:700;text-align:left;cursor:pointer}
+#tendina:hover{background:#dbe6f4}#tendina svg{display:block}#tendina small{display:block;font-weight:500;font-size:13px;color:var(--grigio)}#tendina [data-freccia]{transition:transform .2s}#tendina[aria-expanded=true] [data-freccia]{transform:rotate(180deg)}
+.levetta{position:relative;display:block}.levetta input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.levetta span{display:grid;gap:2px;position:relative;padding:9px 70px 9px 12px;border-radius:13px;background:var(--velo);color:var(--blu);font-weight:700;font-size:15px;line-height:1.15}.levetta small{font-weight:500;font-size:13px;color:var(--grigio)}
+.levetta :checked+span small{color:var(--grigio)}.levetta span::before,.levetta span::after{content:"";position:absolute;top:50%;translate:0 -50%;border-radius:20px}.levetta span::before{right:12px;width:46px;height:26px;background:#8fa3c4}.levetta span::after{right:35px;width:20px;height:20px;background:#fff;transition:transform .2s}.levetta :checked+span::before{background:var(--verde)}.levetta :checked+span::after{transform:translateX(20px)}
+.cambio{border-radius:13px;background:var(--velo)}
+.passo{display:flex;align-items:center;padding:0 8px 0 12px;font-size:13px;color:var(--grigio);white-space:nowrap}.passo[hidden]{display:none}.passo label{flex:1}.passo span{margin:0 5px 0 3px}
+.passo input{width:42px;height:34px;margin-left:4px;padding:0 4px;border:0;border-radius:8px;background:var(--bianco);color:var(--blu);font:700 15px var(--font);text-align:center;appearance:textfield;-moz-appearance:textfield}.passo input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none}
+.linguetta{display:block;width:100%;height:24px;padding:0;border:0;border-radius:0 0 13px 13px;background:none;cursor:pointer}.linguetta::after{content:"";display:block;width:8px;height:8px;margin:-6px auto 0;border:solid var(--blu);border-width:0 2px 2px 0;rotate:45deg}.linguetta[aria-expanded=true]::after{rotate:225deg;margin-top:4px}.linguetta:hover{background:#dde6f3}
+.passo button{width:30px;height:34px;padding:0;border:0;border-radius:10px;background:var(--bianco);color:var(--blu);font-size:20px;font-weight:700;line-height:1;cursor:pointer}.passo button:disabled{opacity:.4;cursor:default}
+.nove{position:absolute;z-index:3;left:342px;bottom:20px;width:348px;max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;background:var(--bianco);border-radius:22px;box-shadow:0 10px 36px rgb(20 40 80/.22)}
+.nove span{align-content:start}.nove svg{width:76px;height:54px}
+#vista{position:absolute;right:20px;top:78px;display:flex;flex-direction:column;gap:6px;padding:5px;background:rgb(255 255 255/.94);border-radius:16px;box-shadow:0 4px 18px rgb(20 40 80/.14)}
+#vista button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--blu);cursor:pointer}#vista button:hover{background:var(--velo)}#vista [aria-pressed=true]{background:var(--blu);color:var(--bianco)}
+#aiuto{position:absolute;left:350px;right:0;top:24px;margin:0 auto;width:max-content;max-width:calc(100% - 420px);padding:9px 18px;border-radius:30px;background:var(--blu);color:var(--bianco);font-size:15px;text-align:center;pointer-events:none;transition:opacity .4s}#aiuto.via{opacity:0}
+@media(max-width:1080px) and (min-width:961px){#aiuto{max-width:360px}#marcia{grid-template-columns:auto auto;width:max-content}#esito{display:none}}
+@media(max-width:960px){
+ #scena,#mano{bottom:auto;height:42%}#aiuto{left:12px;right:auto;top:12px;max-width:calc(100% - 130px);font-size:14px}
+ .plancia{position:absolute;inset:42% 0 0;overflow-y:auto;background:var(--bianco)}
+ #marcia,#comandi{position:static;width:auto;height:auto;border-radius:0;box-shadow:none;overflow:visible}
+ #reale{position:static;grid-column:1/-1;justify-self:start}#marcia{grid-template-columns:auto minmax(0,1fr);gap:8px 12px;padding:10px 14px 12px}#avvio{width:88px;height:88px}#quadrante{width:100%;max-width:236px;height:132px;justify-self:end}#esito{grid-column:1/-1;gap:6px 18px}#esito dd{font-size:18px}#invito{position:static;translate:none;grid-column:1/-1;width:auto;justify-content:space-between;padding-left:14px}#invito.via{display:none}#ingombro{left:12px;right:auto;top:12px;max-width:calc(100% - 130px);font-size:14px;padding:7px 14px}
+ #comandi{padding:14px 16px 20px}
+ .nove{left:10px;right:10px;width:auto;bottom:10px;max-height:80%}
+ #vista{flex-direction:row;top:auto;bottom:calc(58% + 8px);right:10px;padding:3px;gap:2px}}
+/* dentro la scheda, prima di aprire: solo la macchina */
+.spettacolo #scena{height:auto;inset:0}.spettacolo :is(.plancia,#vista,#aiuto,#ingombro,#nove){display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.fila.due{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+#comandi{justify-content:flex-start;gap:14px}.nota{margin:auto 0 0;font-size:14px;color:var(--grigio)}
+@media(max-width:960px){#invito{flex-wrap:wrap;gap:8px 16px}#invito a{margin-right:0}}
+#invito a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--notte);color:var(--bianco);font-weight:700;text-decoration:none}#invito a:hover{background:#1d3770}
+</style></head><body>
+<div id="scena"></div><div id="mano"></div><p id="aiuto"></p><p id="ingombro" hidden></p>
+<div class="plancia">
+<div id="marcia" role="group" aria-label="Marcia">
+<div id="reale" role="group" aria-label="Velocità della scena"><label><input type="radio" name="p-tempo" value="1" checked><span>Tempo reale</span></label><label><input type="radio" name="p-tempo" value="5" aria-label="5 volte più veloce"><span>5×</span></label><label><input type="radio" name="p-tempo" value="20" aria-label="20 volte più veloce"><span>20×</span></label></div>
+<button type="button" id="avvio"></button>
+<div id="quadrante"><input type="range" id="p-vel"><svg viewBox="0 0 252 148" aria-hidden="true"><g id="tacche"></g><path id="pista" fill="none" stroke="#2c4274" stroke-width="13" stroke-linecap="round"/><path id="spinta" fill="none" stroke="#6ec6fb" stroke-width="13" stroke-linecap="round"/><text id="cifra" x="126" y="104">0</text><text id="unita" x="126" y="131"></text><g id="pomello"><circle r="24" fill="transparent"/><circle r="14" fill="#fff"/><circle r="6" fill="#28477d"/></g></svg></div>
+<div id="invito" class="via" role="status"><span id="consiglio"></span><a id="alza" target="_top"></a></div>
+<dl id="esito"><div class="ora"><dt id="e-che"></dt><dd id="e-ora"></dd></div><div id="carico"><i></i></div><div><dt>Produzione all’ora</dt><dd id="e-ton"></dd></div><div><dt id="t-due"></dt><dd id="e-due"></dd></div><div><dt id="t-tre"></dt><dd id="e-tre"></dd></div><div><dt id="t-turno"></dt><dd id="e-turno"></dd></div></dl>
+</div>
+<div id="comandi" role="group" aria-label="Regola la macchina"></div></div>
+<div id="vista" role="group" aria-label="Vista"></div>
+<script src="three.min.js"></script><script src="motore.js"></script>
+<script>
+// Un pannello solo per tutte le macchine della linea: ?m=<codice>. Il motore è quello del configuratore (motore.js lo prepara costruisci.py).
+const $$=i=>document.getElementById(i),R=REGOLE,D=SCENA.dentro,K=new URLSearchParams(location.search).get('m')||'mf54',FAM=R.MACCHINE[K].f,FOTO=location.search.includes('foto')
+const n1=v=>v.toLocaleString('it-IT',{maximumFractionDigits:1}),n0=v=>Math.round(v).toLocaleString('it-IT'),stringi=(v,a,b)=>Math.max(a,Math.min(b,v))
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,stretto=()=>innerWidth<=960,chiusa=()=>document.body.classList.contains('spettacolo')
+// max = velocità della scheda sul sito; via = modello superiore [nome, dove arriva, pagina]: da confermare con MF TECNO
+// az = centro dell'arco, el = altezza della vista; taglia = [prima, dopo] metri di trasporto che si vedono oltre la macchina
+const MACCHINE={
+  mf54:{nome:'MF 54',max:1200,parti:900,az:.72,el:.16,taglia:[.9,1.6],prod:['pellet','sementi','mangime','inerti'],com:['sacco','dosa','aperta','maniglia'],via:['MF TUBE','arriva a 1.800 sacchi all’ora','mockup-tube.html']},
+  mf58:{nome:'MF 58',max:1200,parti:900,az:.72,el:.16,taglia:[.9,1.6],prod:['terriccio','mangime','sementi','inerti'],com:['sacco','dosa','aperta','giostra','maniglia'],via:['MF TUBE','arriva a 1.800 sacchi all’ora','mockup-tube.html']},
+  tube:{nome:'MF TUBE',max:1800,parti:1400,az:.45,el:.2,taglia:[.9,1.6],prod:['pellet','farina','mangime','plastica'],com:['sacco','dosa','aperta']},
+  uni1200:{nome:'UNIVERSAL 1200',max:1150,parti:900,az:.42,el:.24,taglia:[.9,1.6],prod:['sementi','mangime','zucchero','riso'],com:['sacco','chiude','dosa','aperta','maniglia'],via:['IABA 600 D','arriva a 1.500 sacchi all’ora','https://www.mftecno.com/it/insaccatrice-automatica-iaba-600-d/']},
+  cube:{nome:'MF CUBE',max:720,parti:480,az:.42,el:.3,taglia:[1.3,1.3],prod:['riso','zucchero','farina','caffe'],com:['pezzi','sigilla','aperta'],via:['WRAP AROUND','arriva a 1.200 scatole all’ora','https://www.mftecno.com/it/cartonatrice-wrap-around/']},
+  p700:{nome:'PCA 700 TWIN',max:700,parti:550,az:.5,el:.3,taglia:[.8,2.6],prod:['pellet','sementi','mangime','plastica'],com:['twin','testa','epal','schema','inter'],via:['PRC 1000','arriva a 1.200 cicli all’ora','mockup-prc.html']},
+  prc:{nome:'PRC 1000',max:1200,parti:900,az:.5,el:.3,taglia:[1,1.4],prod:['mangime','sementi','farina','pellet'],com:['epal','schema','inter','falda'],via:['PSM 1500/S','arriva a 1.500 cicli all’ora','mockup-psm.html']},
+  psm:{nome:'PSM 1500/S',max:1500,parti:1100,az:.5,el:.3,taglia:[1,1.7],prod:['mangime','sementi','farina','pellet'],com:['epal','schema','inter']},
+  wrap35:{nome:'WRAP 35',max:35,parti:30,az:.5,el:.2,taglia:[.9,.9],prod:['pellet','mangime','sementi','farina'],com:['giri','alto','epal','premi','top'],via:['WRAP 60','arriva a 60 pallet all’ora','mockup-wrap60.html']},
+  wrap60:{nome:'WRAP 60',max:60,parti:50,az:.5,el:.2,taglia:[.9,.9],prod:['pellet','mangime','sementi','farina'],com:['giri','alto','epal','premi','top']}}
+const A=MACCHINE[K],COSA={riempi:['sacchi','Sacco in lavorazione'],raggruppa:['scatole','Sacchetti nella scatola'],impila:['cicli','Sul pallet'],avvolgi:['pallet','Pallet in avvolgimento']}[FAM]
+const PASSI=A.max>1000?[{1200:400,1800:600}[A.max]||500,100,10]:A.max>100?[200,50,10]:[A.max>40?20:10,5,1],MIN=Math.ceil(A.max*.3/PASSI[2])*PASSI[2]
+document.title='Prova la '+A.nome
+let S=R.intorno(R.nuovo(),K),q=A.parti,X=[0,0]
+{const p=A.prod.find(p=>pesi(p).length);S.prod=p;S.kg=pesi(p).includes(S.kg)?S.kg:pesi(p).find(v=>v===R.PRODOTTI[p].kg)||pesi(p)[pesi(p).length>>1];S.col=R.PRODOTTI[p].col}
+if(K==='p700')S.o.twin=1;if(FAM==='avvolgi')S.o.alto=180;if(FAM==='riempi'||K==='cube')S.o.aperta=0
+if(!A.com.includes('schema'))S.o.schema=8
+function pesi(p){return R.PESI.filter(kg=>{const T={...S,prod:p,kg,lar:0,lun:0,spe:0,o:{...S.o}};return (FAM==='raggruppa'?kg<5:kg>=5)&&!R.no(T,K)})}
+// ---------- la macchina sola: le altre stazioni restano nel motore ma non si vedono ----------
+// ai due capi tutto sfuma nel bianco: nastri, rulliere, pallet e ombre
+THREE.ShaderChunk.dithering_fragment+=`
+#if NUM_CLIPPING_PLANES > 1
+ { float s=smoothstep(0.,.75,min(clippingPlanes[0].w-dot(vClipPosition,clippingPlanes[0].xyz),clippingPlanes[1].w-dot(vClipPosition,clippingPlanes[1].xyz)));gl_FragColor.rgb=mix(vec3(1.),gl_FragColor.rgb,s);gl_FragColor.a*=s; }
+#endif`
+const piani=[new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THREE.Vector3(-1,0,0),0)],visti=new WeakSet
+function taglia(o){o.traverse(c=>{if(!c.material||visti.has(c))return;visti.add(c);for(const m of[].concat(c.material)){m.clippingPlanes=piani;m.clipShadows=true;if(m.map&&c.userData.sacco)m.side=THREE.DoubleSide}})}
+function rifai(){
+  const per=R.collo(S).per;for(const f of R.FASI)S.st[f]=f===FAM?'nuova':'ho';if(FAM!=='impila')S.m.impila='irb';R.disponi(S,'dritta');S.q=FAM==='avvolgi'?R.carico(S).tot*q:q*(FAM==='raggruppa'?per:1)
+  D.linea(S,{guarda:null});const L=D.L,G=L.G[FAM],P=L.p.posti[FAM],a=L.p.aree[FAM]
+  X=[a[0]-A.taglia[0],a[2]+A.taglia[1]];piani[0].constant=-X[0];piani[1].constant=X[1]
+  for(const f of L.F)if(f!==FAM)L.st[f].visible=false
+  const b=new THREE.Box3();for(const o of D.mondo.children){if(o.isLineLoop||o.geometry?.type==='PlaneGeometry'){o.visible=false;continue}if(Object.values(L.st).includes(o))continue;b.setFromObject(o);if(b.min.x>X[1]-.05||b.max.x<X[0]+.05)o.userData.via=1,o.visible=false}
+  L.box={x0:a[0],x1:a[2],z0:a[1],z1:a[3],h:G.h};if(FAM==='avvolgi'){const v=L.vie[0],u=v.at(-1);L.vie[0]=[...v.slice(0,-1),[u[0]+3,u[1]]];L.uf+=3;L.arrivo=3600/q}else L.tw=1
+  ritmo(1);quote();ombra()}
+function ombra(){const b=D.L.box;D.ombre(new THREE.Vector3((X[0]+X[1])/2,0,(b.z0+b.z1)/2),Math.max(X[1]-X[0],b.h*1.5)/2+.8)}
+// cambia il passo della macchina senza ricostruire la scena
+function ritmo(nuova){const L=D.L,C=L.C,t0=3600/q,era=[L.tf0,L.tp];L.tf0=FAM==='raggruppa'?t0/C.per:t0;L.tc=t0;L.tp=t0*.97
+  if(!nuova){L.tf*=L.tf0/era[0];if(L.presa)L.presa.t*=L.tp/era[1]}if(L.grp)L.grp.tg=t0*.9;L.fl.forEach((o,i)=>o.v=Math.max(.36,o.passo*1.15/(i?L.tc:L.tf0)));if(FAM==='avvolgi')L.tw=Math.max(t0*.5,t0-17)}   // 17 s: un pallet esce, l’altro entra
+// chi non vede la stazione dopo non deve aspettarla: i pezzi escono dal quadro e basta
+SCENA.passo=dt=>{const L=D.L;if(!L||FAM==='impila')return false;L.t+=dt
+  if(FAM==='avvolgi'){L.arrivo+=dt;if(L.arrivo>=3600/q&&!L.viaggio.some(o=>o.u<1.6-L.lw[0])){L.arrivo%=3600/q;taglia(D.viaggia(0,-L.lw[0]).g)}D.suiRulli(dt);return true}
+  L.fl.forEach((o,i)=>{const fine=o===L.ult;for(const c of o.n)c.s=Math.min(c.s+o.v*dt,fine?1e9:o.ls);if(fine)o.n=o.n.filter(c=>{const via=c.s>=o.ls-.02;if(via)D.usa(c.g);return !via})})
+  L.tf+=dt;while(L.tf>=L.tf0){L.tf-=L.tf0;D.nasce(L.fl[0],0)}
+  if(L.grp){const g=L.grp,o=L.fl[0];g.t+=dt;for(const c of[...o.n])if(c.s>=o.ls-.01){D.usa(c.g);o.n.splice(o.n.indexOf(c),1);g.n++}if(g.n>=L.C.per&&g.t>=g.tg){g.n-=L.C.per;g.t=0;D.nasce(L.ult,0)}}
+  return true}
+// ---------- camera ----------
+const mira={az:A.az,el:A.el,d:12,x:0,y:1,z:0},ora={...mira},PARTENZA={};let arco=0,misure=false,firma=''
+function casa(){Object.assign(mira,PARTENZA);if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
+// la distanza che tiene la macchina intera per tutto l'arco
+function inquadra(W,H){
+  const b=D.L.box,c=new THREE.PerspectiveCamera(32,W/H,.1,220),v=new THREE.Vector3,fx=(X[0]+X[1])/2,fz=(b.z0+b.z1)/2,alto=D.alto(),P=[];for(const x of[X[0]+.6,X[1]-.7])for(const y of[0,.95])for(const z of[b.z0+.5,b.z1-.5])P.push([x,y,z]);for(const x of[b.x0+.2,b.x1-.2])for(const z of[b.z0+.4,b.z1-.4])P.push([x,alto,z])
+  let d=4,y=alto*.47;for(const da of[-.75,0,.75])for(;d<60;d*=1.02){const az=A.az+da;c.position.set(fx+d*Math.cos(A.el)*Math.sin(az),y+d*Math.sin(A.el),fz+d*Math.cos(A.el)*Math.cos(az));c.lookAt(fx,y,fz);c.updateMatrixWorld();if(P.every(p=>{v.set(...p).project(c);return Math.abs(v.x)<.97&&Math.abs(v.y)<.93}))break}
+  Object.assign(PARTENZA,{az:A.az,el:A.el,d,x:fx,y,z:fz})}
+SCENA.camera=(c,dt)=>{
+  const W=$$('scena').clientWidth,H=$$('scena').clientHeight,ch=chiusa(),lato=ch||stretto()?0:330,sotto=ch?W<510?40:0:stretto()?58:172,su=ch?W<510?64:58:stretto()?8:16,u=W-lato,h=H-sotto-su,f=[W,H,ch,S.o.twin,X].join()
+  if(firma!==f){const prima=!firma;firma=f;inquadra(u,h);casa();if(prima||calmo)Object.assign(ora,mira)}
+  if(ch&&!FOTO){if(!calmo)arco+=Math.min(.1,dt);const a=A.az+.75*Math.sin(arco/16*Math.PI);casa();mira.az=a;ora.az=a+Math.atan2(Math.sin(ora.az-a),Math.cos(ora.az-a))*.9}
+  const k=calmo?1:1-Math.exp(-dt/.09);for(const n in mira)ora[n]+=(mira[n]-ora[n])*k
+  c.fov=2*Math.atan(Math.tan(16*Math.PI/180)*H/h)*180/Math.PI;c.aspect=W/H;c.near=.1;c.far=120;c.setViewOffset(W,H,-lato/2,(sotto-su)/2,W,H);c.updateProjectionMatrix()
+  const o=ora;c.position.set(o.x+o.d*Math.cos(o.el)*Math.sin(o.az),o.y+o.d*Math.sin(o.el),o.z+o.d*Math.cos(o.el)*Math.cos(o.az));c.lookAt(o.x,o.y,o.z);c.updateMatrixWorld();marcia(dt)}
+const gira=(dx,dy)=>{mira.az-=dx*.006;mira.el=stringi(mira.el+dy*.005,.03,1.5)},zoom=f=>{mira.d=stringi(mira.d*f,1.8,PARTENZA.d*2.2)}
+function sposta(dx,dy){const m=mira.d*2*Math.tan(16*Math.PI/180)/$$('scena').clientHeight,s=Math.sin(mira.az),c=Math.cos(mira.az),f=Math.sin(mira.el),b=D.L.box;mira.x=stringi(mira.x-dx*m*c-dy*m*s*f,b.x0-2,b.x1+2);mira.z=stringi(mira.z+dx*m*s-dy*m*c*f,b.z0-2,b.z1+2);mira.y=stringi(mira.y+dy*m*Math.cos(mira.el),0,b.h)}
+const dita=new Map(),mano=$$('mano'),dito=matchMedia('(pointer:coarse)').matches,saluta=()=>$$('aiuto').classList.add('via');let prima=0,mod='gira'
+mano.oncontextmenu=e=>e.preventDefault()
+mano.onpointerdown=e=>{saluta();dita.set(e.pointerId,e);mano.setPointerCapture(e.pointerId);prima=0}
+mano.onpointermove=e=>{const v=dita.get(e.pointerId);if(!v)return;dita.set(e.pointerId,e);const dx=e.clientX-v.clientX,dy=e.clientY-v.clientY
+  if(dita.size===2){const [p,r]=[...dita.values()],l=Math.hypot(p.clientX-r.clientX,p.clientY-r.clientY);if(prima)zoom(prima/l);prima=l;sposta(dx/2,dy/2)}else if(mod==='sposta'||e.buttons===2||e.shiftKey)sposta(dx,dy);else gira(dx,dy)}
+mano.onpointerup=mano.onpointercancel=e=>{dita.delete(e.pointerId);prima=0}
+mano.addEventListener('wheel',e=>{e.preventDefault();saluta();zoom(Math.exp(stringi(e.deltaY,-80,80)*.0025))},{passive:false})
+$$('aiuto').textContent=dito?'Un dito per girarla, due per spostarla e ingrandirla':'Trascina per girarla, rotella per lo zoom, tasto destro per spostarla'
+// ---------- misure: tre linee quotate attorno al modello ----------
+let righe=null
+function quote(){
+  if(righe){righe.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});righe.parent?.remove(righe);righe=null}
+  const b0=new THREE.Box3().setFromObject(D.L.st[FAM]),lar=b0.max.x-b0.min.x,pro=b0.max.z-b0.min.z,h=b0.max.y;D.L.mis=[lar,pro,h];D.L.quotato=b0;if(!misure)return
+  righe=new THREE.Group;const [x0,x1,z0,z1]=[b0.min.x,b0.max.x,b0.min.z,b0.max.z],k=.3,p=[],seg=(...v)=>p.push(...v),t=.09;seg(x0,.02,z1+k,x1,.02,z1+k);seg(x1+k,.02,z0,x1+k,.02,z1);seg(x0-k,0,z1,x0-k,h,z1);for(const x of[x0,x1])seg(x,.02,z1+k-t,x,.02,z1+k+t);for(const z of[z0,z1])seg(x1+k-t,.02,z,x1+k+t,.02,z);for(const y of[0,h])seg(x0-k-t,y,z1,x0-k+t,y,z1)
+  const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));righe.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#28477d'})))
+  const cart=(v,x,y,z)=>{const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.fillStyle='#28477d';g.beginPath();g.roundRect(0,0,256,96,40);g.fill();g.fillStyle='#fff';g.font='700 54px Satoshi,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n1(v)+' m',128,52);const m=new THREE.CanvasTexture(c);m.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:m,depthTest:false}));const e=PARTENZA.d?PARTENZA.d/13:1;s.scale.set(.96*e,.36*e,1);s.position.set(x,y,z);righe.add(s)}
+  cart(lar,(x0+x1)/2,.1,z1+k);cart(pro,x1+k,.1,(z0+z1)/2);cart(h,x0-k,h/2,z1);righe.traverse(o=>visti.add(o));D.mondo.add(righe)}
+// ---------- barra delle viste ----------
+const ico=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const VISTE=[['Sposta la vista trascinando','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',b=>{mod=mod==='gira'?'sposta':'gira';b.setAttribute('aria-pressed',mod==='sposta');mano.classList.toggle('sposta',mod==='sposta')},1],
+ ['Allontana','M5 12h14',()=>zoom(1.25)],['Avvicina','M12 5v14M5 12h14',()=>zoom(.8)],['Torna alla vista iniziale','M4 11l8-7 8 7M6 10v10h12V10',casa],
+ ['Mostra le misure della macchina','M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v3',b=>{misure=!misure;b.setAttribute('aria-pressed',misure);quote();conti();casa()},1]]
+if(R.COMANDI[K].some(c=>c[0]==='prot'))VISTE.push(['Metti le barriere di protezione','M4 5v15M12 5v15M20 5v15M4 9h16M4 15h16',b=>{S.o.prot=+!S.o.prot;b.setAttribute('aria-pressed',!!S.o.prot);rifai();conti();casa()},1])
+VISTE.forEach(([n,d,f,t])=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);if(t)b.setAttribute('aria-pressed',false);b.innerHTML=ico(d);b.onclick=()=>{saluta();f(b)};$$('vista').append(b)})
+// ---------- comandi: vengono dalle opzioni di catalogo già scritte in regole.js ----------
+const CORTI={cuscino:'A cuscino',soffietti:'Soffietti',quadro:'Fondo quadro',netto:'Peso netto',multi:'Multitesta',coclea:'Coclea',nastro:'Nastro adesivo',colla:'Colla a caldo'},LEVE={aperta:['Guarda dentro','Apre le protezioni'],maniglia:['Maniglia sul sacco','Per portarlo a mano'],giostra:['Carosello cambio formato','Tubi formatori già pronti'],inter:['Fogli tra gli strati','Tengono fermi i sacchi'],falda:['Foglio sul fondo','Protegge il primo strato'],premi:['Pressore dall’alto','Tiene fermo il carico'],top:['Foglio di copertura','Protegge dalla polvere'],twin:['Doppia stazione Twin','Non si ferma al cambio pallet']}
+const DISP={8:'Più colli',1:'Incrociato',0:'A colonna',2:'Tre più due',3:'A girandola'},scelta=(n,v,t,si)=>`<label><input type="radio" name="${n}" value="${v}"${si?' checked':''}><span>${t}</span></label>`,campo=(t,n,l,v,due)=>`<fieldset><legend>${t}</legend><div class="fila sola${due?' due':''}">${l.map(([k,x])=>scelta(n,k,x,String(k)===String(v))).join('')}</div></fieldset>`
+function comandi(){
+  const dove=document.activeElement?.name,val=document.activeElement?.value,C=Object.fromEntries(R.COMANDI[K].map(c=>[c[0],c])),h=[]
+  h.push(campo({riempi:'Cosa confezioni',raggruppa:'Cosa metti in scatola',impila:'Cosa pallettizzi',avvolgi:'Cosa c’è sul pallet'}[FAM],'prod',A.prod.filter(p=>pesi(p).length).map(p=>[p,R.PRODOTTI[p].nome.replace(' e cereali',' e grani')]),S.prod,1))
+  const p=pesi(S.prod),i=Math.max(0,Math.min(p.length-4,p.indexOf(S.kg)-1)),mostrati=p.length>4?p.slice(i,i+4):p;if(mostrati.length>1)h.push(campo(FAM==='raggruppa'?'Peso del sacchetto':'Peso del sacco','kg',mostrati.map(v=>[v,R.kgn(v)]),S.kg))
+  for(const k of A.com){
+    if(LEVE[k])h.push(`<label class="levetta"><input type="checkbox" name="${k}"${S.o[k]?' checked':''}><span>${LEVE[k][0]}<small>${LEVE[k][1]}</small></span></label>`)
+    else if(k==='epal')h.push(campo('Pallet','epal',[[1,'EPAL 1<small>80 × 120 cm</small>'],[2,'EPAL 2<small>100 × 120 cm</small>']],S.o.epal))
+    else if(k==='schema')h.push(campo('Disposizione sul pallet','schema',[8,1,0].map(v=>[v,DISP[v]]),S.o.schema))
+    else if(k==='alto')h.push(campo('Altezza del carico','alto',[[120,'1,2 m'],[150,'1,5 m'],[180,'1,8 m']],S.o.alto))
+    else if(k==='pezzi'){const v=R.pezziOk(S,K);if(v.length>1)h.push(campo('Sacchetti per scatola','pezzi',v.map(x=>[x,x]),R.collo(S).per))}
+    else{const v=C[k][2];if(v.length>1)h.push(campo(C[k][1],k,v.map(([a,b])=>[a,CORTI[a]||b]),S.o[k]))}}
+  h.push('<p class="nota">Valori indicativi, senza fermate e cambi di formato.</p>');$$('comandi').innerHTML=h.join('');if(dove)[...document.getElementsByName(dove)].find(r=>r.type==='checkbox'||r.value===val)?.focus({preventScroll:true})}
+$$('comandi').onchange=e=>{const {name:n,value:v,type,checked}=e.target
+  if(n==='prod'){S.prod=v;S.col=R.PRODOTTI[v].col;const p=pesi(v);if(!p.includes(S.kg))S.kg=p.find(x=>x===R.PRODOTTI[v].kg)||p[p.length>>1]}else if(n==='kg')S.kg=+v;else S.o[n]=type==='checkbox'?+checked:isNaN(v)?v:+v
+  if(FAM==='raggruppa'&&!R.pezziOk(S,K).includes(S.o.pezzi))S.o.pezzi=R.pezziOk(S,K).at(-1)
+  rifai();comandi();conti()}
+// ---------- marcia ----------
+const TAU=Math.PI/180,punto=(v,r)=>[126+r*Math.cos((195-210*v)*TAU),104-r*Math.sin((195-210*v)*TAU)],curva=v=>{const [x,y]=punto(0,92),[a,b]=punto(v,92);return `M${x} ${y}A92 92 0 ${v*210>180?1:0} 1 ${a} ${b}`}
+{$$('pista').setAttribute('d',curva(1));let g='';for(let v=0;v<=A.max;v+=PASSI[1]){const eti=v%PASSI[0]===0,[a,b]=punto(v/A.max,79),[c,d]=punto(v/A.max,eti?71:75),[e,f]=punto(v/A.max,57);g+=`<path d="M${a} ${b}L${c} ${d}" stroke="#8ea6d6" stroke-width="2"/>`+(eti?`<text x="${e}" y="${f}">${v}</text>`:'')}$$('tacche').innerHTML=g;if(A.max>=1000)$$('cifra').style.fontSize='29px';$$('unita').textContent=COSA[0]+' all’ora';Object.assign($$('p-vel'),{min:MIN,max:A.max,step:PASSI[2],value:q});$$('p-vel').setAttribute('aria-label',`Velocità, ${COSA[0]} all’ora`)}
+let voglio=true,spinta=FOTO?1:0,fattore=1,lancetta=q,acceso=0,dato=null,scritta=''
+function velocita(v){v=stringi(Math.round(v/PASSI[2])*PASSI[2],MIN,A.max);if(v===q)return;q=v;$$('p-vel').value=q;ritmo();conti()}
+function marcia(dt){
+  const L=D.L,C=L.C;spinta+=((voglio?1:0)-spinta)*(1-Math.exp(-dt/.32));if(!voglio&&spinta<.015)spinta=0;D.VEL=spinta*fattore
+  lancetta+=(q-lancetta)*(1-Math.exp(-dt/.14));const v=lancetta*spinta;$$('spinta').setAttribute('d',curva(Math.max(.001,v/A.max)));const [x,y]=punto(q/A.max,92);$$('pomello').setAttribute('transform',`translate(${x} ${y})`)
+  const c=n0(Math.abs(v-q)<PASSI[2]/2?q:v);if($$('cifra').textContent!==c)$$('cifra').textContent=c;$$('reale').className=voglio?'':'ferma'
+  let t,f;if(FAM==='impila'){const c=L.car[L.k];t=`${c.n} di ${C.tot}`;f=c.n/C.tot}else if(FAM==='raggruppa'){const n=Math.min(L.grp.n,C.per);t=`${n} di ${C.per}`;f=n/C.per}else if(FAM==='avvolgi'){const w=L.viaggio.find(o=>o.u>=-.01&&o.t<1);f=w?w.t:0;t=w?Math.round(f*100)+'%':'in arrivo'}else{f=L.tf/L.tf0;t=f<.62?'si riempie':f<.82?'si chiude':'esce'}
+  if(t!==scritta){scritta=t;$$('e-ora').textContent=t}$$('carico').firstChild.style.transform=`scaleX(${f})`
+  if(!chiusa())acceso+=dt;const c2=A.via&&q>=A.max*.94&&acceso>.5?'via':'';if(c2!==dato){dato=c2;$$('invito').classList.toggle('via',!c2)}}
+if(A.via){$$('consiglio').innerHTML=`<b>Ti serve più produzione?</b>${A.via[0]} ${A.via[1]}`;$$('alza').textContent='Vedi '+A.via[0];$$('alza').href=A.via[2];if(A.via[2].startsWith('http')){$$('alza').target='_blank';$$('alza').rel='noopener'}}
+function conti(){
+  const C=R.carico(S),m=FAM==='riempi'?R.misure(S):C,kg=FAM==='avvolgi'?C.peso:FAM==='riempi'?S.kg:C.kg,vol=(FAM==='avvolgi'?C.tot:1)*m.lung*m.larg*m.alt,u=(d,v,s='')=>{$$(d).innerHTML=v+(s?` <small>${s}</small>`:'')}
+  $$('e-che').textContent=COSA[1];$$('t-turno').textContent=`In 8 ore, ${n0(q*8*kg/1000)} t`;u('e-ton',n1(q*kg/1000)+' t',FAM==='riempi'?'':FAM==='impila'?n0(q)+' sacchi':FAM==='avvolgi'?n0(q*C.tot)+' sacchi':n0(q*C.per)+' sacchetti')
+  if(FAM==='riempi'){$$('t-due').textContent='Volume all’ora';u('e-due',n1(q*vol)+' m³');$$('t-tre').textContent='Un sacco pronto ogni';u('e-tre',n1(3600/q)+' s');u('e-turno',n0(q*8)+' sacchi')}
+  else if(FAM==='raggruppa'){$$('t-due').textContent=`Scatola da ${n1(C.kg)} kg, in cm`;u('e-due',[C.lung,C.larg,C.alt].map(v=>n0(v*100)).join(' × '));$$('t-tre').textContent='Una scatola ogni';u('e-tre',n1(3600/q)+' s');u('e-turno',n0(q*8)+' scatole')}
+  else if(FAM==='impila'){$$('t-due').textContent='Pallet finito';u('e-due',n0(C.peso)+' kg',C.strati+' strati');$$('t-tre').textContent='Un pallet pronto in';u('e-tre',n1(C.tot/q*60)+' min');u('e-turno',Math.floor(q*8/C.tot)+' pallet')}
+  else{$$('t-due').textContent='Il carico';u('e-due',n0(C.peso)+' kg','alto '+n1(C.alto)+' m');$$('t-tre').textContent='Un pallet pronto ogni';u('e-tre',n0(3600/q)+' s');u('e-turno',n0(q*8)+' pallet')}
+  $$('ingombro').hidden=!misure;if(misure){saluta();const [a,b,h]=D.L.mis;$$('ingombro').innerHTML=`Circa ${n1(a)} × ${n1(b)} m, alta ${n1(h)} m<small>${S.o.prot?'Barriere comprese, m':'M'}isure del modello 3D da confermare</small>`}}
+function avvio(){$$('avvio').className=voglio?'va':'';$$('avvio').innerHTML=voglio?'<svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M4 4h18v18H4z"/></svg>Ferma':'<svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M7 3l16 10L7 23z"/></svg>Avvia'}
+avvio();$$('avvio').onclick=()=>{voglio=!voglio;avvio()};$$('reale').onchange=e=>{fattore=+e.target.value};$$('p-vel').oninput=e=>velocita(+e.target.value)
+{const g=$$('quadrante').querySelector('svg'),leggi=e=>{const b=g.getBoundingClientRect(),k=252/b.width,x=(e.clientX-b.left)*k-126,y=104-(e.clientY-b.top)*(148/b.height);let a=Math.atan2(y,x)/TAU;if(a<-90)a+=360;velocita((195-a)/210*A.max)}
+ g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);$$('p-vel').focus({preventScroll:true});e.preventDefault();leggi(e)};g.onpointermove=e=>g.hasPointerCapture(e.pointerId)&&leggi(e);g.addEventListener('wheel',e=>{e.preventDefault();velocita(q-Math.sign(e.deltaY)*PASSI[2])},{passive:false})}
+addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('chiudi',location.origin)})
+window.VETRINA={inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si)};if(parent!==window||FOTO)VETRINA.apri(false)
+try{SCENA.avvia($$('scena'),()=>{});SCENA.muta();rifai();comandi();conti();if(FOTO)SCENA.prova(20)
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.dataset.pronta=1;parent.postMessage('pronta',location.origin)}))}catch(e){console.error(e);parent.postMessage('errore',location.origin)}
+</script></body></html>
