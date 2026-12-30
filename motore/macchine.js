@@ -206,13 +206,13 @@ function persona(){
   const k=new T.Mesh(new T.SphereGeometry(.135,20,10,0,Math.PI*2,0,Math.PI/2),mat('#ffd21f',{roughness:.4}));k.position.y=1.66;const t=new T.Mesh(new T.CylinderGeometry(.155,.155,.012,24),k.material);t.position.set(.025,1.662,0);k.castShadow=true;g.add(k,t);
   g.userData.passo=(f,porta)=>{[0,Math.PI].forEach((d,i)=>{ga[i].rotation.z=Math.sin(f+d)*.45;gi[i].rotation.z=-Math.max(0,Math.cos(f+d))*.7*Math.min(1,Math.abs(f));br[i].rotation.z=porta?.45:Math.sin(f+d+Math.PI)*.4;av[i].rotation.z=porta?1.02:.22})};g.userData.passo(0,0);return g}
 
-// ---------- PCA SMART e SMART PRO: stessi pezzi della demo, in millimetri con z in alto ----------
+// ---------- PCA SMART: pezzi del CAD (c_*); SMART PRO: pezzi della demo. In millimetri con z in alto ----------
 const lin=x=>Math.pow(x/255,2.2),tieni={};
 // nel file ogni valore è la differenza dal precedente dello stesso asse: pesa un quinto
-const somma=a=>a;
+const somma=(a,k)=>{for(let i=k;i<a.length;i++)a[i]+=a[i-k];return a};
 function geo(n,ox=0,oy=0,oz=0){
   if(tieni[n])return tieni[n];const m=MODELLO[n],by=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,p=somma(new Int16Array(by(m.p)),3),P=new Float32Array(p.length);for(let i=0;i<p.length;i+=3){P[i]=p[i]/10-ox;P[i+1]=p[i+1]/10-oy;P[i+2]=p[i+2]/10-oz}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Float32Array.from(somma(new Int8Array(by(m.n)),3),v=>v/127),3));g.setAttribute('color',new T.BufferAttribute(Float32Array.from(somma(new Uint8Array(by(m.c)),3),lin),3));g.setIndex(new T.BufferAttribute(somma(new Uint32Array(by(m.i)),1),1));g.userData.tieni=1;return tieni[n]=g}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Float32Array.from(somma(new Int8Array(by(m.n)),3),v=>v/127),3));g.setAttribute('color',new T.BufferAttribute(Float32Array.from(somma(new Uint8Array(by(m.c)),3),lin),3));g.setIndex(new T.BufferAttribute(somma(new Uint16Array(by(m.i)),1),1));g.userData.tieni=1;return tieni[n]=g}
 function lineaPro(corta){const k='pro'+corta;if(tieni[k])return tieni[k];const g=geo('linea').clone(),p=g.attributes.position,X=[...Array(p.count).keys()].map(i=>p.getX(i)),pressa=i=>p.getZ(i)>960&&X[i]<-900,ix=[...g.index.array],o=[];
   for(let i=0;i<ix.length;i+=3)if(!corta||Math.max(X[ix[i]],X[ix[i+1]],X[ix[i+2]])>-1225&&![0,1,2].some(j=>pressa(ix[i+j])))o.push(ix[i],ix[i+1],ix[i+2]);X.forEach((x,i)=>p.setX(i,corta?Math.max(-1225,x):x<-1550?-1550+(x+1550)*1200/1015:x));g.setIndex(o);g.userData.tieni=1;return tieni[k]=g}
 function allumina(n){const k='al'+n;if(tieni[k])return tieni[k];const g=geo(n).clone(),a=g.attributes.color.array,l=[202,207,212].map(lin);for(let i=0;i<a.length;i+=3)if(a[i+2]>.2&&a[i]<.05)a.set(l,i);g.userData.tieni=1;return tieni[k]=g}
@@ -223,13 +223,13 @@ const mm=(g,x=0,z=0)=>{const r=gruppo(g,x,0,z);r.scale.setScalar(.001);r.rotatio
 const vent=(xs,ys,z)=>xs.flatMap(x=>ys.flatMap(y=>[[76,76,34,x,y,z+17,K.ne],[24,24,60,x,y,z+60,'#b9bec3']]));
 const rulliMM=(p,xs,y,l)=>{for(const x of xs)p.c(38,l,x,y,562,'#dcdfe2','y',38,10)};
 function smart(S,mis,G){
-  const g=gruppo(),pro=S.m.impila==='pro',R=REGOLE.rulli(S),mag=REGOLE.magazzino(S),r=mm(g,-G.xc,.222),z=R?{mac:565,linea:243,piano:600,riposo:-450,sopra:-250}:{mac:0,linea:0,piano:0,riposo:-150,sopra:0},larg=mis.larg*1000,lung=mis.lung*1000,alt=mis.alt*1000;
-  const mac=nodo(r,0,0,z.mac),li=nodo(r,0,0,z.linea);pezzo(geo('quadro'),nodo(r,mag?1130:S.o.prot?-200:pro?430:0,mag?-850:0));pezzo(geo('fisso'),mac);pezzo(pro?lineaPro(R?0:1):geo('linea'),li);
-  if(!(pro&&!R)){const l=Math.min(502,larg);pezzo(geo('guidaA'),li).position.y=(502-l)/2;pezzo(geo('guidaB'),li).position.y=-(502-l)/2;pezzo(geo('rullo'),li).position.z=alt-243}
-  const co=nodo(mac),br=nodo(co);pezzo(pro?allumina('colonna'):geo('colonna'),co);pezzo(pro?allumina('braccio'):geo('braccio'),br);
+  const g=gruppo(),pro=S.m.impila==='pro',c=pro?'':'c_',R=REGOLE.rulli(S),mag=REGOLE.magazzino(S),r=mm(g,-G.xc,.222),z=R?{mac:565,linea:243,piano:600,riposo:-450,sopra:-250}:{mac:0,linea:0,piano:0,riposo:-150,sopra:0},larg=mis.larg*1000,lung=mis.lung*1000,alt=mis.alt*1000;
+  const mac=nodo(r,0,0,z.mac),li=nodo(r,0,0,z.linea);pezzo(geo('quadro'),nodo(r,mag?1130:S.o.prot?-200:pro?430:0,mag?-850:0));pezzo(geo(c+'fisso'),mac);pezzo(pro?lineaPro(R?0:1):geo('c_linea'),li);if(!pro&&!R&&!mag)pezzo(geo('c_battuta'),r).position.set(2000*G.xc-2640,-152,0);
+  if(!(pro&&!R)){const l=Math.min(502,larg);pezzo(geo(c+'guidaA'),li).position.y=(502-l)/2;pezzo(geo(c+'guidaB'),li).position.y=-(502-l)/2;pezzo(geo(c+'rullo'),li).position.z=alt-243}
+  const co=nodo(mac),br=nodo(co);pezzo(pro?allumina('colonna'):geo('c_colonna'),co);pezzo(pro?allumina('braccio'):geo('c_braccio'),br);
   if(pro){const c='#2b2f34';scatole([[210,210,420,-817,1072,1960,K.gr],[170,170,172,-817,1072,2256,c]]).m(mac);scatole([[160,170,170,1880,920,2907,K.gr],[300,150,150,2110,920,2907,c]]).m(co);scatole([[430,117,90,1664,-1249,2010,'#cacfd4']]).m(br)}
-  const te=nodo(br);pezzo(geo('testata'),te);const pi=nodo(te,1650,-850),ap=Math.max(.8,Math.min(1.7,(larg/2-3)/172));pezzo(geo('corpo',1650,-850),pi).scale.x=ap;pezzo(geo('pinza',1650,-850),pi);const pr=pezzo(geo('pressore',1650,-850),pi),fd=pezzo(geo('forcaDx',1822,-850,1462),pi),fs=pezzo(geo('forcaSx',1478,-850,1462),pi);fd.position.z=fs.position.z=1462;fd.position.x=172*ap;fs.position.x=-172*ap;
-  const forche=S.o.testa==='forche',base=forche?1188:1310-alt;if(!forche){fd.visible=fs.visible=pr.visible=false;const a=Math.min(260,larg/2-45),b=Math.min(400,lung/2-50),ys=b>230?[-b,0,b]:[-b,b];scatole([...vent([-a,a],ys,0),...ys.map(y=>[2*a+40,40,30,0,y,100,'#b9bec3']),[40,2*b+40,30,0,0,130,'#b9bec3'],[180,260,24,0,0,155,K.bl]]).m(nodo(pi,0,0,base+alt))}
+  const te=nodo(br);pezzo(geo(c+'testata'),te);const pi=nodo(te,1650,-850),ap=Math.max(.8,Math.min(1.7,(larg/2-3)/172));const cc=pezzo(geo(c+'corpo',1650,-850),pi),px=pro?172:195,pz=pro?1462:1349;cc.scale.x=pro?ap:(172*ap+35)/182;pezzo(geo(c+'pinza',1650,-850),pi);const pr=pezzo(geo(c+'pressore',1650,-850),pi),fd=pezzo(geo(c+'forcaDx',1650+px,-850,pz),pi),fs=pezzo(geo(c+'forcaSx',1650-px,-850,pz),pi);fd.position.z=fs.position.z=pz;fd.position.x=172*ap+(pro?0:45);fs.position.x=-fd.position.x;
+  const forche=S.o.testa==='forche',base=forche?1188:1310-alt;if(!forche){fd.visible=fs.visible=pr.visible=false;cc.visible=pro;const a=Math.min(260,larg/2-45),b=Math.min(400,lung/2-50),ys=b>230?[-b,0,b]:[-b,b];scatole([...vent([-a,a],ys,0),...ys.map(y=>[2*a+40,40,30,0,y,100,'#b9bec3']),[40,2*b+40,30,0,0,130,'#b9bec3'],[180,260,24,0,0,155,K.bl]]).m(nodo(pi,0,0,base+alt))}
   if(R){const b=[];for(const [x,y] of [[-817,1072],[-817,-745],[2335,1072],[2335,525]])b.push([270,270,565,x,y,282.5,K.gr]);for(const x of [-2480,-1500,-620,320])for(const y of [-150,594])b.push([90,90,243,x,y,121.5,'#b9bec3']);scatole(b).m(r)}
   if(mag)magazzinoMM(r,pro&&!S.o.falda);if(mag&&S.o.falda)stazione(r);
   g.userData={tipo:'presa',magZ:mag?(pro&&!S.o.falda?2.815:4.318)-G.pal[0][1]:0,

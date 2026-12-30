@@ -198,11 +198,12 @@ const CATENE=[942.5,1668.5],MAGLIE=66; // le catene passano nei varchi tra i rul
 let R,scena,cam,root,N={},monta=()=>{},vola=()=>{},inquadra=()=>{},muovi=()=>{};
 const lin=v=>Math.pow(v/255,2.2);
 function geo(m,ox=0,oy=0,oz=0){
-  const by=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,p=new Int16Array(by(m.p)),P=new Float32Array(p.length);
+  // nel file ogni valore è la differenza dal precedente dello stesso asse: pesa la metà
+  const by=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,so=(a,k)=>{for(let i=k;i<a.length;i++)a[i]+=a[i-k];return a},p=so(new Int16Array(by(m.p)),3),P=new Float32Array(p.length);
   for(let i=0;i<p.length;i+=3){P[i]=p[i]/10-ox;P[i+1]=p[i+1]/10-oy;P[i+2]=p[i+2]/10-oz}
   const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(new Int8Array(by(m.n)),v=>v/127),3));
-  g.setAttribute('color',new THREE.BufferAttribute(Float32Array.from(new Uint8Array(by(m.c)),lin),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(by(m.i)),1));
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(so(new Int8Array(by(m.n)),3),v=>v/127),3));
+  g.setAttribute('color',new THREE.BufferAttribute(Float32Array.from(so(new Uint8Array(by(m.c)),3),lin),3));g.setIndex(new THREE.BufferAttribute(so(new Uint16Array(by(m.i)),1),1));
   return g;
 }
 function scatola(parti){ // unisce più parallelepipedi colorati: [lx,ly,lz,x,y,z,colore]
@@ -328,16 +329,17 @@ function costruisci(){
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.12}),opaco=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});
   const pezzo=(g,padre,m=mat)=>{const x=new THREE.Mesh(g,m);x.castShadow=x.receiveShadow=true;padre.add(x);return x};
   const nodo=(padre,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);padre.add(g);return g};
-  const M=MODELLO;
+  // la SMART usa i pezzi del CAD (c_*), la PRO quelli rifatti dal catalogo: si scambiano in monta()
+  const M=MODELLO,due=(n,p,...o)=>{const a=geo(M['c_'+n],...o),b=geo(M[n],...o),m=pezzo(a,p);N.due.push([m,a,b]);return m};N.due=[];
   N.mac=nodo(root);N.linea=nodo(root);N.quadro=pezzo(geo(M.quadro),root);
-  pezzo(geo(M.fisso),N.mac);N.tratto=pezzo(geo(M.linea),N.linea);N.tratti=[N.tratto.geometry,lineaPro(N.tratto.geometry,1),lineaPro(N.tratto.geometry,0)];N.guidaA=pezzo(geo(M.guidaA),N.linea);N.guidaB=pezzo(geo(M.guidaB),N.linea);N.rullo=pezzo(geo(M.rullo),N.linea);
+  due('fisso',N.mac);N.tratto=pezzo(geo(M.c_linea),N.linea);{const l=geo(M.linea);N.tratti=[N.tratto.geometry,lineaPro(l,1),lineaPro(l,0)]}N.guidaA=due('guidaA',N.linea);N.guidaB=due('guidaB',N.linea);N.rullo=due('rullo',N.linea);N.battuta=pezzo(geo(M.c_battuta),root);
   N.colonna=nodo(N.mac);N.braccio=nodo(N.colonna);
-  N.vesti=[pezzo(geo(M.colonna),N.colonna),pezzo(geo(M.braccio),N.braccio)].map(m=>[m,alluminio(m.geometry)]);
+  due('colonna',N.colonna);due('braccio',N.braccio);for(const [,,g] of N.due.slice(-2))g.setAttribute('color',alluminio(g)[1]);
   // motori in vista e braccio più lungo della SMART PRO, dal disegno a pagina 15
   const sc='#2b2f34',pr=[pezzo(scatola([[210,210,420,-817,1072,1960,'#8d9196'],[170,170,172,-817,1072,2256,sc]]),N.mac),pezzo(scatola([[160,170,170,1880,920,2907,'#8d9196'],[300,150,150,2110,920,2907,sc]]),N.colonna),pezzo(scatola([[430,117,90,1664,-1249,2010,'#cacfd4']]),N.braccio)];N.soloPro=pr;
-  N.testata=nodo(N.braccio);pezzo(geo(M.testata),N.testata);N.pinza=nodo(N.testata,1650,-850);
-  N.corpo=pezzo(geo(M.corpo,1650,-850),N.pinza);pezzo(geo(M.pinza,1650,-850),N.pinza);N.pressore=pezzo(geo(M.pressore,1650,-850),N.pinza);
-  N.fdx=pezzo(geo(M.forcaDx,1822,-850,1462),N.pinza);N.fsx=pezzo(geo(M.forcaSx,1478,-850,1462),N.pinza);N.fdx.position.z=N.fsx.position.z=1462;
+  N.testata=nodo(N.braccio);due('testata',N.testata);N.pinza=nodo(N.testata,1650,-850);
+  N.corpo=due('corpo',N.pinza,1650,-850);due('pinza',N.pinza,1650,-850);N.pressore=due('pressore',N.pinza,1650,-850);
+  N.fdx=pezzo(geo(M.c_forcaDx,1845,-850,1349),N.pinza);N.fsx=pezzo(geo(M.c_forcaSx,1455,-850,1349),N.pinza);N.due.push([N.fdx,N.fdx.geometry,geo(M.forcaDx,1822,-850,1462)],[N.fsx,N.fsx.geometry,geo(M.forcaSx,1478,-850,1462)]);
   const gan=s=>scatola([[10,320,170,0,0,0,'#23282d'],[8,320,210,9*s,0,15,'#b9bec3'],[40,120,30,-8*s,0,120,'#b9bec3']]);
   N.ga=pezzo(gan(1),N.pinza);N.gb=pezzo(gan(-1),N.pinza);
   // pavimento, nastro di arrivo e uscita della linea
@@ -372,12 +374,12 @@ function costruisci(){
     for(const g of [N.pallet,N.uscito,N.ritirato,N.attesa,...N.pila]){g.geometry=N.pallet.geometry;g.rotation.z=S.auto?Math.PI/2:0}
     N.mac.position.z=D.z.mac;N.linea.position.z=D.z.linea;N.comune.visible=!!S.auto;N.moduli.forEach((m,i)=>m.visible=!!S.auto&&i===+D.corto);
     const corta=S.pro&&!S.auto;N.tratto.geometry=N.tratti[S.pro?corta?1:2:0];N.guidaA.visible=N.guidaB.visible=N.rullo.visible=!corta;N.arrivo.position.x=corta?1340:0;
-    N.vesti.forEach(([m,c])=>m.geometry.setAttribute('color',c[+!!S.pro]));N.soloPro.forEach(m=>m.visible=!!S.pro);N.stazione.visible=!!D.falda;N.interf.visible=!!D.ogni;N.ventose.visible=!!D.ogni||S.testa==='ventose';N.ventose.geometry.dispose();N.ventose.geometry=ventose();
+    N.due.forEach(([m,a,b])=>m.geometry=S.pro?b:a);N.battuta.visible=!S.pro&&!S.auto;N.battuta.position.set(D.xc+D.p.P/2-1780,D.yc+183,0);N.fdx.position.z=N.fsx.position.z=S.pro?1462:1349;N.soloPro.forEach(m=>m.visible=!!S.pro);N.stazione.visible=!!D.falda;N.interf.visible=!!D.ogni;N.ventose.visible=!!D.ogni||S.testa==='ventose';N.ventose.geometry.dispose();N.ventose.geometry=ventose();
     {const y=P===800?186:236;N.lame.geometry.dispose();N.lame.geometry=scatola([[60,900,90,-90,0,120,'#5b6066'],[60,900,90,-90,0,470,'#5b6066'],...[-y,y].flatMap(v=>[[1150,110,40,575,v,45,'#3a4046'],[45,110,520,-30,v,285,'#3a4046']])])}
     N.wrap.visible=!!S.avv;N.wrap.position.x=D.W0;N.prot[3].position.x=D.W0;
     sole.position.x=S.avv?1.5:-3;sole.target.position.x=S.avv?4.5:0;const om=S.avv?11:7;Object.assign(sole.shadow.camera,{left:-om,right:om,top:om,bottom:-om+1});sole.shadow.camera.updateProjectionMatrix();N.base.visible=!S.auto;N.prot.forEach((g,i)=>g.visible=!!S.prot&&(i===qualeRecinto()||i===3&&!!S.avv));N.quadro.position.set(quadroX(),S.auto?-850:0,0);
     N.guidaA.position.y=(502-D.larg)/2;N.guidaB.position.y=-(502-D.larg)/2;N.rullo.position.z=D.alt-243;
-    N.corpo.scale.x=D.ap;N.fdx.position.x=172*D.ap;N.fsx.position.x=-172*D.ap;
+    N.corpo.scale.x=S.pro?D.ap:(172*D.ap+35)/182;N.fdx.position.x=172*D.ap+(S.pro?0:45);N.fsx.position.x=-N.fdx.position.x;N.corpo.visible=!!S.pro||S.testa==='forche';
     N.fdx.visible=N.fsx.visible=N.pressore.visible=S.testa==='forche';N.ga.visible=N.gb.visible=S.testa==='pinza';
     for(const g of [N.ga,N.gb]){g.scale.set(1,D.lung*.8/320,D.alt*.7/170);g.position.z=1400-D.alt/2}
     N.presa.scale.set(D.larg,D.lung,D.alt);N.presa.position.z=D.base+D.alt/2;quota();
