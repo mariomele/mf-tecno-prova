@@ -171,7 +171,7 @@ avvio();$$('avvio').onclick=()=>{voglio=!voglio;avvio()};$$('reale').onchange=e=
  g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);$$('p-vel').focus({preventScroll:true});e.preventDefault();leggi(e)};g.onpointermove=e=>g.hasPointerCapture(e.pointerId)&&leggi(e);g.addEventListener('wheel',e=>{e.preventDefault();velocita(q-Math.sign(e.deltaY)*PASSI[2])},{passive:false})}
 addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('chiudi',location.origin)})
 // per i confronti: lavoro uguale per due macchine, vista e grandezza decise da chi le ospita
-window.VETRINA={inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si),
+window.VETRINA={scelte:()=>({p:S.prod,kg:S.kg,q:Math.round(q*(FAM==='riempi'?1:R.collo(S).per*(FAM==='avvolgi'?R.carico(S).tot:1)))}),inVista:true,apri:si=>document.body.classList.toggle('spettacolo',!si),
   vista(v){gara=v},get partenza(){return {...PARTENZA}},get misure(){return D.L.mis},
   lavora({prod,kg}={}){if(prod&&R.PRODOTTI[prod]&&A.prod.concat(prod).some(p=>p===prod&&pesi(p).length)){S.prod=prod;S.col=R.PRODOTTI[prod].col}const p=pesi(S.prod);if(kg&&p.length)S.kg=p.reduce((a,b)=>Math.abs(b-kg)<Math.abs(a-kg)?b:a);if(FAM==='raggruppa'&&!R.pezziOk(S,K).includes(S.o.pezzi))S.o.pezzi=R.pezziOk(S,K).at(-1);rifai();metti();firma=''},
   marcia(si,ora,volte=1){voglio=si;fattore=volte;if(ora)velocita(ora)},

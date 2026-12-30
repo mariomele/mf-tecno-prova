@@ -116,10 +116,10 @@ if(parent!==window)VETRINA.apri(false)
 const carica=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)})
 ;(async()=>{
   const d=new DOMParser().parseFromString(await (await fetch('demo/index.html')).text(),'text/html');$$('motore').append(d.querySelector('#dati'),d.querySelector('aside'))
-  await carica('demo/three.min.js')
+  await carica('../../motore/three.min.js')
   const Vero=THREE.WebGLRenderer;let attrezzata
   THREE.WebGLRenderer=function(o){const r=new Vero(o),f=r.render.bind(r);r.render=(s,c)=>{if(!attrezzata){attrezzata=1;r.render=f;luci(r,s);r.render=dipingi}dipingi(s,c)};const dipingi=(s,c)=>{camera(c,s);f(s,c)};return r}
-  await carica('demo/modello.js');await carica('demo/schemi.js');await carica('demo/demo.js')
+  await carica('../../motore/modello.js');await carica('demo/schemi.js');await carica('demo/demo.js')
   const [g,t]=await Promise.all([fetch('delivery/sacco.json').then(r=>r.json()),new THREE.TextureLoader().loadAsync('delivery/sacco.jpg')])
   t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(g.u,2));b.setIndex(g.i);b.computeVertexNormals()
   const N=DEMO.N;N.forme.sacchi=b;TINTA=N.colli.material;SACCO=new THREE.MeshStandardMaterial({map:t,roughness:.5})
