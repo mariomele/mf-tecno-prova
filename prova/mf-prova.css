@@ -20,10 +20,13 @@
 .mfp-pausa,.mfp-chiudi{position:absolute;right:18px;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--mfp-blu);box-shadow:var(--mfp-ombra)}
 .mfp-pausa{z-index:1;bottom:18px;display:grid}.mfp-pausa[hidden]{display:none}.mfp-chiudi{z-index:2;top:18px;display:none}.mfp-pausa:hover,.mfp-chiudi:hover,.mfp-ar:hover{background:#eaf0f8}
 .mfp-prova{position:absolute;z-index:1;left:18px;bottom:18px;min-height:48px;padding:0 22px;border:0;border-radius:40px;background:var(--mfp-blu);color:#fff;font:700 17px/1 var(--mfp-font);box-shadow:0 4px 18px rgb(20 40 80/.22)}.mfp-prova:hover{background:#1c3765}
-.mfp-ar{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:40px;background:#fff;color:var(--mfp-blu);font:700 16px/1 var(--mfp-font);box-shadow:var(--mfp-ombra)}.mfp-lungo{display:none}
+.mfp-ar{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:40px;background:#fff;color:var(--mfp-blu);font:700 16px/1 var(--mfp-font);box-shadow:var(--mfp-ombra)}.mfp-lungo{display:none;max-width:0;overflow:hidden;white-space:nowrap;line-height:1.4;transition:max-width .3s ease}
 @container(max-width:509.98px){.mfp-scelta{top:10px}.mfp-scelta button{padding-right:11px;gap:7px}.mfp .mfp-scelta img{width:36px}.mfp-prova{left:12px;bottom:12px}.mfp-ar{left:152px;bottom:12px}.mfp-pausa{right:12px;bottom:14px}}
 @container(max-width:319px){.mfp-ar{padding:0 16px}.mfp-ar svg,.mfp .mfp-scelta img{display:none}.mfp-scelta button{padding:4px 14px}}
-@container(min-width:510px){.mfp-scelta{left:18px;transform:none}.mfp-prova{bottom:auto;left:auto;right:18px;top:21px}.mfp-ar{right:18px;top:79px}.mfp-lungo{display:inline}.mfp-corto{display:none}}
+@container(min-width:510px){.mfp-scelta{left:18px;transform:none}.mfp-prova{bottom:auto;left:auto;right:18px;top:21px}.mfp-ar{right:18px;top:79px}}
+/* con il mouse o la tastiera «AR» si apre nella frase intera; al dito basta «AR» */
+@container(min-width:510px){.mfp-lungo{display:block}.mfp-ar{gap:0}.mfp-corto{margin-left:8px}.mfp-ar:focus-visible .mfp-corto{display:none}.mfp-ar:focus-visible .mfp-lungo{max-width:210px;margin-left:8px}
+@media(hover:hover){.mfp-ar:hover .mfp-corto{display:none}.mfp-ar:hover .mfp-lungo{max-width:210px;margin-left:8px}}}
 /* aperta: il riquadro prende tutta la larghezza e il testo gli scivola sotto (il passaggio lo anima il browser) */
 .mfp-larga{grid-template-columns:minmax(0,1fr)!important}
 .mfp.mfp-aperta{aspect-ratio:auto;height:min(780px,calc(100dvh - var(--mfp-testata,0px) - 24px));min-height:min(560px,calc(100dvh - 24px))}
@@ -34,4 +37,4 @@
 .mfp-codice{width:min(400px,calc(100vw - 32px));margin:auto;padding:32px;border:0;border-radius:30px;background:#fff;color:#2a2d30;font:400 16px/1.5 var(--mfp-font);text-align:center}.mfp-codice::backdrop{background:rgb(15 42 82/.6)}
 .mfp-codice h2{margin:0 0 16px;color:var(--mfp-blu);font:700 26px/1.2 var(--mfp-font)}.mfp-codice svg{display:block;width:220px;margin:0 auto 16px}.mfp-codice p{margin:0 0 12px}.mfp-codice .mfp-nota{color:#6b6f74;font-size:14px}.mfp-codice button{min-height:44px;margin-top:8px;padding:0 28px;border:0;border-radius:40px;background:var(--mfp-blu);color:#fff;font:700 16px/1 var(--mfp-font)}
 @media(max-width:860px){.mfp.mfp-aperta{height:calc(100dvh - var(--mfp-testata,0px) - 24px)}}
-@media(prefers-reduced-motion:reduce){.mfp .mfp-vista{transition:none}}
+@media(prefers-reduced-motion:reduce){.mfp .mfp-vista,.mfp-lungo{transition:none}}
