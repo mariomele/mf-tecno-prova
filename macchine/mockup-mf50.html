@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MF 50: proposta 3D, video e foto</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+/* misure e colori rilevati dalla pagina vera di mftecno.com */
+:root{--blu:#28477d;--celeste:#6ec6fb;--fondo:#f5f5f5;--testo:#2a2d30;--grigio:#6b6f74;--bianco:#fff;--font:Satoshi,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--testo);font:400 15.2px/1.7 var(--font)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+header{max-width:1400px;margin:auto;padding:10px 40px 0}
+.sopra{display:flex;justify-content:flex-end;gap:24px;color:var(--grigio);font-size:15px}
+.menu{display:flex;align-items:center;white-space:nowrap;gap:clamp(20px,3vw,44px);padding-top:28px;font-weight:500;font-size:17px;color:var(--testo)}
+.menu img{width:164px;display:block}.menu .tasto{margin-left:auto;background:var(--celeste);color:#0f2a52;border-radius:40px;padding:9px 26px;font-weight:700;white-space:nowrap}
+main{max-width:1360px;margin:auto;padding:48px 20px 56px}
+.briciole{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 48px;padding:0;list-style:none;color:var(--blu);font-weight:500}
+.briciole li+li::before{content:"/";margin-right:6px;color:var(--grigio)}.briciole [aria-current]{color:var(--grigio)}
+.eroe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px}
+.scheda{position:relative;aspect-ratio:1;background:var(--bianco);border-radius:30px;overflow:hidden}
+.vista{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.vista.attiva{opacity:1;visibility:visible;transition:opacity .5s ease}
+.foto{padding:48px}.reale{object-fit:cover}
+/* in alto nel riquadro: sotto finirebbero fuori schermo sui portatili */
+.scelta{position:absolute;z-index:1;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:var(--bianco);border-radius:18px;box-shadow:0 4px 18px rgb(20 40 80/.16)}
+.scelta button{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 15px 4px 5px;border:0;border-radius:13px;background:none;color:var(--blu);font:700 15px/1 var(--font);cursor:pointer}
+.scelta button:hover{background:#eaf0f8}.scelta button[aria-pressed=true]{background:var(--blu);color:var(--bianco)}
+.scelta img{width:46px;height:36px;border-radius:9px;object-fit:cover;background:var(--bianco)}
+.pausa{position:absolute;z-index:1;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bianco);color:var(--blu);box-shadow:0 4px 18px rgb(20 40 80/.16);cursor:pointer}
+.pausa[hidden]{display:none}.pausa svg{display:block;margin:auto}
+[data-v="3d"]{cursor:pointer}
+.scheda{container-type:inline-size}
+.prova{position:absolute;z-index:1;left:18px;bottom:18px;min-height:48px;padding:0 22px;border:0;border-radius:40px;background:var(--blu);color:var(--bianco);font:700 17px/1 var(--font);box-shadow:0 4px 18px rgb(20 40 80/.22);cursor:pointer}
+.prova:hover{background:#1c3765}
+.ar{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:40px;background:var(--bianco);color:var(--blu);font:700 16px/1 var(--font);box-shadow:0 4px 18px rgb(20 40 80/.16);cursor:pointer}.ar:hover{background:#eaf0f8}.ar .lungo{display:none}
+#ar-codice{width:min(400px,calc(100vw - 32px));padding:32px;border:0;border-radius:30px;color:var(--testo);text-align:center}#ar-codice::backdrop{background:rgb(15 42 82/.6)}#ar-codice h2{margin:0 0 16px;color:var(--blu);font-size:26px;line-height:1.2}#ar-codice svg{display:block;width:220px;margin:0 auto 16px}#ar-codice p{margin:0 0 12px;line-height:1.5}#ar-codice .nota{color:var(--grigio);font-size:14px}#ar-codice button{min-height:44px;margin-top:8px;padding:0 28px;border:0;border-radius:40px;background:var(--blu);color:var(--bianco);font:700 16px/1 var(--font);cursor:pointer}
+/* aperta: il riquadro prende tutta la larghezza e il testo gli scivola sotto (il passaggio lo anima il browser) */
+.scheda{view-transition-name:scheda}.info{view-transition-name:info}
+.aperta .scheda{aspect-ratio:auto;height:min(780px,calc(100dvh - 48px));min-height:560px}
+.aperta.eroe{grid-template-columns:minmax(0,1fr);gap:40px}.aperta .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.aperta .info>*{grid-column:1}.aperta .info>.testo{grid-column:2;grid-row:1/3}.aperta .info>.punti{grid-column:2;margin-top:24px}.aperta .info>.azioni{grid-row:3}
+.aperta .scelta,.aperta .prova,.aperta .ar,.aperta .pausa{display:none}
+.dalvivo{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;transition:opacity .6s}.dalvivo.pronta{opacity:1;visibility:visible}
+.chiudi{position:absolute;z-index:2;top:18px;right:18px;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--bianco);color:var(--blu);box-shadow:0 2px 12px rgb(20 40 80/.16);cursor:pointer}.aperta .chiudi{display:grid}.aperta .dalvivo{pointer-events:auto}.chiudi:hover{background:#eaf0f8}
+::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
+::view-transition-group(scheda){overflow:clip;border-radius:30px;background:#fff;z-index:1}
+::view-transition-old(scheda),::view-transition-new(scheda){width:100%;height:100%;object-fit:contain}
+.tipo{margin:10px 0 6px;color:var(--blu);font-weight:700;font-size:15px}
+h1{margin:0 0 44px;color:var(--blu);font-size:48px;line-height:1.15}
+.info p strong{color:var(--blu)}.info p{margin:0}
+.punti{margin:34px 0 30px;padding:0;list-style:none;color:var(--blu);font-weight:500;font-size:22.7px;line-height:1.5}
+.punti li{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.azioni{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;font-weight:700;font-size:19px;color:var(--blu)}
+.azioni .pieno{background:var(--blu);color:var(--bianco);border-radius:40px;padding:14px 38px}
+/* sui portatili il fondo del riquadro è fuori schermo: il pulsante sta in alto accanto ai tasti */
+@container(max-width:319px){.ar svg{display:none}.ar{padding:0 16px!important}.scelta img{display:none}.scelta button{padding:4px 14px!important}}
+@container(max-width:509.98px){.prova{left:12px;bottom:12px}.ar{left:152px;bottom:12px}}
+@container(min-width:510px){.scelta{left:18px;transform:none}.prova{bottom:auto;left:auto;right:18px;top:21px}.ar{right:18px;top:79px}.ar .lungo{display:inline}.ar .corto{display:none}}
+@media(max-width:1100px){.menu a:not(.tasto):not(.marchio),.sopra{display:none}}
+@media(max-width:860px){header{padding:4px 20px 0}main{padding-top:28px}.briciole{margin-bottom:24px}.eroe{grid-template-columns:minmax(0,1fr);gap:28px}h1{font-size:38px;margin-bottom:22px}.foto{padding:24px}.menu .tasto{font-size:14px;padding:9px 14px}.menu{gap:16px;padding-top:12px}.menu img{width:130px}.scelta{top:10px}.scelta button{padding-right:11px;gap:7px}.scelta img{width:36px}.pausa{right:12px;bottom:14px}.aperta .info{display:block}.aperta .scheda{height:calc(100dvh - 24px)}}
+@media(prefers-reduced-motion:reduce){.vista,.vista.attiva{transition:none}}
+#guarda{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:var(--blu);cursor:pointer}#guarda img{width:100%;height:100%;object-fit:cover}#guarda svg{position:absolute;inset:0;margin:auto}#filmato iframe{position:absolute;left:0;top:84px;width:100%;height:calc(100% - 84px);border:0}#filmato:has(iframe){background:#000}#filmato:has(iframe) button{display:none}
+@container(max-width:509.98px){#filmato.attiva:has(iframe)~.prova{display:none}}
+.menu .qui{text-decoration:underline;text-decoration-color:var(--celeste);text-decoration-thickness:3px;text-underline-offset:8px}
+@media(max-width:1200px){.menu a:not(.tasto):not(.marchio),.sopra{display:none}}
+@media(max-width:860px){header{padding:4px 20px 0}.menu{gap:16px;padding-top:12px}.menu .tasto{font-size:14px;padding:9px 14px}.menu img{width:130px}}
+@media(max-width:380px){.menu{gap:10px}.menu .tasto{font-size:13px;padding:9px 10px}.menu img{width:104px}}
+@media(min-width:600px) and (max-width:1200px){.menu .qui{display:block!important}}
+.vicine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:72px}.vicine a{display:flex;align-items:center;gap:18px;padding:12px 24px 12px 12px;background:var(--bianco);border-radius:20px}.vicine a:hover{text-decoration:none;box-shadow:0 6px 28px rgb(20 40 80/.14)}.vicine a+a{flex-direction:row-reverse;text-align:right;padding:12px 12px 12px 24px}
+.vicine img{flex:none;width:104px;height:104px;border-radius:14px;object-fit:contain}.vicine span{flex:1;min-width:0;color:var(--grigio)}.vicine b{display:block;color:var(--blu);font-size:20px;line-height:1.3}
+.piede{background:var(--bianco)}.piede div{display:flex;flex-wrap:wrap;align-items:center;gap:20px 56px;max-width:1360px;margin:auto;padding:36px 20px}.piede p{margin:0}.piede a{color:var(--blu);font-weight:500}
+@media(max-width:600px){.vicine{gap:12px;margin-top:48px}.vicine a,.vicine a+a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;text-align:left}.vicine a+a{align-items:flex-end;text-align:right}.vicine img{width:80px;height:80px}.vicine b{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+<nav class="sopra" aria-label="Servizio"><a href="https://www.mftecno.com/it/assistenza-mf-tecno/" target="_blank" rel="noopener">Assistenza</a><a href="https://www.mftecno.com/it/contatti/" target="_blank" rel="noopener">Contatti</a><a href="https://www.mftecno.com/it/mf-magazine/" target="_blank" rel="noopener">News</a><a href="https://www.mftecno.com/it/live-showroom/" target="_blank" rel="noopener">Live Showroom</a><a href="https://www.mftecno.com/it/careers/" target="_blank" rel="noopener">Lavora con noi</a><a href="https://www.mftecno.com/it/faq-mftecno/" target="_blank" rel="noopener">FAQ</a></nav>
+<nav class="menu" aria-label="Principale"><a class="marchio" href="indice.html"><img src="../pca-smart/source/logo-esteso.svg" alt="MF TECNO"></a><a class="qui" href="indice.html">Macchinari</a><a href="https://www.mftecno.com/it/prodotti/" target="_blank" rel="noopener">I tuoi prodotti</a><a href="https://www.mftecno.com/it/stili-di-confezione/" target="_blank" rel="noopener">Stili di Confezione</a><a href="https://www.mftecno.com/it/impianti-completi-di-confezionamento/" target="_blank" rel="noopener">Impianti completi</a><a href="https://www.mftecno.com/it/azienda/" target="_blank" rel="noopener">Chi siamo</a><a class="tasto" href="https://www.mftecno.com/it/richiesta/" target="_blank" rel="noopener">Parlaci del tuo progetto</a></nav>
+</header>
+<main>
+<ol class="briciole"><li><a href="indice.html">Home</a></li><li><a href="indice.html">Macchinari</a></li><li><a href="indice.html#confezionatrici">Confezionatrici verticali</a></li><li aria-current="page">MF 50</li></ol>
+<section class="eroe" id="eroe">
+<div class="scheda" id="scheda" role="group" aria-label="Immagini della macchina">
+<img class="vista foto" data-v="foto" src="img/mf50.webp" alt="MF 50, foto della macchina">
+<img class="vista attiva" data-v="3d" src="img/mf50-3d.jpg" alt="Modello 3D MF 50 al lavoro">
+<div class="vista reale" data-v="video" id="filmato"><button type="button" id="guarda" aria-label="Guarda il video MF 50, si apre da YouTube"><img src="img/mf50-video.jpg" alt=""><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fff"/><path d="M30 23v30l24-15z" fill="currentColor"/></svg></button></div>
+<div class="scelta" role="group" aria-label="Cosa mostrare">
+<button type="button" data-a="3d" aria-pressed="true"><img src="img/mf50-3d.jpg" alt="">3D</button>
+<button type="button" data-a="video" aria-pressed="false"><img src="img/mf50-video.jpg" alt="">Video</button>
+<button type="button" data-a="foto" aria-pressed="false"><img src="img/mf50.webp" alt="">Foto</button>
+</div>
+<button type="button" class="prova" id="prova">Prova ora</button>
+<button type="button" class="ar" id="ar" data-file="MF-TECNO-MF-50" data-spazio="5 × 4" aria-label="Guardala nel tuo capannone in AR"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.5l5 2.8v5.4l-5 2.8-5-2.8V8.300zM6 8.300l5 2.800 5-2.800M11 11.100v5.400M1.500 5.500v-4h4M20.500 5.500v-4h-4M1.500 16.500v4h4M20.500 16.500v4h-4"/></svg><span class="corto">AR</span><span class="lungo">Nel tuo capannone</span></button>
+<button type="button" class="pausa" id="pausa" hidden></button>
+<iframe class="dalvivo" id="dalvivo" title="MF 50 in 3D da girare e regolare" tabindex="-1"></iframe>
+<button type="button" class="chiudi" id="chiudi" aria-label="Chiudi la prova" title="Chiudi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<div class="info">
+<p class="tipo">Confezionatrice verticale</p>
+<h1>MF 50</h1>
+<p class="testo">Confezionatrice verticale dagli ingombri ridotti per piccoli formati. Ideale per medio-alte produzioni.</p>
+<ul class="punti"><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>Fino a 105 BPM di velocità</li><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>Per prodotti granulari</li><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10.5l3.5 3.5L15 7"/></svg>Formati fino a 1 kg</li></ul>
+<div class="azioni"><a class="pieno" href="https://www.mftecno.com/it/contatti/" target="_blank" rel="noopener">Contattaci</a><a href="https://www.mftecno.com/pdf/confezionatrici-verticali_it.pdf" target="_blank" rel="noopener">Scarica PDF</a></div>
+</div>
+</section>
+<nav class="vicine" aria-label="Altre macchine"><a href="mockup-wrap60.html"><img src="img/wrap60-3d.jpg" alt="" loading="lazy"><span>Precedente<b>MF WRAP 60</b></span></a><a href="mockup-mf52.html"><img src="img/mf52-3d.jpg" alt="" loading="lazy"><span>Successiva<b>MF 52</b></span></a></nav>
+</main>
+<footer class="piede"><div><a href="indice.html"><img src="../pca-smart/source/logo-esteso.svg" alt="MF TECNO, tutte le macchine" width="150"></a><p>Via del Lavoro, 9<br>06083 Bastia Umbra (PG)</p><p><a href="tel:+390758043623">+39 075 8043623</a><br><a href="mailto:info@mftecno.com">info@mftecno.com</a></p></div></footer>
+<script>
+const viste=[...scheda.querySelectorAll('.vista')],tasti=[...scheda.querySelectorAll('[data-a]')],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches
+const giro={'3d':['video',4000],video:['foto',2000],foto:['3d',2000]}   // finché nessuno tocca si passa da una vista all'altra
+let ora='3d',timer,toccato=calmo,pronta=false,visibile=true,fermo3d=calmo
+// il 3D dal vivo si comporta come un filmato: parte, si ferma, dice se è fermo
+const tre={get paused(){return fermo3d},play(){fermo3d=false;vivo();icona();return Promise.resolve()},pause(){fermo3d=true;vivo();icona()}}
+const film=()=>ora==='3d'?pronta?tre:null:scheda.querySelector('video.attiva')
+function icona(){
+  const v=film(),fermo=!timer&&(!v||v.paused);pausa.hidden=!v&&!timer
+  pausa.setAttribute('aria-label',fermo?'Avvia il movimento':'Ferma il movimento')
+  pausa.innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="${fermo?'M5 2.5v13l10-6.5z':'M4 3h3.5v12H4zM10.5 3H14v12h-3.5z'}"/></svg>`}
+function mostra(q,parti=true){
+  ora=q
+  // i filmati riprendono da dove erano: a ogni passaggio si vede un pezzo nuovo del ciclo
+  viste.forEach(v=>{const si=v.dataset.v===q;v.classList.toggle('attiva',si);if(v.pause)si&&parti?v.play().catch(()=>{}):v.pause()})
+  tasti.forEach(t=>t.setAttribute('aria-pressed',t.dataset.a===q));if(q==='3d')fermo3d=!parti;vivo();icona()}
+function avanti(){timer=setTimeout(()=>{mostra(giro[ora][0]);avanti()},giro[ora][1])}
+function basta(){toccato=true;clearTimeout(timer);timer=0}
+function via(){if(!toccato&&!timer){avanti();icona()}}   // il giro delle viste parte quando il 3D è pronto, o comunque dopo 6 secondi
+tasti.forEach(t=>t.onclick=()=>{basta();mostra(t.dataset.a)})
+pausa.onclick=()=>{const v=film(),auto=timer;basta();if(v)auto||!v.paused?v.pause():v.play();icona()}
+viste.forEach(v=>{if(v.pause)v.onplay=v.onpause=icona})
+mostra('3d',!calmo)
+// il 3D (circa 0,9 MB compressi) si carica dopo la pagina, così non la rallenta; chi chiede meno movimento lo carica solo aprendo
+function carica(){if(!dalvivo.src)dalvivo.src='prova.html?m=mf50'}
+prova.onpointerenter=prova.onfocus=carica
+if(!calmo)addEventListener('load',()=>{(window.requestIdleCallback||setTimeout)(carica);setTimeout(via,6000)})
+const aperta=()=>eroe.classList.contains('aperta')
+function vivo(){
+  const ap=eroe.classList.contains('aperta'),si=pronta&&(ap||ora==='3d');dalvivo.classList.toggle('pronta',si);dalvivo.tabIndex=ap&&si?0:-1;dalvivo.setAttribute('aria-hidden',!ap)
+  if(pronta){const V=dalvivo.contentWindow.VETRINA;V.apri(ap);V.inVista=si&&visibile&&(ap||!fermo3d)}}   // fuori schermo non disegna e non consuma
+new IntersectionObserver(e=>{visibile=e.at(-1).isIntersecting;vivo()}).observe(scheda)
+addEventListener('message',e=>{if(e.source!==dalvivo.contentWindow)return
+  if(e.data==='pronta'){pronta=true;vivo();icona();via();const f=scheda.querySelector('video');if(f)f.preload='auto'}if(e.data==='errore')via();if(e.data==='chiudi')chiudi.click()})
+function cambia(si){
+  const fai=()=>{eroe.classList.toggle('aperta',si);vivo();scheda.scrollIntoView({block:si?'center':'nearest',behavior:'instant'});(si?chiudi:prova).focus({preventScroll:true})}
+  document.startViewTransition&&!calmo?document.startViewTransition(fai):fai()}
+function apri(){if(aperta())return;basta();mostra('3d');carica();cambia(true)}
+prova.onclick=apri;viste.find(v=>v.dataset.v==='3d').onclick=apri
+chiudi.onclick=()=>{cambia(false);mostra('3d',!calmo)}
+addEventListener('keydown',e=>e.key==='Escape'&&aperta()&&chiudi.click())
+// il filmato resta su YouTube: si carica solo se qualcuno preme, e si toglie quando si cambia vista
+guarda.onclick=()=>{basta();icona();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/mvSeNUk8150?autoplay=1&rel=0';f.title='Video MF 50';f.allow='autoplay; fullscreen';filmato.append(f);f.focus()}
+;[...tasti,prova].forEach(t=>t.addEventListener('click',()=>filmato.querySelector('iframe')?.remove()))
+</script>
+<script src="ar/ar.js"></script>
+</body></html>

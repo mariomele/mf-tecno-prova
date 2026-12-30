@@ -911,7 +911,7 @@ function etichetta(S){
   const x=new T.CanvasTexture(c);x.encoding=T.sRGBEncoding;x.anisotropy=8;return x}
 function geoSacco(m,tipo,a=10,b=2,d=7){
   const {lung:l,larg:w,alt:h}=m,g=new T.BoxGeometry(l*.98,h,w*.98,a,b,d),p=g.attributes.position,sq=tipo!=='cuscino',e=tipo==='quadro'||tipo==='blocco'?16:sq?9:3.2;
-  for(let i=0;i<p.count;i++){const u=p.getX(i)/(l*.49),v=p.getZ(i)/(w*.49),y=p.getY(i)/(h/2),go=(1-Math.pow(Math.abs(u),tipo==='blocco'||e>3.2&&tipo!=='soffietti'&&u<0?40:e)*.86)*(tipo==='doypack'?1-.62*Math.pow((u+1)/2,1.6):1)*(1-Math.pow(Math.abs(v),e)*(sq?.25:.8));p.setY(i,y>0?y*h/2*go:y*h/2*Math.pow(go,.35));p.setX(i,p.getX(i)*(1-.05*v*v*(sq?0:1)))}
+  for(let i=0;i<p.count;i++){const u=p.getX(i)/(l*.49),v=p.getZ(i)/(w*.49),y=p.getY(i)/(h/2),go=(1-Math.pow(Math.abs(u),tipo==='blocco'||e>3.2&&tipo!=='soffietti'&&u<0?40:e)*.86)*(tipo==='doypack'?1-.62*Math.pow(Math.max(0,(u+1)/2),1.6):1)*(1-Math.pow(Math.abs(v),e)*(sq?.25:.8));p.setY(i,y>0?y*h/2*go:y*h/2*Math.pow(go,.35));p.setX(i,p.getX(i)*(1-.05*v*v*(sq?0:1)))}
   g.computeVertexNormals();return g}
 let sacco={},collo={}; // il sacco, e quello che va sul pallet: lo stesso sacco, un fardello o una scatola
 const stileSacco=S=>['sbs2000','sbs1200'].includes(S.m.riempi)&&S.st.riempi==='nuova'?'blocco':S.o.sacco;
