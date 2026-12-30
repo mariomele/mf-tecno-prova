@@ -20,32 +20,6 @@ main{max-width:1360px;margin:auto;padding:48px 20px 56px}
 .briciole li+li::before{content:"/";margin-right:6px;color:var(--grigio)}.briciole [aria-current]{color:var(--grigio)}
 .eroe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px}
 .scheda{position:relative;aspect-ratio:1;background:var(--bianco);border-radius:30px;overflow:hidden}
-.vista{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
-.vista.attiva{opacity:1;visibility:visible;transition:opacity .5s ease}
-.foto{padding:48px}.reale{object-fit:cover}
-/* in alto nel riquadro: sotto finirebbero fuori schermo sui portatili */
-.scelta{position:absolute;z-index:1;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:var(--bianco);border-radius:18px;box-shadow:0 4px 18px rgb(20 40 80/.16)}
-.scelta button{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 15px 4px 5px;border:0;border-radius:13px;background:none;color:var(--blu);font:700 15px/1 var(--font);cursor:pointer}
-.scelta button:hover{background:#eaf0f8}.scelta button[aria-pressed=true]{background:var(--blu);color:var(--bianco)}
-.scelta img{width:46px;height:36px;border-radius:9px;object-fit:cover;background:var(--bianco)}
-.pausa{position:absolute;z-index:1;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bianco);color:var(--blu);box-shadow:0 4px 18px rgb(20 40 80/.16);cursor:pointer}
-.pausa[hidden]{display:none}.pausa svg{display:block;margin:auto}
-[data-v="3d"]{cursor:pointer}
-.scheda{container-type:inline-size;touch-action:pan-y pinch-zoom}
-.prova{position:absolute;z-index:1;left:18px;bottom:18px;min-height:48px;padding:0 22px;border:0;border-radius:40px;background:var(--blu);color:var(--bianco);font:700 17px/1 var(--font);box-shadow:0 4px 18px rgb(20 40 80/.22);cursor:pointer}
-.prova:hover{background:#1c3765}
-.ar{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:40px;background:var(--bianco);color:var(--blu);font:700 16px/1 var(--font);box-shadow:0 4px 18px rgb(20 40 80/.16);cursor:pointer}.ar:hover{background:#eaf0f8}.ar .lungo{display:none}
-#ar-codice{width:min(400px,calc(100vw - 32px));padding:32px;border:0;border-radius:30px;color:var(--testo);text-align:center}#ar-codice::backdrop{background:rgb(15 42 82/.6)}#ar-codice h2{margin:0 0 16px;color:var(--blu);font-size:26px;line-height:1.2}#ar-codice svg{display:block;width:220px;margin:0 auto 16px}#ar-codice p{margin:0 0 12px;line-height:1.5}#ar-codice .nota{color:var(--grigio);font-size:14px}#ar-codice button{min-height:44px;margin-top:8px;padding:0 28px;border:0;border-radius:40px;background:var(--blu);color:var(--bianco);font:700 16px/1 var(--font);cursor:pointer}
-/* aperta: il riquadro prende tutta la larghezza e il testo gli scivola sotto (il passaggio lo anima il browser) */
-.scheda{view-transition-name:scheda}.info{view-transition-name:info}
-.aperta .scheda{aspect-ratio:auto;height:min(780px,calc(100dvh - 48px));min-height:560px}
-.aperta.eroe{grid-template-columns:minmax(0,1fr);gap:40px}.aperta .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.aperta .info>*{grid-column:1}.aperta .info>.testo{grid-column:2;grid-row:1/3}.aperta .info>.punti{grid-column:2;margin-top:24px}.aperta .info>.azioni{grid-row:3}
-.aperta .scelta,.aperta .prova,.aperta .ar,.aperta .pausa{display:none}
-.dalvivo{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;transition:opacity .6s}.dalvivo.pronta{opacity:1;visibility:visible}
-.chiudi{position:absolute;z-index:2;top:18px;right:18px;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--bianco);color:var(--blu);box-shadow:0 2px 12px rgb(20 40 80/.16);cursor:pointer}.aperta .chiudi{display:grid}.aperta .dalvivo{pointer-events:auto}.chiudi:hover{background:#eaf0f8}
-::view-transition-group(*){animation-duration:.75s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
-::view-transition-group(scheda){overflow:clip;border-radius:30px;background:#fff;z-index:1}
-::view-transition-old(scheda),::view-transition-new(scheda){width:100%;height:100%;object-fit:contain}
 .tipo{margin:10px 0 6px;color:var(--blu);font-weight:700;font-size:15px}
 h1{margin:0 0 44px;color:var(--blu);font-size:48px;line-height:1.15}
 .info p strong{color:var(--blu)}.info p{margin:0}
@@ -53,15 +27,11 @@ h1{margin:0 0 44px;color:var(--blu);font-size:48px;line-height:1.15}
 .punti li{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .azioni{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;font-weight:700;font-size:19px;color:var(--blu)}
 .azioni .pieno{background:var(--blu);color:var(--bianco);border-radius:40px;padding:14px 38px}
-/* sui portatili il fondo del riquadro è fuori schermo: il pulsante sta in alto accanto ai tasti */
-@container(max-width:319px){.ar svg{display:none}.ar{padding:0 16px!important}.scelta img{display:none}.scelta button{padding:4px 14px!important}}
-@container(max-width:509.98px){.prova{left:12px;bottom:12px}.ar{left:152px;bottom:12px}}
-@container(min-width:510px){.scelta{left:18px;transform:none}.prova{bottom:auto;left:auto;right:18px;top:21px}.ar{right:18px;top:79px}.ar .lungo{display:inline}.ar .corto{display:none}}
 @media(max-width:1100px){.menu a:not(.tasto):not(.marchio),.sopra{display:none}}
-@media(max-width:860px){header{padding:4px 20px 0}main{padding-top:28px}.briciole{margin-bottom:24px}.eroe{grid-template-columns:minmax(0,1fr);gap:28px}h1{font-size:38px;margin-bottom:22px}.foto{padding:24px}.menu .tasto{font-size:14px;padding:9px 14px}.menu{gap:16px;padding-top:12px}.menu img{width:130px}.scelta{top:10px}.scelta button{padding-right:11px;gap:7px}.scelta img{width:36px}.pausa{right:12px;bottom:14px}.aperta .info{display:block}.aperta .scheda{height:calc(100dvh - 24px)}}
-@media(prefers-reduced-motion:reduce){.vista,.vista.attiva{transition:none}}
-#filmato{background:#000}#filmato{cursor:pointer}#filmato iframe{pointer-events:none;position:absolute;top:0;left:50%;width:177.78%;height:100%;border:0;transform:translateX(-50%)}
-#guarda{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:var(--blu);cursor:pointer;transition:opacity .3s,visibility 0s .3s}#guarda img{width:100%;height:100%;object-fit:cover}#guarda svg{position:absolute;inset:0;margin:auto}#guarda.via{opacity:0;visibility:hidden}
+@media(max-width:860px){header{padding:4px 20px 0}main{padding-top:28px}.briciole{margin-bottom:24px}.eroe{grid-template-columns:minmax(0,1fr);gap:28px}h1{font-size:38px;margin-bottom:22px}.menu .tasto{font-size:14px;padding:9px 14px}.menu{gap:16px;padding-top:12px}.menu img{width:130px}}
+.scheda img{width:100%;height:100%;padding:48px;object-fit:contain}
+.eroe.mfp-larga{gap:40px}.confronta{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;color:var(--blu);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:861px){.mfp-larga .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.mfp-larga .info>*{grid-column:1}.mfp-larga .info>.testo{grid-column:2;grid-row:1/3}.mfp-larga .info>.punti{grid-column:2;margin-top:24px}.mfp-larga .info>.azioni{grid-row:3}}
 .menu .qui{text-decoration:underline;text-decoration-color:var(--celeste);text-decoration-thickness:3px;text-underline-offset:8px}
 @media(max-width:1200px){.menu a:not(.tasto):not(.marchio),.sopra{display:none}}
 @media(max-width:860px){header{padding:4px 20px 0}.menu{gap:16px;padding-top:12px}.menu .tasto{font-size:14px;padding:9px 14px}.menu img{width:130px}}
@@ -80,22 +50,8 @@ h1{margin:0 0 44px;color:var(--blu);font-size:48px;line-height:1.15}
 </header>
 <main>
 <ol class="briciole"><li><a href="indice.html">Home</a></li><li><a href="indice.html">Macchinari</a></li><li><a href="indice.html#pallettizzatori">Pallettizzatori</a></li><li aria-current="page">IRB 460</li></ol>
-<section class="eroe" id="eroe">
-<div class="scheda" id="scheda" role="group" aria-label="Immagini della macchina">
-<img class="vista foto" data-v="foto" src="img/irb.webp" alt="IRB 460, foto della macchina">
-<img class="vista attiva" data-v="3d" src="img/irb-3d.jpg" alt="Modello 3D IRB 460 al lavoro">
-<div class="vista reale" data-v="video" id="filmato"><button type="button" id="guarda" aria-label="Guarda il video IRB 460, si apre da YouTube"><img src="img/irb-video.jpg" alt=""><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#fff"/><path d="M30 23v30l24-15z" fill="currentColor"/></svg></button></div>
-<div class="scelta" role="group" aria-label="Cosa mostrare">
-<button type="button" data-a="3d" aria-pressed="true"><img src="img/irb-3d.jpg" alt="">3D</button>
-<button type="button" data-a="video" aria-pressed="false"><img src="img/irb-video.jpg" alt="">Video</button>
-<button type="button" data-a="foto" aria-pressed="false"><img src="img/irb.webp" alt="">Foto</button>
-</div>
-<button type="button" class="prova" id="prova">Prova ora</button>
-<button type="button" class="ar" id="ar" data-file="MF-TECNO-IRB-460" data-spazio="8,5 × 4,5" aria-label="Guardala nel tuo capannone in AR"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.5l5 2.8v5.4l-5 2.8-5-2.8V8.300zM6 8.300l5 2.800 5-2.800M11 11.100v5.400M1.500 5.500v-4h4M20.500 5.500v-4h-4M1.500 16.500v4h4M20.500 16.500v4h-4"/></svg><span class="corto">AR</span><span class="lungo">Nel tuo capannone</span></button>
-<button type="button" class="pausa" id="pausa" hidden></button>
-<iframe class="dalvivo" id="dalvivo" title="IRB 460 in 3D da girare e regolare" tabindex="-1"></iframe>
-<button type="button" class="chiudi" id="chiudi" aria-label="Chiudi la prova" title="Chiudi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-</div>
+<section class="eroe" data-mf-griglia>
+<div class="scheda" data-mf-prova="pallettizzatore-irb-460"><img src="img/irb.webp" alt="IRB 460, foto della macchina"></div>
 <div class="info">
 <p class="tipo">Pallettizzatore antropomorfo</p>
 <h1>IRB 460</h1>
@@ -107,6 +63,5 @@ h1{margin:0 0 44px;color:var(--blu);font-size:48px;line-height:1.15}
 <nav class="vicine" aria-label="Altre macchine"><a href="mockup-p700.html"><img src="img/p700-3d.jpg" alt="" loading="lazy"><span>Precedente<b>MF PCA 700 TWIN</b></span></a><a href="mockup-prc.html"><img src="img/prc-3d.jpg" alt="" loading="lazy"><span>Successiva<b>MF PRC 1000 – 6 colonne</b></span></a></nav>
 </main>
 <footer class="piede"><div><a href="indice.html"><img src="../pca-smart/source/logo-esteso.svg" alt="MF TECNO, tutte le macchine" width="150"></a><p>Via del Lavoro, 9<br>06083 Bastia Umbra (PG)</p><p><a href="tel:+390758043623">+39 075 8043623</a><br><a href="mailto:info@mftecno.com">info@mftecno.com</a></p></div></footer>
-<script src="js/af07840a.js"></script>
-<script src="ar/ar.js"></script>
+<script type="module" src="pagina.js"></script>
 </body></html>
