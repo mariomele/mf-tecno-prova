@@ -219,7 +219,7 @@ function combinazioni(S){
   let r=[{...S.m}];for(const f of fasi(S)){if(S.st[f]!=='nuova')continue;const n=[];for(const m of r)for(const k of DI(f)){const T={...S,m:{...m,[f]:k}};if(!no(T,k)&&!lenta(T,k))n.push(T.m)}r=n}
   return r}
 // la linea che nasce da una macchina scelta nell'elenco
-function intorno(S,k){const col=S.col;S=attorno(S,k);S.col=col;return S}
+function intorno(S,k){const col=S.col;S=attorno(S,k);S.col=col;if(MACCHINE[k].f==='riempi')S.o.sacco=forme(k)[0];return S}
 function attorno(S,k){
   const f=MACCHINE[k].f;for(const p of Object.keys(PRODOTTI).sort((a,b)=>PRODOTTI[b].m.includes(k)*(9-PRODOTTI[b].m.indexOf(k))-PRODOTTI[a].m.includes(k)*(9-PRODOTTI[a].m.indexOf(k)))){
     if(f==='raggruppa'&&PRODOTTI[p].kg>=5)continue;prodotto(S,p);if(k==='bundlev')S.o.sacco='quadro';
