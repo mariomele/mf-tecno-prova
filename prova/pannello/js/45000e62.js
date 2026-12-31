@@ -10,7 +10,7 @@ const MACCHINE={
   mf58:{nome:'MF 58',max:1200,parti:900,az:.72,el:.16,taglia:[.9,1.6],prod:['terriccio','mangime','sementi','inerti'],com:['sacco','dosa','aperta','giostra','maniglia'],via:['FFS Formatrice Tubolare','arriva a 1.800 sacchi all’ora','ffs-formatrice-tubolare']},
   tube:{nome:'FFS Formatrice Tubolare',max:1800,parti:1400,az:.45,el:.2,taglia:[.9,1.6],prod:['pellet','farina','mangime','plastica'],com:['sacco','dosa','aperta']},
   uni1200:{nome:'Universal 1200',max:1150,parti:900,az:.42,el:.24,taglia:[.9,1.6],prod:['sementi','mangime','zucchero','riso'],com:['sacco','chiude','dosa','aperta','maniglia'],via:['IABA 600 D','arriva a 1.500 sacchi all’ora','insaccatrice-automatica-iaba-600-d']},
-  cube:{nome:'Cartonatrice MF CUBE',max:720,parti:480,az:.42,el:.3,taglia:[1.3,1.3],prod:['riso','zucchero','farina','caffe'],com:['pezzi','sigilla','aperta'],via:['WRAP AROUND','arriva a 1.200 scatole all’ora','cartonatrice-wrap-around']},
+  cube:{nome:'Cartonatrice MF CUBE',max:720,parti:480,az:.42,el:.3,taglia:[1.3,1.3],prod:['riso','zucchero','farina','caffe'],com:["piantac", 'pezzi','sigilla','aperta'],via:['WRAP AROUND','arriva a 1.200 scatole all’ora','cartonatrice-wrap-around']},
   smart:{nome:'MF PCA SMART',max:500,parti:400,az:.5,el:.3,taglia:[.8,1.6],prod:['pellet','sementi','mangime','plastica'],com:['testa','epal','schema','inter']},   // le due SMART hanno il loro pannello: qui servono solo ai confronti
   pro:{nome:'MF PCA SMART PRO',max:800,parti:600,az:.5,el:.3,taglia:[.8,1.6],prod:['pellet','sementi','mangime','plastica'],com:['testa','epal','schema','inter']},
   p700:{nome:'MF PCA 700 TWIN',max:700,parti:550,az:.5,el:.3,taglia:[.8,2.6],prod:['pellet','sementi','mangime','plastica'],com:['twin','testa','epal','schema','inter'],via:['PRC 1000','arriva a 1.200 cicli all’ora','pallettizzatore-6-colonne-mf-prc-1000']},
@@ -24,16 +24,16 @@ const MACCHINE={
   mf52v:{nome:"MF 52 VACUUM",max:1200,parti:900,az:0.72,el:0.16,taglia:[0.9, 1.6],prod:["caffe", "riso", "frutta", "crocchette"],com:["dosa", "aperta"],piccoli:1},
   mf60:{nome:"MF 60",max:1200,parti:900,az:0.72,el:0.16,taglia:[0.9, 1.6],prod:["mangime", "sementi", "plastica", "crocchette"],com:["sacco", "dosa", "aperta", "maniglia"],via:["FFS Formatrice Tubolare", "arriva a 1.800 sacchi all’ora", 'ffs-formatrice-tubolare']},
   mf60v:{nome:"MF 60 VACUUM",max:100,parti:70,az:0.72,el:0.16,taglia:[0.9, 1.6],prod:["crocchette", "riso", "sementi", "caffe"],com:["sacco", "dosa", "aperta"]},
-  flow:{nome:"Flowpack",max:7200,parti:4000,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["forno"],com:["sacco", "bobina"],piccoli:1},
+  flow:{nome:"Flowpack",max:7200,parti:4000,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["forno"],com:["aperta", "sacco", "bobina"],piccoli:1},
   pouch1000:{nome:"MF POUCH 1000",max:1200,parti:900,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["frutta", "crocchette"],com:["sacco", "dosa", "zip", "aperta"],piccoli:1,via:["MF POUCH 3000", "arriva a 3.000 buste all’ora", 'insaccatrice-automatica-mf-pouch-3000']},
   pouch3000:{nome:"MF POUCH 3000",max:3000,parti:2000,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["frutta", "crocchette"],com:["sacco", "dosa", "zip", "aperta"],piccoli:1},
-  flexi:{nome:"MF POUCH 3000 FLEXI",kg:1,max:2400,parti:1600,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["crocchette", "frutta", "forno"],com:["sacco", "dosa", "zip", "aperta"],piccoli:1,via:["MF POUCH 3000", "arriva a 3.000 buste all’ora", 'insaccatrice-automatica-mf-pouch-3000']},
+  flexi:{nome:"MF POUCH 3000 FLEXI",kg:1,max:2400,parti:1600,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["crocchette", "frutta", "forno"],com:["pianta", "sacco", "dosa", "zip", "aperta"],piccoli:1,via:["MF POUCH 3000", "arriva a 3.000 buste all’ora", 'insaccatrice-automatica-mf-pouch-3000']},
   sbs2000:{nome:"SBS 2000",max:2000,parti:1400,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["farina", "zucchero"],com:["sacco", "dosa", "aperta"],piccoli:1},
   sbs1200:{nome:"SBS 1200",max:1200,parti:900,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["lettiera"],com:["dosa", "maniglia", "aperta"]},
   iaba600:{nome:"IABA 600",kg:15,max:600,parti:450,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["sementi", "farina", "riso", "zucchero"],com:["sacco", "chiude", "dosa", "aperta"],via:["IABA 600 D", "arriva a 1.500 sacchi all’ora", 'insaccatrice-automatica-iaba-600-d']},
-  iaba800:{nome:"IABA 800 S",max:800,parti:600,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["sementi", "mangime", "riso", "zucchero"],com:["sacco", "chiude", "dosa", "aperta"],via:["IABA 1000", "arriva a 1.000 sacchi all’ora", 'insaccatrice-automatica-iaba-1000']},
+  iaba800:{nome:"IABA 800 S",max:800,parti:600,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["sementi", "mangime", "riso", "zucchero"],com:["pianta", "sacco", "chiude", "dosa", "aperta"],via:["IABA 1000", "arriva a 1.000 sacchi all’ora", 'insaccatrice-automatica-iaba-1000']},
   iaba1000:{nome:"IABA 1000",max:1000,parti:750,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["mangime", "sementi", "riso", "zucchero"],com:["pianta", "sacco", "chiude", "dosa", "aperta"],via:["IABA 600 D", "arriva a 1.500 sacchi all’ora", 'insaccatrice-automatica-iaba-600-d']},
-  iaba600d:{nome:"IABA 600 D",max:1500,parti:1100,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["mangime", "sementi", "farina", "riso"],com:["sacco", "chiude", "dosa", "aperta"]},
+  iaba600d:{nome:"IABA 600 D",max:1500,parti:1100,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["mangime", "sementi", "farina", "riso"],com:["pianta", "sacco", "chiude", "dosa", "aperta"]},
   bundleh:{nome:"Fardellatrice Orizzontale",max:600,parti:400,az:0.42,el:0.3,taglia:[1.3, 1.3],prod:["crocchette", "farina", "zucchero", "lettiera"],com:["pezzi", "aperta"]},
   bundlev:{nome:"Fardellatrice Verticale",max:600,parti:400,az:0.42,el:0.3,taglia:[1.3, 1.3],prod:["farina", "zucchero", "caffe", "crocchette"],com:["pezzi", "aperta"]},
   wrap:{nome:"WRAP AROUND",max:1200,parti:800,az:0.42,el:0.3,taglia:[1.3, 1.3],prod:["zucchero", "riso", "farina", "caffe"],com:["cartone", "pezzi", "aperta"]},
@@ -62,8 +62,8 @@ THREE.ShaderChunk.dithering_fragment+=`
 const piani=[new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THREE.Vector3(-1,0,0),0)],visti=new WeakSet
 function taglia(o){o.traverse(c=>{if(!c.material||visti.has(c))return;visti.add(c);for(const m of[].concat(c.material)){m.clippingPlanes=piani;m.clipShadows=true;if(m.map&&c.userData.sacco)m.side=THREE.DoubleSide}})}
 const SUO=R.COMANDI[K].some(c=>c[0]==='prot')
-let dentro=0;const CICLO={tube:{az:.42,el:.2,d:2.7,loc:[-1.05,1.12,0]},iaba1000:{az:.3,el:.16,d:4.6,loc:[-2.5,1.45,0]}}[K]   // «Guarda dentro» porta davanti a saldatura, taglio e riempimento
-function rifai(){if(CICLO&&dentro!==+S.o.aperta){dentro=+S.o.aperta;firma=''}if(K==='iaba1000')A.az=S.o.pianta==='linea'?.42:2.2   // ad angolo si guarda dall'angolo interno, come nella foto
+let dentro=0;const CICLO={tube:{az:.42,el:.2,d:2.7,loc:[-1.05,1.12,0]},iaba1000:{az:.3,el:.16,d:4.6,loc:[-2.5,1.45,0]}}[K]||R.MIE[K]?.ciclo   // «Guarda dentro» porta davanti a saldatura, taglio e riempimento
+function rifai(){if(CICLO&&dentro!==+S.o.aperta){dentro=+S.o.aperta;firma=''}Object.assign(A,R.MIE[K]?.vista?.(S));if(K==='iaba1000')A.az=S.o.pianta==='linea'?.42:2.2   // ad angolo si guarda dall'angolo interno, come nella foto
   for(const f of R.FASI)S.st[f]=f===FAM?'nuova':'ho';if(COLLI)S.st.raggruppa='nuova';const per=R.collo(S).per;if(FAM!=='impila')S.m.impila='irb';R.disponi(S,'dritta');S.q=FAM==='avvolgi'?R.carico(S).tot*q*per:q*(FAM==='riempi'?1:per)
   D.linea(S,{guarda:null});const L=D.L,G=L.G[FAM],P=L.p.posti[FAM],a=L.p.aree[FAM]
   X=[a[0]-A.taglia[0],a[2]+A.taglia[1]];piani[0].constant=-X[0];piani[1].constant=X[1]
@@ -93,7 +93,7 @@ function primoPiano(){const L=D.L,b=L.box,v=new THREE.Vector3;if(COLLI){(FAM==='
 // sulle macchine lente può non esserci niente in vista: il sacco più vicino si porta all'uscita
 function accosta(si){vicino=si;if(si&&!COLLI){const x=D.L.box.x1,n=(FAM==='riempi'?D.L.fl[0]:D.L.ult).n,o=n.slice().sort((p,q)=>Math.abs(p.g.position.x-x)-Math.abs(q.g.position.x-x))[0],m=o&&x+.1-o.g.position.x;if(o&&Math.abs(m)>.6){o.s=Math.max(0,o.s+m);o.g.visible=true;o.g.userData.via=0;SCENA.prova1(1e-6)}}
   $$('vista').querySelector('[data-vicino]').setAttribute('aria-pressed',si);casa()}
-function casa(){Object.assign(mira,PARTENZA);if(vicino&&!chiusa()){Object.assign(mira,primoPiano());return}if(CICLO&&dentro&&!chiusa()){const w=D.L.st[FAM].localToWorld(new THREE.Vector3(...CICLO.loc));Object.assign(mira,CICLO,{x:w.x,y:w.y,z:w.z});return}if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
+function casa(){Object.assign(mira,PARTENZA);if(vicino&&!(CICLO&&FAM==='avvolgi')&&!chiusa()){Object.assign(mira,primoPiano());return}if(CICLO&&(dentro||vicino)&&!chiusa()){const w=D.L.st[FAM].localToWorld(new THREE.Vector3(...CICLO.loc));Object.assign(mira,CICLO,{x:w.x,y:w.y,z:w.z});return}if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
 // la distanza che tiene la macchina intera per tutto l'arco
 function inquadra(W,H){
   const b=D.L.box,c=new THREE.PerspectiveCamera(32,W/H,.1,220),v=new THREE.Vector3,fx=(X[0]+X[1])/2,fz=(b.z0+b.z1)/2,alto=D.alto(),P=[];for(const x of[X[0]+.6,X[1]-.7])for(const y of[0,.95])for(const z of[b.z0+.5,b.z1-.5])P.push([x,y,z]);for(const x of[b.x0+.2,b.x1-.2])for(const z of[b.z0+.4,b.z1-.4])P.push([x,alto,z])

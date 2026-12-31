@@ -68,14 +68,14 @@ const COMANDI={
   dr:[['netto','Pesata',[[1,'Peso netto'],[0,'Peso lordo']]],['chiude','Chiusura',CHIUDE[2]],SACCO('cuscino','soffietti')],
   mf50:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio','doypack'),APERTA],mf52:[SPEEDY,DOSA,SACCO('cuscino','soffietti','quattro','quadro','doppio','doypack'),APERTA],mf52v:[['campana','Campane del vuoto',[[1,'Una'],[2,'Due']]],DOSA,SACCO('quadro'),APERTA],
   mf54:[DOSA,SACCO('cuscino','soffietti','quattro','quadro','doypack'),MANIGLIA,APERTA],mf58:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),['giostra','Carosello cambio formato',SI],MANIGLIA,APERTA],mf60:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),MANIGLIA,APERTA],mf60v:[DOSA,SACCO('quadro','quattro'),APERTA],tube:[DOSA,SACCO('cuscino','soffietti'),APERTA],
-  flow:[SACCO('cuscino','soffietti'),['bobina','Bobina del film',[['alto','Dall’alto'],['basso','Dal basso']]]],
-  pouch1000:[DOSA,SACCO('doypack','totani','soffietti','quadro'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],sbs2000:[DOSA,SACCO('doppio','quadro','soffietti'),APERTA],sbs1200:[DOSA,SACCO('doppio','soffietti'),MANIGLIA,APERTA],
-  iaba600:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,MANIGLIA,APERTA],iaba800:BOCCA,iaba1000:[DOSA,SACCO('cuscino','soffietti','quadro'),CHIUDE,['pianta','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],MANIGLIA,APERTA],uni1200:BOCCA,iaba600d:BOCCA,
-  bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Wrap'],['vassoio','Vassoio'],['coperchio','Vassoio con coperchio'],['plateau','Plateau']]],APERTA],
+  flow:[SACCO('cuscino','soffietti'),APERTA,['bobina','Bobina del film',[['alto','Dall’alto'],['basso','Dal basso']]]],
+  pouch1000:[DOSA,SACCO('doypack','totani','soffietti','quadro'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),['pianta','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],ZIP,APERTA],sbs2000:[DOSA,SACCO('doppio','quadro','soffietti'),APERTA],sbs1200:[DOSA,SACCO('doppio','soffietti'),MANIGLIA,APERTA],
+  iaba600:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,MANIGLIA,APERTA],iaba800:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,['pianta','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],MANIGLIA,APERTA],iaba1000:[DOSA,SACCO('cuscino','soffietti','quadro'),CHIUDE,['pianta','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],MANIGLIA,APERTA],uni1200:BOCCA,iaba600d:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,['pianta','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],MANIGLIA,APERTA],
+  bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['piantac','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Wrap'],['vassoio','Vassoio'],['coperchio','Vassoio con coperchio'],['plateau','Plateau']]],APERTA],
   smart:[TESTA,PALL,MAG,STRATI,INTER,PROT],pro:[TESTA,PALL,MAG,STRATI,INTER,PROT],p700:[['twin','Versione',[[0,'Un pallet'],[1,'Twin, due pallet']]],TESTA,PALL,MAG,INTER,PROT],irb:[TESTA,PALL,MAG,INTER,PROT],
   prc:[PALL,STRATI,INTER,PROT],psm:[PALL,INTER,PROT],
   spw:[GIRI,PREM,['rampa','Rampa per transpallet',SI]],wrap35:[GIRI,PREM,TOP,PROT],wrap60:[GIRI,PREM,TOP,PROT]};
-const OPZIONI={sacco:'cuscino',maniglia:0,giostra:0,aperta:0,netto:1,chiude:'cuce',dosa:'netto',pianta:'angolo',speedy:1,campana:2,zip:0,bobina:'alto',pezzi:10,sigilla:'nastro',cartone:'cassa',testa:'forche',epal:1,mag:1,falda:0,inter:0,prot:0,twin:0,giri:12,premi:0,top:0,rampa:0,schema:8,strati:0,alto:0,sup1:'nastro',sup2:'nastro'};
+const OPZIONI={sacco:'cuscino',maniglia:0,giostra:0,aperta:0,netto:1,chiude:'cuce',dosa:'netto',pianta:'angolo',piantac:'angolo',speedy:1,campana:2,zip:0,bobina:'alto',pezzi:10,sigilla:'nastro',cartone:'cassa',testa:'forche',epal:1,mag:1,falda:0,inter:0,prot:0,twin:0,giri:12,premi:0,top:0,rampa:0,schema:8,strati:0,alto:0,sup1:'nastro',sup2:'nastro'};
 const VALORI={schema:[8,1,0,2,3],sup1:['nastro','rulli'],sup2:['nastro','rulli']};for(const k in COMANDI)for(const [o,,v] of COMANDI[k])VALORI[o]=[...new Set([...(VALORI[o]||[]),...v.map(x=>x[0])])];
 // pezzi di collegamento: lunghezza in metri. Per i pallet il dritto è 1,5 m e la curva è una tavola girevole
 const TRATTI={n:['Dritto',1],s:['Curva a sinistra',1.26],d:['Curva a destra',1.26],p:['Nastro pressa',1.2],a:['Rulliera di assestamento',1.2],c:['Controllo peso',1.2],m:['Metal detector',1.2]},RC=.8,MAXP=8;
@@ -241,7 +241,9 @@ function proposte(S,f){
   const v=meglio(va,ritmo);if(ritmo(v)>ritmo(c))l.push([v,'Più veloce']);
   const p=meglio(buone,k=>-terra(k));if(terra(p)<terra(c)*.95&&p!==v)l.push([p,'Più compatta']);
   return l}
-function posa(S,f){
+const MIE={};   // MIE[macchina]={posa(S,q),vista(S),ciclo}: i modelli in nuove/ correggono qui ingombro, punto di vista e primo piano
+function posa(S,f){const m=S.st[f]!=='mano'&&MIE[S.m[f]],q=posa0(S,f);return m&&m.posa?m.posa(S,q):q}
+function posa0(S,f){
   const k=S.st[f]==='mano'?'mano':S.m[f],R=rulli(S),mag=magazzino(S),P2=PALLET[S.o.epal].P/1000-.8,A=PASSO[k==='iaba1000'&&S.o.pianta==='linea'?'iaba1000l':k];
   if(f==='riempi'){
     if(A){const so=A.s?1.55:0;return{h:A.s?A.s[2]+2.1:3.9,box:[A.x0-A.prima-.1,.95,A.z0||-Math.max(A.w+.75,so),A.z1||Math.max(A.w+.55,A.s?1.35:0)],esce:[[-.3,A.y,0],[.95,.8,0]]}}
@@ -274,7 +276,7 @@ function percorso(da,pz,ex,pal,coda){
   if(coda+(ex[g]||0)>.01)va('n',coda+(ex[g]||0),1);return{tr,pt,an,fine:[x,z,a]}}
 const quoto={};
 function pianta(S){
-  const key=JSON.stringify([S.st,S.m,S.tr,S.kg<5,S.o.epal,S.o.twin,S.o.mag,S.o.falda,S.o.rampa,S.o.pianta,S.o.sup1,S.o.sup2]);if(quoto[key])return quoto[key];
+  const key=JSON.stringify([S.st,S.m,S.tr,S.kg<5,S.o.epal,S.o.twin,S.o.mag,S.o.falda,S.o.rampa,S.o.top,S.o.pianta,S.o.piantac,S.o.sup1,S.o.sup2]);if(quoto[key])return quoto[key];
   const F=fasi(S),g={};for(const f of F)g[f]=posa(S,f);const R=rulli(S),posti={riempi:[0,0,0]},link={},urti=[],mac=[{f:'riempi',p:posti.riempi,b:g.riempi.box}],vecchi=[];
   F.slice(1).forEach((f,i)=>{
     const pr=F[i],pal=f==='avvolgi',G=g[f],b=G.box,Pp=posti[pr],e=pal?[Math.max(g.impila.box[1],S.o.twin&&S.m.impila==='p700'&&S.st.impila!=='mano'?2:0),0,g.impila.pal[0][1]]:g[pr].esce[g[pr].esce.length-1];
@@ -331,6 +333,6 @@ function leggi(t){
   if(S.forma==='tua'){const q=(p.get('t')||'').split('.');TR.forEach((f,i)=>{if(new RegExp(`^[${f==='avvolgi'?'nsd':'nsdpacm'}]{0,${MAXP}}$`).test(q[i]||''))S.tr[f]=q[i]||''})}else disponi(S,S.forma)
   for(const c of (p.get('o')||'').split('~')){const [k,v]=c.split('.');if(k==='strati'||k==='alto')S.o[k]=Math.max(0,Math.min(k==='alto'?ALTO:30,Math.round(+v)||0));else if(Object.hasOwn(VALORI,k)&&k in OPZIONI)S.o[k]=VALORI[k].find(x=>String(x)===v)??OPZIONI[k]}
   const mis=(p.get('d')||'').split('x').map(Number);if(mis.length>1&&mis[0]&&!provaMisure(S,...mis))[S.lar,S.lun,S.spe=0]=mis;S.note=(p.get('x')||'').slice(0,600);S.ipotesi=(p.get('h')||'').split('|').filter(v=>['sacco','quantità','persone'].includes(v));if(!p.get('g')&&!S.ipotesi.includes('persone'))S.ipotesi.push('persone');FASI.forEach((f,i)=>{const g=/^([hm])([1-9])$/.exec((p.get('g')||'').split('.')[i]||'');if(g){S.oggi[f]=g[1]==='h'?'ho':'mano';S.gente[f]=+g[2]}else if(S.st[f]!=='nuova')S.oggi[f]=S.st[f]});S.ore=Math.max(1,Math.min(24,Math.round(+p.get('r'))||8));S.fa=+p.get('y')>0?ritmoOk(+p.get('y')):0;sistema(S);if(pianta(S).urti.length)disponi(S,'dritta');return S}
-const REGOLE={MF,PRODOTTI,MACCHINE,COMANDI,FASI,FAM,fasi,DI,PESI,FARE,FORME,TRATTI,COLL,TR,MAXP,RC,PASSO,STATI,OPZIONI,nuovo,copia,disponi,misure,misureDi,provaMisure,provaAlto,PALLETTI:PALL[2],collo,colloDi,carico,maxDi,doppia,rulli,magazzino,forme,kgn,no,lenta,uso,regge,chiesto,pesiOk,pezziOk,pesa,consiglia,componi,sistema,prodotto,corsa,ritmoOk,tetto,avvisi,ritmo,numeri,combinazioni,intorno,proposte,posa,pianta,aggiungi,pezzi,nel,area,tocca,comandi,nomeDi,riepilogo,comeOggi,squadra,marchio,A_TESTA,fatica,capienza,prossima,adegua,resta,suMisura,perche,varianti,cosa,scrivi,leggi,it};
+const REGOLE={MIE,MF,PRODOTTI,MACCHINE,COMANDI,FASI,FAM,fasi,DI,PESI,FARE,FORME,TRATTI,COLL,TR,MAXP,RC,PASSO,STATI,OPZIONI,nuovo,copia,disponi,misure,misureDi,provaMisure,provaAlto,PALLETTI:PALL[2],collo,colloDi,carico,maxDi,doppia,rulli,magazzino,forme,kgn,no,lenta,uso,regge,chiesto,pesiOk,pezziOk,pesa,consiglia,componi,sistema,prodotto,corsa,ritmoOk,tetto,avvisi,ritmo,numeri,combinazioni,intorno,proposte,posa,pianta,aggiungi,pezzi,nel,area,tocca,comandi,nomeDi,riepilogo,comeOggi,squadra,marchio,A_TESTA,fatica,capienza,prossima,adegua,resta,suMisura,perche,varianti,cosa,scrivi,leggi,it};
 if(nodo)module.exports=REGOLE;else g.REGOLE=REGOLE;
 })(typeof window!=='undefined'?window:globalThis);

@@ -9,7 +9,7 @@
    "fermo": "img/mf50-video.jpg"
   },
   "ar": "MF-TECNO-MF-50",
-  "spazio": "5 × 4"
+  "spazio": "5,5 × 4"
  },
  "confezionatrice-verticale-mf-52": {
   "attiva": true,
@@ -21,7 +21,7 @@
    "fermo": "img/mf52-video.jpg"
   },
   "ar": "MF-TECNO-MF-52",
-  "spazio": "5 × 4"
+  "spazio": "6 × 4,5"
  },
  "confezionatrice-verticale-mf-52-vacuum": {
   "attiva": true,
@@ -33,7 +33,7 @@
    "fermo": "img/mf52v-video.jpg"
   },
   "ar": "MF-TECNO-MF-52-VACUUM",
-  "spazio": "7 × 4"
+  "spazio": "8 × 4,5"
  },
  "confezionatrice-verticale-mf-54": {
   "attiva": true,
@@ -57,7 +57,7 @@
    "fermo": "img/mf58-video.jpg"
   },
   "ar": "MF-TECNO-MF-58",
-  "spazio": "5,5 × 4,5"
+  "spazio": "6 × 4,5"
  },
  "confezionatrice-verticale-mf-60": {
   "attiva": true,
@@ -69,7 +69,7 @@
    "fermo": "img/mf60-video.jpg"
   },
   "ar": "MF-TECNO-MF-60",
-  "spazio": "6 × 4,5"
+  "spazio": "6,5 × 4,5"
  },
  "confezionatrice-verticale-mf-60-vacuum": {
   "attiva": true,
@@ -81,7 +81,7 @@
    "fermo": "img/mf60v-video.jpg"
   },
   "ar": "MF-TECNO-MF-60-VACUUM",
-  "spazio": "8,5 × 4,5"
+  "spazio": "9 × 4,5"
  },
  "ffs-formatrice-tubolare": {
   "attiva": true,
@@ -105,7 +105,7 @@
    "fermo": "img/flow-video.jpg"
   },
   "ar": "MF-TECNO-FLOWPACK",
-  "spazio": "7,5 × 2"
+  "spazio": "6,5 × 2"
  },
  "insaccatrice-automatica-mf-pouch-1000": {
   "attiva": true,
@@ -117,7 +117,7 @@
    "fermo": "img/pouch1000-video.jpg"
   },
   "ar": "MF-TECNO-POUCH-1000",
-  "spazio": "5,5 × 3,5"
+  "spazio": "6,5 × 3"
  },
  "insaccatrice-automatica-mf-pouch-3000": {
   "attiva": true,
@@ -129,7 +129,7 @@
    "fermo": "img/pouch3000-video.jpg"
   },
   "ar": "MF-TECNO-POUCH-3000",
-  "spazio": "9,5 × 3,5"
+  "spazio": "9,5 × 4"
  },
  "insaccatrice-automatica-mf-pouch-3000-flexi": {
   "attiva": true,
@@ -141,7 +141,7 @@
    "fermo": "img/flexi-video.jpg"
   },
   "ar": "MF-TECNO-POUCH-3000-FLEXI",
-  "spazio": "11,5 × 3,5"
+  "spazio": "9 × 9,5"
  },
  "insaccatrice-sbs-2000-sacchi-doppio-fondo-quadro": {
   "attiva": true,
@@ -153,7 +153,7 @@
    "fermo": "img/sbs2000-video.jpg"
   },
   "ar": "MF-TECNO-SBS-2000",
-  "spazio": "8 × 3,5"
+  "spazio": "8 × 3"
  },
  "sbs-1200": {
   "attiva": true,
@@ -165,7 +165,7 @@
    "fermo": "img/sbs1200-video.jpg"
   },
   "ar": "MF-TECNO-SBS-1200",
-  "spazio": "9,5 × 3,5"
+  "spazio": "8,5 × 4,5"
  },
  "insaccatrice-semiautomatica": {
   "attiva": true,
@@ -177,7 +177,7 @@
    "fermo": "img/dr-video.jpg"
   },
   "ar": "MF-TECNO-SERIE-DR",
-  "spazio": "6 × 2,5"
+  "spazio": "6,5 × 4"
  },
  "insaccatrice-automatica-iaba-600": {
   "attiva": true,
@@ -189,7 +189,7 @@
    "fermo": "img/iaba600-video.jpg"
   },
   "ar": "MF-TECNO-IABA-600",
-  "spazio": "8 × 4"
+  "spazio": "10,5 × 4"
  },
  "insaccatrice-automatica-iaba-800-s": {
   "attiva": true,
@@ -201,7 +201,7 @@
    "fermo": "img/iaba800-video.jpg"
   },
   "ar": "MF-TECNO-IABA-800-S",
-  "spazio": "9,5 × 4"
+  "spazio": "11,5 × 5,5"
  },
  "insaccatrice-automatica-iaba-1000": {
   "attiva": true,
@@ -225,7 +225,7 @@
    "fermo": "img/iaba600d-video.jpg"
   },
   "ar": "MF-TECNO-IABA-600-D",
-  "spazio": "10 × 4"
+  "spazio": "12,5 × 7"
  },
  "insaccatrice-automatica-universal-1200": {
   "attiva": true,
@@ -237,7 +237,7 @@
    "fermo": "img/uni1200-video.jpg"
   },
   "ar": "MF-TECNO-UNIVERSAL-1200",
-  "spazio": "10 × 4"
+  "spazio": "8,5 × 7,5"
  },
  "fardellatrice-mf-bundlee-h": {
   "attiva": true,
@@ -249,7 +249,7 @@
    "fermo": "img/bundleh-video.jpg"
   },
   "ar": "MF-TECNO-FARDELLATRICE-O",
-  "spazio": "9 × 3"
+  "spazio": "10,5 × 3,5"
  },
  "fardellatrice-mf-bundlee-v": {
   "attiva": true,
@@ -261,7 +261,7 @@
    "fermo": "img/bundlev-video.jpg"
   },
   "ar": "MF-TECNO-FARDELLATRICE-V",
-  "spazio": "9,5 × 3"
+  "spazio": "10,5 × 3"
  },
  "cartonatrice-mf-cube": {
   "attiva": true,
@@ -273,7 +273,7 @@
    "fermo": "img/cube-video.jpg"
   },
   "ar": "MF-TECNO-MF-CUBE",
-  "spazio": "9 × 4"
+  "spazio": "8 × 7,5"
  },
  "cartonatrice-wrap-around": {
   "attiva": true,
@@ -285,7 +285,7 @@
    "fermo": "img/wrap-video.jpg"
   },
   "ar": "MF-TECNO-WRAP-AROUND",
-  "spazio": "8,5 × 4"
+  "spazio": "9 × 5"
  },
  "pallettizzatore-mf-pca-smart": {
   "attiva": true,
@@ -333,7 +333,7 @@
    "fermo": "img/irb-video.jpg"
   },
   "ar": "MF-TECNO-IRB-460",
-  "spazio": "8,5 × 4,5"
+  "spazio": "8 × 4,5"
  },
  "pallettizzatore-6-colonne-mf-prc-1000": {
   "attiva": true,
@@ -345,7 +345,7 @@
    "fermo": "img/prc-video.jpg"
   },
   "ar": "MF-TECNO-PRC-1000",
-  "spazio": "13,5 × 5,5"
+  "spazio": "14 × 5"
  },
  "pallettizzatore-a-spinta-psm-1500s": {
   "attiva": true,
@@ -357,7 +357,7 @@
    "fermo": "img/psm-video.jpg"
   },
   "ar": "MF-TECNO-PSM-1500-S",
-  "spazio": "10 × 6"
+  "spazio": "11 × 8"
  },
  "mf-spw-20": {
   "attiva": true,
@@ -369,7 +369,7 @@
    "fermo": "img/spw-video.jpg"
   },
   "ar": "MF-TECNO-SPW-20",
-  "spazio": "3,5 × 3,5"
+  "spazio": "2,5 × 3,5"
  },
  "avvolgipallet-mf-wrap-35": {
   "attiva": true,
@@ -381,7 +381,7 @@
    "fermo": "img/wrap35-video.jpg"
   },
   "ar": "MF-TECNO-WRAP-35",
-  "spazio": "9 × 4,5"
+  "spazio": "9 × 4"
  },
  "avvolgipallet-mf-wrap-60": {
   "attiva": true,
@@ -393,7 +393,7 @@
    "fermo": "img/wrap60-video.jpg"
   },
   "ar": "MF-TECNO-WRAP-60",
-  "spazio": "7,5 × 6"
+  "spazio": "7,5 × 6,5"
  },
  "insaccatrice-big-bag": {
   "attiva": true,
@@ -405,7 +405,7 @@
    "fermo": "img/bigbag-video.jpg"
   },
   "ar": "MF-TECNO-BIG-BAG",
-  "spazio": "7,5 × 4,5"
+  "spazio": "7,5 × 5"
  },
  "svuota-big-bag": {
   "attiva": true,
@@ -417,7 +417,7 @@
    "fermo": "img/svuota-video.jpg"
   },
   "ar": "MF-TECNO-SVUOTA-BIG-BAG",
-  "spazio": "5 × 2,5"
+  "spazio": "3 × 2,5"
  },
  "trasporto-tubolare-a-catena": {
   "attiva": true,

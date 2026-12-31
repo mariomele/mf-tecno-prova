@@ -196,4 +196,5 @@ altre.iaba1000=(S,mis,G,sacco)=>{
     w.copy(su).applyQuaternion(nuovo.quaternion).add(nuovo.position);w.y=Math.min(1.8,w.y+.2);ventose.position.copy(w);w.copy(su).applyQuaternion(steso).add(da);w.y+=.2;ventose.position.lerp(w,to);
     const ch=Math.min(lim(f,.06,.16),1-lim(f,.56,.68));for(const [o,x,s] of barre)o.position.set(x,yl-.03,s*(.16-.1*ch))};
   return g};
+Object.assign(MODELLI,{vetro3:vetro,ACC,TUBI,tronco,palco,anta,golfare,volantino,cassetta,bordo,pinza,bocca,ventosa,becchi,tra,su_giu});   // attrezzi comuni ai modelli in nuove/
 })();
