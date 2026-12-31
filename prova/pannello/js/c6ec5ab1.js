@@ -164,11 +164,11 @@ let voglio=true,spinta=FOTO?1:0,fattore=1,lancetta=q,acceso=0,dato=null,scritta=
 function velocita(v){v=stringi(Math.round(v/PASSI[2])*PASSI[2],MIN,A.max);if(v===q)return;q=v;$$('p-vel').value=q;ritmo();conti()}
 function marcia(dt){
   const L=D.L,C=L.C;spinta+=((voglio?1:0)-spinta)*(1-Math.exp(-dt/.32));if(!voglio&&spinta<.015)spinta=0;D.VEL=spinta*fattore
-  lancetta+=(q-lancetta)*(1-Math.exp(-dt/.14));const v=lancetta*spinta;$$('spinta').setAttribute('d',curva(Math.max(.001,v/A.max)));const [x,y]=punto(q/A.max,92);$$('pomello').setAttribute('transform',`translate(${x} ${y})`)
+  lancetta+=(q-lancetta)*(1-Math.exp(-dt/.14));const v=lancetta*spinta;$$('spinta').setAttribute('d',curva(Math.max(.001,v/A.max)));$$('quadrante').dataset.limite=v/A.max>=.935?'pieno':v/A.max>=.875?'vicino':'';const [x,y]=punto(q/A.max,92);$$('pomello').setAttribute('transform',`translate(${x} ${y})`)
   const c=n0(Math.abs(v-q)<PASSI[2]/2?q:v);if($$('cifra').textContent!==c)$$('cifra').textContent=c;$$('reale').className=voglio?'':'ferma'
   let t,f;if(FAM==='impila'){const c=L.car[L.k];t=`${c.n} di ${C.tot}`;f=c.n/C.tot}else if(FAM==='raggruppa'){const n=Math.min(L.grp.n,C.per);t=`${n} di ${C.per}`;f=n/C.per}else if(FAM==='avvolgi'){const w=L.viaggio.find(o=>(K==='spw'?o.fase==='W':o.u>=-.01)&&o.t<1);f=w?w.t:0;t=w?Math.round(f*100)+'%':'in arrivo'}else{f=L.tf/L.tf0;t=f<.62?'si riempie':f<.82?'si chiude':'esce'}
   if(t!==scritta){scritta=t;$$('e-ora').textContent=t}$$('carico').firstChild.style.transform=`scaleX(${f})`
-  if(!chiusa())acceso+=dt;const c2=A.via&&q>=A.max*.94&&acceso>.5?'via':'';if(c2!==dato){dato=c2;$$('invito').classList.toggle('via',!c2)}}
+  if(!chiusa())acceso=q>=A.max*.94?acceso+dt:0;const c2=A.via&&acceso>.9?'via':'';if(c2!==dato){dato=c2;$$('invito').classList.toggle('via',!c2)}}
 if(A.via){$$('consiglio').innerHTML=`<b>Ti serve più produzione?</b>${A.via[0]} ${A.via[1]}`;$$('alza').textContent='Vedi '+A.via[0];$$('alza').href='#';$$('alza').dataset.scheda=A.via[2];if(A.via[2].startsWith('http')){$$('alza').target='_blank';$$('alza').rel='noopener'}}
 function conti(){
   const C=R.carico(S),m=FAM==='riempi'?R.misure(S):C,kg=FAM==='avvolgi'?C.peso:FAM==='riempi'?S.kg:C.kg,vol=(FAM==='avvolgi'?C.tot:1)*m.lung*m.larg*m.alt,u=(d,v,s='')=>{$$(d).innerHTML=v+(s?` <small>${s}</small>`:'')}

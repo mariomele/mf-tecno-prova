@@ -63,15 +63,16 @@ function passoMarcia(){
   s.tempo=spinta*fattore;if(voglio&&!m.marcia)DEMO.corri();if(!voglio&&!spinta&&m.marcia)document.getElementById('avvia').click()
   const M=massimo();if(fondo!==M){fondo=M;$$('pista').setAttribute('d',arco(1));let g='';for(let v=0;v<=M;v+=50){const [a,b]=punto(v/M,79),[c,d]=punto(v/M,v%100?75:71),[e,f]=punto(v/M,59);g+=`<path d="M${a} ${b}L${c} ${d}" stroke="#8ea6d6" stroke-width="2"/>`+(v%(M>500?200:100)?'':`<text x="${e}" y="${f}">${v}</text>`)}$$('tacche').innerHTML=g}
   lancetta+=(s.cicli-lancetta)*(1-Math.exp(-dt/140));const v=lancetta*spinta
-  $$('spinta').setAttribute('d',arco(Math.max(.001,v/M)));const [x,y]=punto(s.cicli/M,92);$$('pomello').setAttribute('transform',`translate(${x} ${y})`)
+  $$('spinta').setAttribute('d',arco(Math.max(.001,v/M)));$$('quadrante').dataset.limite=s.pro?'':v/M>=.935?'pieno':v/M>=.875?'vicino':'';   // la PRO parte già al massimo e sopra non ha altro da proporre
+  const [x,y]=punto(s.cicli/M,92);$$('pomello').setAttribute('transform',`translate(${x} ${y})`)
   const c=String(Math.round(v/5)*5),d=document.querySelectorAll('#dati div'),su=d[0].children[1].textContent;if($$('cifra').textContent!==c)$$('cifra').textContent=Math.abs(v-s.cicli)<3?s.cicli:c
   const fermo=!m.marcia,cambia=m.cambioT!==null,fa=fermo?'ferma':cambia?'cambio':'lavora';if(fa!==detto){detto=fa;$$('reale').className=fermo?'ferma':''}   // a 1× un secondo qui è un secondo in fabbrica; 5× e 20× accelerano solo la scena, non i conti
   // consigli: il modello superiore vicino al limite, il cambio automatico dopo un po' di prova e ogni volta che il pallet pieno ferma la macchina
-  if(!document.body.classList.contains('spettacolo'))acceso+=dt;const c2=!s.pro&&s.cicli>=470?'pro':!s.auto&&cambia?'pieno':!s.auto&&acceso>15e3&&acceso<32e3?'auto':''
+  if(!document.body.classList.contains('spettacolo'))acceso+=dt;limite=s.cicli>=M*.94?limite+dt:0;const c2=!s.pro&&limite>900?'pro':!s.auto&&cambia?'pieno':!s.auto&&acceso>15e3&&acceso<32e3?'auto':''
   if(c2!==dato){dato=c2;$$('invito').classList.toggle('via',!c2);if(c2){const piu=guadagno>0?`: ${guadagno} pallet in più in 8 ore`:'';$$('consiglio').innerHTML=c2==='pro'?'<b>Ti serve più produzione?</b>La SMART PRO arriva a 800 cicli all’ora':c2==='pieno'?`<b>Pallet pieno, la macchina aspetta</b>Con il cambio automatico riparte prima${piu}`:`<b>E se il pallet si cambiasse da solo?</b>Nessuno deve intervenire${piu}`;$$('alza').textContent=c2==='pro'?'Prova la PRO':'Aggiungilo'}}
   if(QUADRO&&fa+s.cicli+su+s.pro!==mostrato){mostrato=fa+s.cicli+su+s.pro;QUADRO(fermo?2:cambia?1:0,s,su)}
   if(su!==scritta){scritta=su;$$('e-ora').textContent=su;const [a,b]=su.split(' di ').map(Number);$$('carico').firstChild.style.transform=`scaleX(${a/b})`}}
-let lancetta=450,detto='',mostrato='',QUADRO,fattore=1,dato=null,guadagno=0,acceso=0
+let limite=0,lancetta=420,detto='',mostrato='',QUADRO,fattore=1,dato=null,guadagno=0,acceso=0
 function avvio(){$$('avvio').className=voglio?'va':'';$$('avvio').innerHTML=(voglio?'<svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M4 4h18v18H4z"/></svg>Ferma':'<svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M7 3l16 10L7 23z"/></svg>Avvia')}
 avvio();$$('avvio').onclick=()=>{voglio=!voglio;avvio()}
 {const g=$$('quadrante').querySelector('svg'),leggi=e=>{const b=g.getBoundingClientRect(),k=252/b.width,x=(e.clientX-b.left)*k-126,y=104-(e.clientY-b.top)*(148/b.height);let a=Math.atan2(y,x)/TAU;if(a<-90)a+=360
@@ -135,7 +136,7 @@ const carica=s=>new Promise((ok,no)=>{const e=document.createElement('script');e
   QUADRO=quadro(N.quadro)
   DEMO.S().cambioAuto=30   // supposto: da chiedere a MF TECNO
   DEMO.imposta('schema',2)
-  if(new URLSearchParams(location.search).get('modello')==='pro'){document.title='Prova la PCA SMART PRO';DEMO.imposta('pro',1)}else DEMO.imposta('cicli',450)   // nella pagina della SMART PRO: prova.html?modello=pro
+  if(new URLSearchParams(location.search).get('modello')==='pro'){document.title='Prova la PCA SMART PRO';DEMO.imposta('pro',1)}else DEMO.imposta('cicli',420)   // nella pagina della SMART PRO: prova.html?modello=pro
   aggiorna()
   requestAnimationFrame(()=>requestAnimationFrame(()=>parent.postMessage('pronta',location.origin)))
 })().catch(e=>{console.error(e);parent.postMessage('errore',location.origin)})
