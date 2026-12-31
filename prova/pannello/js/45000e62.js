@@ -32,7 +32,7 @@ const MACCHINE={
   sbs1200:{nome:"SBS 1200",max:1200,parti:900,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["lettiera"],com:["dosa", "maniglia", "aperta"]},
   iaba600:{nome:"IABA 600",kg:15,max:600,parti:450,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["sementi", "farina", "riso", "zucchero"],com:["sacco", "chiude", "dosa", "aperta"],via:["IABA 600 D", "arriva a 1.500 sacchi all’ora", 'insaccatrice-automatica-iaba-600-d']},
   iaba800:{nome:"IABA 800 S",max:800,parti:600,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["sementi", "mangime", "riso", "zucchero"],com:["sacco", "chiude", "dosa", "aperta"],via:["IABA 1000", "arriva a 1.000 sacchi all’ora", 'insaccatrice-automatica-iaba-1000']},
-  iaba1000:{nome:"IABA 1000",max:1000,parti:750,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["mangime", "sementi", "riso", "zucchero"],com:["sacco", "chiude", "dosa", "aperta"],via:["IABA 600 D", "arriva a 1.500 sacchi all’ora", 'insaccatrice-automatica-iaba-600-d']},
+  iaba1000:{nome:"IABA 1000",max:1000,parti:750,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["mangime", "sementi", "riso", "zucchero"],com:["pianta", "sacco", "chiude", "dosa", "aperta"],via:["IABA 600 D", "arriva a 1.500 sacchi all’ora", 'insaccatrice-automatica-iaba-600-d']},
   iaba600d:{nome:"IABA 600 D",max:1500,parti:1100,az:0.42,el:0.24,taglia:[0.9, 1.6],prod:["mangime", "sementi", "farina", "riso"],com:["sacco", "chiude", "dosa", "aperta"]},
   bundleh:{nome:"Fardellatrice Orizzontale",max:600,parti:400,az:0.42,el:0.3,taglia:[1.3, 1.3],prod:["crocchette", "farina", "zucchero", "lettiera"],com:["pezzi", "aperta"]},
   bundlev:{nome:"Fardellatrice Verticale",max:600,parti:400,az:0.42,el:0.3,taglia:[1.3, 1.3],prod:["farina", "zucchero", "caffe", "crocchette"],com:["pezzi", "aperta"]},
@@ -62,7 +62,8 @@ THREE.ShaderChunk.dithering_fragment+=`
 const piani=[new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THREE.Vector3(-1,0,0),0)],visti=new WeakSet
 function taglia(o){o.traverse(c=>{if(!c.material||visti.has(c))return;visti.add(c);for(const m of[].concat(c.material)){m.clippingPlanes=piani;m.clipShadows=true;if(m.map&&c.userData.sacco)m.side=THREE.DoubleSide}})}
 const SUO=R.COMANDI[K].some(c=>c[0]==='prot')
-function rifai(){
+let dentro=0;const CICLO={tube:{az:.42,el:.2,d:2.7,loc:[-1.05,1.12,0]},iaba1000:{az:.3,el:.16,d:4.6,loc:[-2.5,1.45,0]}}[K]   // «Guarda dentro» porta davanti a saldatura, taglio e riempimento
+function rifai(){if(CICLO&&dentro!==+S.o.aperta){dentro=+S.o.aperta;firma=''}if(K==='iaba1000')A.az=S.o.pianta==='linea'?.42:2.2   // ad angolo si guarda dall'angolo interno, come nella foto
   for(const f of R.FASI)S.st[f]=f===FAM?'nuova':'ho';if(COLLI)S.st.raggruppa='nuova';const per=R.collo(S).per;if(FAM!=='impila')S.m.impila='irb';R.disponi(S,'dritta');S.q=FAM==='avvolgi'?R.carico(S).tot*q*per:q*(FAM==='riempi'?1:per)
   D.linea(S,{guarda:null});const L=D.L,G=L.G[FAM],P=L.p.posti[FAM],a=L.p.aree[FAM]
   X=[a[0]-A.taglia[0],a[2]+A.taglia[1]];piani[0].constant=-X[0];piani[1].constant=X[1]
@@ -92,7 +93,7 @@ function primoPiano(){const L=D.L,b=L.box,v=new THREE.Vector3;if(COLLI){(FAM==='
 // sulle macchine lente può non esserci niente in vista: il sacco più vicino si porta all'uscita
 function accosta(si){vicino=si;if(si&&!COLLI){const x=D.L.box.x1,n=(FAM==='riempi'?D.L.fl[0]:D.L.ult).n,o=n.slice().sort((p,q)=>Math.abs(p.g.position.x-x)-Math.abs(q.g.position.x-x))[0],m=o&&x+.1-o.g.position.x;if(o&&Math.abs(m)>.6){o.s=Math.max(0,o.s+m);o.g.visible=true;o.g.userData.via=0;SCENA.prova1(1e-6)}}
   $$('vista').querySelector('[data-vicino]').setAttribute('aria-pressed',si);casa()}
-function casa(){Object.assign(mira,PARTENZA);if(vicino&&!chiusa()){Object.assign(mira,primoPiano());return}if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
+function casa(){Object.assign(mira,PARTENZA);if(vicino&&!chiusa()){Object.assign(mira,primoPiano());return}if(CICLO&&dentro&&!chiusa()){const w=D.L.st[FAM].localToWorld(new THREE.Vector3(...CICLO.loc));Object.assign(mira,CICLO,{x:w.x,y:w.y,z:w.z});return}if(S.o.prot){mira.el=Math.max(mira.el,.42);mira.d*=1.2}if(misure)mira.d*=1.1}   // con barriere o misure si guarda da più lontano
 // la distanza che tiene la macchina intera per tutto l'arco
 function inquadra(W,H){
   const b=D.L.box,c=new THREE.PerspectiveCamera(32,W/H,.1,220),v=new THREE.Vector3,fx=(X[0]+X[1])/2,fz=(b.z0+b.z1)/2,alto=D.alto(),P=[];for(const x of[X[0]+.6,X[1]-.7])for(const y of[0,.95])for(const z of[b.z0+.5,b.z1-.5])P.push([x,y,z]);for(const x of[b.x0+.2,b.x1-.2])for(const z of[b.z0+.4,b.z1-.4])P.push([x,alto,z])

@@ -70,12 +70,12 @@ const COMANDI={
   mf54:[DOSA,SACCO('cuscino','soffietti','quattro','quadro','doypack'),MANIGLIA,APERTA],mf58:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),['giostra','Carosello cambio formato',SI],MANIGLIA,APERTA],mf60:[DOSA,SACCO('cuscino','soffietti','quattro','quadro'),MANIGLIA,APERTA],mf60v:[DOSA,SACCO('quadro','quattro'),APERTA],tube:[DOSA,SACCO('cuscino','soffietti'),APERTA],
   flow:[SACCO('cuscino','soffietti'),['bobina','Bobina del film',[['alto','Dall’alto'],['basso','Dal basso']]]],
   pouch1000:[DOSA,SACCO('doypack','totani','soffietti','quadro'),ZIP,APERTA],pouch3000:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],flexi:[DOSA,SACCO('doypack','totani','soffietti','quadro','cuscino'),ZIP,APERTA],sbs2000:[DOSA,SACCO('doppio','quadro','soffietti'),APERTA],sbs1200:[DOSA,SACCO('doppio','soffietti'),MANIGLIA,APERTA],
-  iaba600:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,MANIGLIA,APERTA],iaba800:BOCCA,iaba1000:[DOSA,SACCO('cuscino','soffietti','quadro'),CHIUDE,MANIGLIA,APERTA],uni1200:BOCCA,iaba600d:BOCCA,
+  iaba600:[DOSA,SACCO('cuscino','soffietti','quadro','doppio'),CHIUDE,MANIGLIA,APERTA],iaba800:BOCCA,iaba1000:[DOSA,SACCO('cuscino','soffietti','quadro'),CHIUDE,['pianta','Disposizione',[['angolo','Ad angolo'],['linea','In linea']]],MANIGLIA,APERTA],uni1200:BOCCA,iaba600d:BOCCA,
   bundleh:[PEZZI,APERTA],bundlev:[PEZZI,APERTA],cube:[PEZZI,['sigilla','Chiusura',[['nastro','Nastro adesivo'],['colla','Colla a caldo']]],APERTA],wrap:[PEZZI,['cartone','Confezione',[['cassa','Wrap'],['vassoio','Vassoio'],['coperchio','Vassoio con coperchio'],['plateau','Plateau']]],APERTA],
   smart:[TESTA,PALL,MAG,STRATI,INTER,PROT],pro:[TESTA,PALL,MAG,STRATI,INTER,PROT],p700:[['twin','Versione',[[0,'Un pallet'],[1,'Twin, due pallet']]],TESTA,PALL,MAG,INTER,PROT],irb:[TESTA,PALL,MAG,INTER,PROT],
   prc:[PALL,STRATI,INTER,PROT],psm:[PALL,INTER,PROT],
   spw:[GIRI,PREM,['rampa','Rampa per transpallet',SI]],wrap35:[GIRI,PREM,TOP,PROT],wrap60:[GIRI,PREM,TOP,PROT]};
-const OPZIONI={sacco:'cuscino',maniglia:0,giostra:0,aperta:0,netto:1,chiude:'cuce',dosa:'netto',speedy:1,campana:2,zip:0,bobina:'alto',pezzi:10,sigilla:'nastro',cartone:'cassa',testa:'forche',epal:1,mag:1,falda:0,inter:0,prot:0,twin:0,giri:12,premi:0,top:0,rampa:0,schema:8,strati:0,alto:0,sup1:'nastro',sup2:'nastro'};
+const OPZIONI={sacco:'cuscino',maniglia:0,giostra:0,aperta:0,netto:1,chiude:'cuce',dosa:'netto',pianta:'angolo',speedy:1,campana:2,zip:0,bobina:'alto',pezzi:10,sigilla:'nastro',cartone:'cassa',testa:'forche',epal:1,mag:1,falda:0,inter:0,prot:0,twin:0,giri:12,premi:0,top:0,rampa:0,schema:8,strati:0,alto:0,sup1:'nastro',sup2:'nastro'};
 const VALORI={schema:[8,1,0,2,3],sup1:['nastro','rulli'],sup2:['nastro','rulli']};for(const k in COMANDI)for(const [o,,v] of COMANDI[k])VALORI[o]=[...new Set([...(VALORI[o]||[]),...v.map(x=>x[0])])];
 // pezzi di collegamento: lunghezza in metri. Per i pallet il dritto è 1,5 m e la curva è una tavola girevole
 const TRATTI={n:['Dritto',1],s:['Curva a sinistra',1.26],d:['Curva a destra',1.26],p:['Nastro pressa',1.2],a:['Rulliera di assestamento',1.2],c:['Controllo peso',1.2],m:['Metal detector',1.2]},RC=.8,MAXP=8;
@@ -232,7 +232,7 @@ function attorno(S,k){
 const PASSO={
   pouch1000:{x0:-2,h:2.1,w:.85,xf:-1.1,p:.38,n:5,s:[-2,0,2.2],prima:0,y:.78},pouch3000:{x0:-4.4,h:1.95,w:.75,xf:-2,p:.4,n:11,s:[-3,-.8,2.9],prima:1.5,y:.78},flexi:{x0:-6.4,h:1.95,w:.75,xf:-1.9,p:.4,n:11,s:[-2.9,-.7,2.9],prima:1.7,y:.78},
   sbs2000:{x0:-4.4,h:2.15,w:.75,xf:-3.2,p:.4,n:10,s:null,prima:.3,y:.78},sbs1200:{x0:-5.4,h:2.05,w:.8,xf:-3.7,p:.55,n:9,s:[-4.8,-2.5,2.9],prima:.7,y:.62},
-  iaba600:{x0:-4.8,h:2.5,w:.95,xf:-2.9,p:.95,n:5,s:[-4.1,-1.8,3.3],prima:0,y:.5},iaba800:{x0:-6.3,h:2.35,w:.95,xf:-3.7,p:.95,n:6,s:[-4.9,-2.5,3.3],prima:0,y:.5},iaba1000:{x0:-6.8,h:2.5,w:1.05,xf:-3.8,p:.95,n:7,s:[-5,-2.6,3.4],prima:0,y:.5},uni1200:{x0:-6.4,h:2.3,w:1.1,xf:-3.7,p:.95,n:6,s:[-4.9,-2.5,3.4],prima:0,y:.5},iaba600d:{x0:-6.8,h:2.5,w:1.05,xf:-3.4,p:.95,n:7,s:[-5.5,-2.3,3.4],prima:0,y:.5,due:1}};
+  iaba600:{x0:-4.8,h:2.5,w:.95,xf:-2.9,p:.95,n:5,s:[-4.1,-1.8,3.3],prima:0,y:.5},iaba800:{x0:-6.3,h:2.35,w:.95,xf:-3.7,p:.95,n:6,s:[-4.9,-2.5,3.3],prima:0,y:.5},iaba1000:{x0:-5.36,h:2.5,w:.895,xf:-3.15,p:.95,n:4,s:[-3.877,-.584,3.589],prima:0,y:.85,z0:-4.05,z1:1.7},iaba1000l:{x0:-7.46,h:2.5,w:.895,xf:-3.15,p:.95,n:4,s:[-3.877,-.584,3.589],prima:0,y:.85,z0:-1.75,z1:1.75},uni1200:{x0:-6.4,h:2.3,w:1.1,xf:-3.7,p:.95,n:6,s:[-4.9,-2.5,3.4],prima:0,y:.5},iaba600d:{x0:-6.8,h:2.5,w:1.05,xf:-3.4,p:.95,n:7,s:[-5.5,-2.3,3.4],prima:0,y:.5,due:1}};
 // ogni macchina nel suo riferimento: x lungo il flusso, z verso chi guarda. box [x0,x1,z0,z1]; ini = dove entra il nastro, esce = da dove esce; h = altezza
 // fino a tre macchine tra cui scegliere: la consigliata, e le altre solo se fanno davvero meglio
 function proposte(S,f){
@@ -242,9 +242,9 @@ function proposte(S,f){
   const p=meglio(buone,k=>-terra(k));if(terra(p)<terra(c)*.95&&p!==v)l.push([p,'Più compatta']);
   return l}
 function posa(S,f){
-  const k=S.st[f]==='mano'?'mano':S.m[f],R=rulli(S),mag=magazzino(S),P2=PALLET[S.o.epal].P/1000-.8,A=PASSO[k];
+  const k=S.st[f]==='mano'?'mano':S.m[f],R=rulli(S),mag=magazzino(S),P2=PALLET[S.o.epal].P/1000-.8,A=PASSO[k==='iaba1000'&&S.o.pianta==='linea'?'iaba1000l':k];
   if(f==='riempi'){
-    if(A){const so=A.s?1.55:0;return{h:A.s?A.s[2]+2.1:3.9,box:[A.x0-A.prima-.1,.95,-Math.max(A.w+.75,so),Math.max(A.w+.55,A.s?1.35:0)],esce:[[-.3,A.y,0],[.95,.8,0]]}}
+    if(A){const so=A.s?1.55:0;return{h:A.s?A.s[2]+2.1:3.9,box:[A.x0-A.prima-.1,.95,A.z0||-Math.max(A.w+.75,so),A.z1||Math.max(A.w+.55,A.s?1.35:0)],esce:[[-.3,A.y,0],[.95,.8,0]]}}
     return{mano:{h:2.6,box:[-1,1,-1,1.5],esce:[[.2,.8,0],[1,.8,0]]},dr:{h:4,box:[-1.1,2.7,-1.1,1.5],esce:[[0,.4,0],[2,.4,0],[2.7,.62,0]]},
       mf50:{h:4.7,box:[-1.4,1.25,-1.85,1.3],esce:[[.15,.42,0],[1.25,.8,0]]},mf52:{h:5,box:[-1.45,1.3,-1.95,1.4],esce:[[.2,.42,0],[1.3,.8,0]]},mf52v:{h:5,box:[-1.45,3.1,-1.95,1.4],esce:[[.2,.42,0],[1.2,.8,0],[3.1,.8,0]]},
       mf54:{h:5.2,box:[-1.5,1.35,-2.05,1.45],esce:[[.2,.42,0],[1.35,.8,0]]},mf58:{h:5.6,box:[-1.7,1.55,-2.2,1.45],esce:[[.25,.42,0],[1.55,.8,0]]},mf60:{h:6,box:[-1.85,1.65,-2.3,1.55],esce:[[.3,.42,0],[1.65,.8,0]]},mf60v:{h:6,box:[-1.85,4.2,-2.3,1.55],esce:[[.3,.42,0],[1.65,.8,0],[4.2,.8,0]]},
@@ -274,7 +274,7 @@ function percorso(da,pz,ex,pal,coda){
   if(coda+(ex[g]||0)>.01)va('n',coda+(ex[g]||0),1);return{tr,pt,an,fine:[x,z,a]}}
 const quoto={};
 function pianta(S){
-  const key=JSON.stringify([S.st,S.m,S.tr,S.kg<5,S.o.epal,S.o.twin,S.o.mag,S.o.falda,S.o.rampa,S.o.sup1,S.o.sup2]);if(quoto[key])return quoto[key];
+  const key=JSON.stringify([S.st,S.m,S.tr,S.kg<5,S.o.epal,S.o.twin,S.o.mag,S.o.falda,S.o.rampa,S.o.pianta,S.o.sup1,S.o.sup2]);if(quoto[key])return quoto[key];
   const F=fasi(S),g={};for(const f of F)g[f]=posa(S,f);const R=rulli(S),posti={riempi:[0,0,0]},link={},urti=[],mac=[{f:'riempi',p:posti.riempi,b:g.riempi.box}],vecchi=[];
   F.slice(1).forEach((f,i)=>{
     const pr=F[i],pal=f==='avvolgi',G=g[f],b=G.box,Pp=posti[pr],e=pal?[Math.max(g.impila.box[1],S.o.twin&&S.m.impila==='p700'&&S.st.impila!=='mano'?2:0),0,g.impila.pal[0][1]]:g[pr].esce[g[pr].esce.length-1];
